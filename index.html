@@ -60,24 +60,33 @@ button{font:inherit;color:inherit;background:none;border:0;border-radius:0;curso
 #dades p{font-size:1.6vw;font-weight:500;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .buit{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:2.6vw;line-height:1.45;font-weight:500;color:var(--gris)}
 
-/* 3 · Previsió */
-#prev{flex:1;display:flex;min-height:0}
-#esq{flex:1;min-width:0;padding-right:3vw;display:flex;flex-direction:column}
-#hores{width:100%;height:18.5vw;flex:none;display:block;margin:.6vw 0 1.6vw}
-#hores text{font-size:15px;font-weight:600;fill:var(--tinta);text-anchor:middle}
-#hores .h{font-weight:500;fill:var(--gris);font-size:14px}
-#dies{flex:1;display:flex;flex-direction:column}
-#dies li{flex:1;list-style:none;display:flex;align-items:center;border-top:2px solid var(--ratlla);font-size:2.05vw;font-weight:600}
-#dies .d{width:11.6vw}#dies svg.ic{width:3.7vw;height:3.7vw;flex:none}
-#dies .p{width:8vw;padding-left:1.2vw;font-size:1.65vw;font-weight:500;color:var(--blau);white-space:nowrap}
-#dies .m{width:4vw;text-align:right;color:var(--gris);font-weight:500}#dies .M{width:4vw;text-align:right}
-#dies .r{flex:1;height:.7vw;margin:0 1vw 0 1.4vw;position:relative;background:#d3d0c4;border-radius:1vw}
-#dies .r i{position:absolute;top:0;bottom:0;background:var(--tinta);border-radius:1vw}
-#radar{width:36%;flex:none;display:flex;flex-direction:column}
-#mapa{flex:1;min-height:0;width:100%;display:block;margin-top:.6vw;background:#d5d9d6}
-#mapa text{font-size:12.5px;font-weight:600;fill:var(--tinta);paint-order:stroke;stroke:#f1efe6;stroke-width:3px;stroke-linejoin:round}
-#mapa image{mix-blend-mode:multiply}
-.fila{display:flex;justify-content:space-between;align-items:baseline}
+/* 3 · Previsió: el mapa omple la pantalla, amb Caldes al mig de la part visible */
+.pag.mapa{padding:0;position:relative;background:#3c5a7a;color:#fff;display:block}
+#mon{--s:max(100vw,132vh);position:absolute;width:var(--s);height:var(--s);left:calc(50vw - var(--s)/2);top:calc(37.5vh - var(--s)/2);pointer-events:none}
+#mon img,#mon svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#llocs{font-weight:600;fill:#fff;paint-order:stroke;stroke:rgba(20,30,40,.7);stroke-width:3.5px;stroke-linejoin:round}
+.xip{position:absolute;top:1.7vw;left:1.7vw;display:flex;font-size:2.1vw;font-weight:600;line-height:1}
+.xip span{background:rgba(31,56,90,.8);padding:1vw 1.4vw}
+.xip span+span{font-weight:500;margin-left:.3vw}
+#lat{position:absolute;right:0;top:1.7vw;width:8.4vw;list-style:none}
+#lat li{background:rgba(31,56,90,.8);margin-bottom:.3vw;padding:.85vw .4vw;text-align:center;font-size:1.35vw;font-weight:500;line-height:1.2}
+#lat b{display:block;font-size:2.2vw;font-weight:600;line-height:1.1}
+#tira{position:absolute;left:0;right:0;bottom:0;display:flex;border-top:.25vw solid var(--groc);text-align:center}
+#tira>div{display:flex;padding:1.2vw .6vw 3.3vw}
+#hores{flex:5;background:rgba(43,78,122,.74)}
+#dies{flex:6.6;background:rgba(31,56,90,.76)}
+#mig{flex:none;width:17vw;background:rgba(18,30,48,.8);flex-direction:column;align-items:center;justify-content:space-between}
+#mig b{font-size:3.3vw;font-weight:500;line-height:1}
+#mig strong{font-size:6.6vw;font-weight:600;line-height:.95;letter-spacing:-.04em}
+#mig span{font-size:1.5vw;font-weight:500;white-space:nowrap}
+.cel{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.cel p{font-size:1.75vw;font-weight:500;line-height:1.2;white-space:nowrap}
+.cel svg{width:5vw;height:5vw;margin:.5vw 0 .3vw}
+.cel b{font-size:2.7vw;font-weight:600;line-height:1.1}
+.cel i{font-style:normal;font-size:1.8vw;font-weight:500;line-height:1.2;color:#dbe5f0}
+.cel u{text-decoration:none;font-size:1.4vw;font-weight:600;line-height:1.3;color:#a9dcf7;white-space:nowrap}
+#tira .sense{flex:1;align-self:center;font-size:1.8vw}
+#cred{position:absolute;left:1vw;bottom:calc(100% + .5vw);font-size:1.1vw;text-shadow:0 0 .4vw #123}
 
 /* 4 · Menú */
 table{width:100%;flex:1;border-collapse:collapse;table-layout:fixed;font-size:2.35vw;text-align:left;line-height:1.15}
@@ -110,6 +119,10 @@ td em{font-style:normal;font-size:1.5vw;font-weight:600;border:1.5px solid curre
 #punts button{padding:1vw}
 #punts i{display:block;width:.8vw;height:.8vw;border-radius:50%;background:#bdbaae}
 #punts .ara i{background:var(--tinta)}
+body[data-p="2"] #punts i{background:rgba(255,255,255,.45)}
+body[data-p="2"] #punts .ara i{background:#fff}
+body[data-p="2"] #avis{color:#fff;right:auto;left:1.7vw;bottom:auto;top:6.4vw;background:rgba(31,56,90,.8);padding:.5vw 1.4vw}
+body[data-p="2"] #avis:empty{display:none}
 #avis{position:fixed;right:3.7vw;bottom:1vw;font-size:1.4vw;color:var(--gris);max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #nit{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;color:#4a4841;font-size:9vw;font-weight:500;align-items:center;justify-content:center}
 body.nit #nit{display:flex}
@@ -131,14 +144,11 @@ body.nit #nit{display:flex}
     <div class="cap"><h1>Estació</h1><span id="ehora"></span></div>
     <div id="est"></div>
   </section>
-  <section class="pag">
-    <div class="cap"><h1>Previsió</h1><span>Caldes de Malavella</span></div>
-    <div id="prev">
-      <div id="esq"><div class="fila"><h2>Pròximes 24 hores</h2><span class="petit" id="plou"></span></div><svg id="hores" viewBox="0 0 560 190" preserveAspectRatio="none"></svg><ul id="dies"></ul></div>
-      <div id="radar"><div class="fila"><h2>Radar de pluja</h2><span class="petit" id="rhora"></span></div>
-        <svg id="mapa" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid slice"><path d="M298.6 -20L297.7 -16.3L297.7 -13.8L300.4 -12.5L300.4 -7.5L299 7.6L297.7 21.4L297.7 31.5L298.4 37.8L297.1 48.2L297.7 61.6L299 71.6L299.7 80L302.3 82.9L306.2 85L311.5 85.8L315.4 87.1L316.7 89.6L316.7 92.5L316.7 95.4L318 97.9L319.4 99.6L322.6 104.1L323.3 109.6L323.3 110.4L315.4 111.6L310.8 112.1L306.2 111.2L302.3 110L300.4 108.7L298.4 107.1L297.1 104.6L295.8 102.1L294.5 101.6L289.2 101.2L287.2 100.8L284 102.9L278.1 100.8L272.2 105.4L269.5 105.8L266.3 105.8L263 106.2L260.4 107.9L255.1 113.3L251.9 115L247.9 115.8L240.7 114.6L237.4 115L234.2 116.6L226.3 122.5L225 125L226.3 129.5L228.9 132L228.9 133.3L224.3 133.3L219.7 132.5L211.9 129.5L207.9 130L206.6 131.2L205.3 134.9L204 136.2L202 136.2L200.1 135.8L196.1 133.7L192.9 132.9L189.6 130L186.3 126.2L185 122.1L182.4 122.1L176.5 120.8L166 115.8L164 113.7L158.8 110.8L152.9 111.6L141.8 115L133.2 114.1L130.6 115.4L129.3 116.6L128 120.4L127.3 121.6L122.7 125L120.1 128.3L117.5 130L114.9 130.4L110.3 131.2L107.7 130.8L105.1 129.1L101.8 126.2L99.8 122.5L97.8 113.3L95.2 109.1L92.6 107.9L88.7 107.5L84.7 106.6L74.3 99.6L70.3 97.9L59.2 96.2L55.9 95L55.9 94.1L55.9 93.7L55.2 92.9L55.9 86.6L57.9 81.2L61.1 78.3L65.7 77.9L65.1 76.6L63.1 74.5L59.2 73.3L55.9 71.2L57.9 66.2L36.9 64.1L34.9 63.3L25.1 56.6L22.5 56.6L17.2 58.7L11.3 58.2L8.7 68.3L4.8 69.9L2.2 66.2L-1.1 57.8L-5 53.2L-7.7 47.4L-9.6 46.5L-10.9 46.1L-12.3 45.3L-11.6 41.9L-15.5 40.7L-20 40.7L-20 -20ZM-20 40.7L-15.5 40.7L-11.6 41.9L-12.3 45.3L-10.9 46.1L-9.6 46.5L-7.7 47.4L-5 53.2L-1.1 57.8L2.2 66.2L4.8 69.9L3.5 71.2L2.8 73.7L2.2 76.2L4.1 77L4.1 78.3L0.8 83.3L0.2 86.2L4.1 85.8L7.4 88.3L8.1 92.5L4.8 95L3.5 95.4L0.2 96.6L6.1 105L6.1 107.9L8.1 109.6L19.2 110.8L20.5 110.8L22.5 109.6L23.8 108.3L24.4 106.6L25.8 105.8L36.9 104.1L42.8 101.6L44.8 95L45.4 94.1L46.1 94.1L46.7 94.1L46.7 95L49.3 95.8L51.3 95.8L53.3 94.6L55.2 92.9L55.9 93.7L55.9 94.1L55.9 95L59.2 96.2L70.3 97.9L74.3 99.6L84.7 106.6L88.7 107.5L92.6 107.9L95.2 109.1L97.8 113.3L99.8 122.5L101.8 126.2L105.1 129.1L107.7 130.8L110.3 131.2L114.9 130.4L117.5 130L120.1 128.3L122.7 125L127.3 121.6L128 120.4L129.3 116.6L130.6 115.4L133.2 114.1L141.8 115L152.9 111.6L158.8 110.8L164 113.7L166 115.8L176.5 120.8L182.4 122.1L185 122.1L186.3 126.2L189.6 130L192.9 132.9L196.1 133.7L200.1 135.8L202 136.2L204 136.2L205.3 134.9L206.6 131.2L207.9 130L211.9 129.5L219.7 132.5L224.3 133.3L228.9 133.3L228.9 132L226.3 129.5L225 125L226.3 122.5L234.2 116.6L237.4 115L240.7 114.6L247.9 115.8L251.9 115L255.1 113.3L260.4 107.9L263 106.2L266.3 105.8L269.5 105.8L272.2 105.4L278.1 100.8L284 102.9L287.2 100.8L289.2 101.2L294.5 101.6L295.8 102.1L297.1 104.6L298.4 107.1L300.4 108.7L302.3 110L306.2 111.2L310.8 112.1L315.4 111.6L323.3 110.4L322.6 113.7L321.3 118.7L322 122.9L322 127L324.6 130.4L327.9 132.9L331.8 132L335.7 132L338.4 135.4L339.7 135.4L341.6 133.7L343.6 134.1L348.2 137L344.3 145.8L343 148.2L343 152L341 153.6L339.7 154.9L338.4 157.4L335.1 156.1L328.5 157.4L322.6 154.9L321.3 152.8L318 153.2L314.1 157.4L312.1 162.8L311.5 171.5L311.5 177.3L312.8 181.9L315.4 185.2L322 188.9L325.3 193.5L329.2 199.7L329.2 202.6L326.6 205.1L325.9 208.4L327.2 212.1L327.9 217.1L328.5 218.7L329.2 220L332.5 222.9L333.1 224.9L332.5 229.5L327.9 237.3L325.9 243.5L322.6 246.8L318 254.2L311.5 253.8L304.9 258.8L303 265.4L297.7 268.7L281.3 281.5L278.1 286.8L272.2 288L268.2 289.3L263 290.5L261 290.9L260.4 291.3L257.8 294.2L257.1 295L256.4 297.1L254.5 297.5L252.5 297.1L249.9 302.9L227 312.7L190.3 330L186.3 333.7L175.8 341.1L162.1 346.8L156.8 350.9L152.2 357.5L143.1 373L137.8 380.4L131.9 386.1L119.5 393.1L112.3 395.1L99.8 396.4L87.4 399.6L83.4 402.1L81.5 402.5L75.6 402.1L40.2 413.1L24.4 414.4L-20 431ZM105.1 107.9L101.1 107.5L98.5 105.4L98.5 102.5L100.5 97.9L102.4 97.1L104.4 99.6L106.4 103.7L108.3 107.1L107.7 107.5L105.7 107.9L105.1 107.9ZM55.2 92.9L53.3 94.6L51.3 95.8L49.3 95.8L46.7 95L46.7 94.1L46.1 94.1L45.4 94.1L44.8 95L42.8 101.6L36.9 104.1L25.8 105.8L24.4 106.6L23.8 108.3L22.5 109.6L20.5 110.8L19.2 110.8L8.1 109.6L6.1 107.9L6.1 105L0.2 96.6L3.5 95.4L4.8 95L8.1 92.5L7.4 88.3L4.1 85.8L0.2 86.2L0.8 83.3L4.1 78.3L4.1 77L2.2 76.2L2.8 73.7L3.5 71.2L4.8 69.9L8.7 68.3L11.3 58.2L17.2 58.7L22.5 56.6L25.1 56.6L34.9 63.3L36.9 64.1L57.9 66.2L55.9 71.2L59.2 73.3L63.1 74.5L65.1 76.6L65.7 77.9L61.1 78.3L57.9 81.2L55.9 86.6L55.2 92.9Z" fill="#f1efe6" stroke="#77756b" stroke-width="1.2"/><path d="M323.3 110.4L315.4 111.6L310.8 112.1L306.2 111.2L302.3 110L300.4 108.7L298.4 107.1L297.1 104.6L295.8 102.1L294.5 101.6L289.2 101.2L287.2 100.8L284 102.9L278.1 100.8L272.2 105.4L269.5 105.8L266.3 105.8L263 106.2L260.4 107.9L255.1 113.3L251.9 115L247.9 115.8L240.7 114.6L237.4 115L234.2 116.6L226.3 122.5L225 125L226.3 129.5L228.9 132L228.9 133.3L224.3 133.3L219.7 132.5L211.9 129.5L207.9 130L206.6 131.2L205.3 134.9L204 136.2L202 136.2L200.1 135.8L196.1 133.7L192.9 132.9L189.6 130L186.3 126.2L185 122.1L182.4 122.1L176.5 120.8L166 115.8L164 113.7L158.8 110.8L152.9 111.6L141.8 115L133.2 114.1L130.6 115.4L129.3 116.6L128 120.4L127.3 121.6L122.7 125L120.1 128.3L117.5 130L114.9 130.4L110.3 131.2L107.7 130.8L105.1 129.1L101.8 126.2L99.8 122.5L97.8 113.3L95.2 109.1L92.6 107.9L88.7 107.5L84.7 106.6L74.3 99.6L70.3 97.9L59.2 96.2L55.9 95L55.9 94.1L55.9 93.7L55.2 92.9L55.9 86.6L57.9 81.2L61.1 78.3L65.7 77.9L65.1 76.6L63.1 74.5L59.2 73.3L55.9 71.2L57.9 66.2L36.9 64.1L34.9 63.3L25.1 56.6L22.5 56.6L17.2 58.7L11.3 58.2L8.7 68.3L4.8 69.9L2.2 66.2L-1.1 57.8L-5 53.2L-7.7 47.4L-9.6 46.5L-10.9 46.1L-12.3 45.3L-11.6 41.9L-15.5 40.7L-37.8 40.7L-44.4 42.4L-46.3 42.4L-49 39.8L-50.9 36.5L-52.2 32.7L-54.2 29L-57.5 26.5M105.1 107.9L105.7 107.9L107.7 107.5L108.3 107.1L106.4 103.7L104.4 99.6L102.4 97.1L100.5 97.9L98.5 102.5L98.5 105.4L101.1 107.5L105.1 107.9M4.8 69.9L3.5 71.2L2.8 73.7L2.2 76.2L4.1 77L4.1 78.3L0.8 83.3L0.2 86.2L4.1 85.8L7.4 88.3L8.1 92.5L4.8 95L3.5 95.4L0.2 96.6L6.1 105L6.1 107.9L8.1 109.6L19.2 110.8L20.5 110.8L22.5 109.6L23.8 108.3L24.4 106.6L25.8 105.8L36.9 104.1L42.8 101.6L44.8 95L45.4 94.1L46.1 94.1L46.7 94.1L46.7 95L49.3 95.8L51.3 95.8L53.3 94.6L55.2 92.9" fill="none" stroke="#a9a79d" stroke-width="1.2"/><g id="pluja"></g><g id="llocs"></g></svg>
-        <span class="petit" style="font-size:1.3vw;margin-top:.5vw">Dades: Open-Meteo i RainViewer</span></div>
-    </div>
+  <section class="pag mapa" aria-label="Previsió">
+    <div id="mon"><img src="mapa.jpg" alt="Mapa físic centrat a Caldes de Malavella" draggable="false"><svg viewBox="0 0 1024 1024"><path d="M579.3 366.4L571.4 367.6L566.8 368.1L562.2 367.2L558.3 366L556.4 364.7L554.4 363.1L553.1 360.6L551.8 358.1L550.5 357.6L545.2 357.2L543.2 356.8L540 358.9L534.1 356.8L528.2 361.4L525.5 361.8L522.3 361.8L519 362.2L516.4 363.9L511.1 369.3L507.9 371L503.9 371.8L496.7 370.6L493.4 371L490.2 372.6L482.3 378.5L481 381L482.3 385.5L484.9 388L484.9 389.3L480.3 389.3L475.7 388.5L467.9 385.5L463.9 386L462.6 387.2L461.3 390.9L460 392.2L458 392.2L456.1 391.8L452.1 389.7L448.9 388.9L445.6 386L442.3 382.2L441 378.1L438.4 378.1L432.5 376.8L422 371.8L420 369.7L414.8 366.8L408.9 367.6L397.8 371L389.2 370.1L386.6 371.4L385.3 372.6L384 376.4L383.3 377.6L378.7 381L376.1 384.3L373.5 386L370.9 386.4L366.3 387.2L363.7 386.8L361.1 385.1L357.8 382.2L355.8 378.5L353.8 369.3L351.2 365.1L348.6 363.9L344.7 363.5L340.7 362.6L330.3 355.6L326.3 353.9L315.2 352.2L311.9 351L311.9 350.1L311.9 349.7L311.2 348.9L311.9 342.6L313.9 337.2L317.1 334.3L321.7 333.9L321.1 332.6L319.1 330.5L315.2 329.3L311.9 327.2L313.9 322.2L292.9 320.1L290.9 319.3L281.1 312.6L278.5 312.6L273.2 314.7L267.3 314.2L264.7 324.3L260.8 325.9L258.2 322.2L254.9 313.8L251 309.2L248.3 303.4L246.4 302.5L245.1 302.1L243.7 301.3L244.4 297.9L240.5 296.7L218.2 296.7L211.6 298.4L209.7 298.4L207 295.8L205.1 292.5L203.8 288.7L201.8 285L198.5 282.5L194.6 281.2L179.5 279.9L177.5 279.1L174.9 276.6L173 276.2L171.7 276.6L169.7 278.3L167.7 279.1L165.8 278.3L163.1 275.3L161.8 274.1L155.9 272L148.1 267.4L145.4 267L141.5 267L138.2 266.5L132.3 264L129.1 263.6L123.8 264L119.9 265.7L118.6 269L119.2 274.5L116.6 281.6L118.6 284.1L117.3 285.4L116.6 286.2L115.3 288.7L117.9 289.6L120.5 292.5L121.8 296.3L121.2 300.5L121.2 300.9L119.9 303L117.3 303.8L110.7 303L88.4 303.4L85.1 302.1L78.6 304.2L74.7 304.2L71.4 303.8L70.1 303L70.1 301.7L70.1 300.9L70.1 300L64.8 295.4L61.5 296.7L58.3 300L53 307.1L50.4 307.6L47.8 304.2L43.9 297.5L40.6 295.8L30.7 293.3L28.1 293.8L24.8 296.3L13.7 297.9L-0.7 303L-6.6 303.8L-13.8 300.9L-15.1 299.6L-15.8 298.4L-17.1 297.1L-19.7 296.7L-21.7 295.8L-21.7 294.2L-22.3 292.5L-23 291.2L-26.3 288.7L-28.2 285L-29.5 280.8L-28.9 276.2M361.1 363.9L361.7 363.9L363.7 363.5L364.3 363.1L362.4 359.7L360.4 355.6L358.4 353.1L356.5 353.9L354.5 358.5L354.5 361.4L357.1 363.5L361.1 363.9M260.8 325.9L259.5 327.2L258.8 329.7L258.2 332.2L260.1 333L260.1 334.3L256.8 339.3L256.2 342.2L260.1 341.8L263.4 344.3L264.1 348.5L260.8 351L259.5 351.4L256.2 352.6L262.1 361L262.1 363.9L264.1 365.6L275.2 366.8L276.5 366.8L278.5 365.6L279.8 364.3L280.4 362.6L281.8 361.8L292.9 360.1L298.8 357.6L300.8 351L301.4 350.1L302.1 350.1L302.7 350.1L302.7 351L305.3 351.8L307.3 351.8L309.3 350.6L311.2 348.9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/></svg><div id="pluja"></div><svg id="llocs" viewBox="0 0 1024 1024"></svg></div>
+    <div class="xip"><span id="pdata"></span><span id="rhora">Radar</span></div>
+    <ul id="lat"></ul>
+    <div id="tira"><p id="cred">Open-Meteo · RainViewer · NASA/METI</p><div id="hores"></div><div id="mig"></div><div id="dies"></div></div>
   </section>
   <section class="pag">
     <div class="cap"><h1>Menú</h1><button class="pas" id="setm"></button></div>
@@ -376,7 +386,7 @@ body.nit #nit{display:flex}
   var girant;window.addEventListener('resize',function(){clearTimeout(girant);girant=setTimeout(function(){if($('quadre').clientWidth!==amplePintat)tinta();},400);});
 
   // ---------- Dades ----------
-  var dades=null, previ=recorda('previ'), desperta=0;
+  var dades=null, previ=recorda('previ2'), ciutats=recorda('ciutats'), desperta=0;
   function exemple(){
     var a=['Llenties amb verdures (tupper)','Arròs a la cassola','Cigrons amb espinacs (tupper)','Macarrons (tupper)','Canelons','Fideuada','Pollastre rostit'];
     var b=['Truita de carbassó','Crema de carbassa','Lluç al forn','Amanida i formatge','Brou amb galets','Pizza casolana','Verdura i ou'];
@@ -442,67 +452,85 @@ body.nit #nit{display:flex}
   }
 
   // ---------- Previsió i radar ----------
-  var SOL='<circle cx="24" cy="24" r="8.5"/><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.900 33.900l3.5 3.5M10.6 37.4l3.5-3.5M33.900 14.100l3.5-3.5"/>';
-  var NUV='<path d="M14 34h21a8 8 0 0 0 .6-16A12 12 0 0 0 12.500 20.500 7 7 0 0 0 14 34z"/>';
-  function amunt(s){return '<g transform="translate(0 -5)">'+s+'</g>';}
-  function icona(c){
-    var s;
-    if(c<=1)s=SOL;
-    else if(c===2)s='<path d="M17 13a8 8 0 0 1 14-2.500M12 6l2.500 2.500M23 2.500v4M7 16h3.500"/><g transform="translate(3 3)">'+NUV+'</g>';
-    else if(c===3)s=NUV;
-    else if(c<=48)s='<path d="M8 16h32M12 24h28M8 32h26"/>';
-    else if((c>=71&&c<=77)||c===85||c===86)s=amunt(NUV)+'<path d="M15 36v7M12 38l6 3M18 38l-6 3M31 36v7M28 38l6 3M34 38l-6 3"/>';
-    else if(c>=95)s=amunt(NUV)+'<path d="M25 32l-5 7h7l-5 7"/>';
-    else if(c<=57)s=amunt(NUV)+'<path d="M17 35v4M25 35v4M33 35v4"/>';
-    else s=amunt(NUV)+'<path d="M17 34l-3 9M26 34l-3 9M35 34l-3 9"/>';
-    return '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke="#2b2c2e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s+'</svg>';
+  function icona(c,nit){
+    var sol='<circle cx="24" cy="24" r="9" fill="#f2c84b" stroke="none"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M9.900 9.900l4.200 4.200M33.900 33.900l4.200 4.200M9.900 38.100l4.200-4.200M33.900 14.100l4.200-4.200" stroke="#f2c84b"/>';
+    var lluna='<path d="M30 8a16.500 16.500 0 1 0 11 24A14 14 0 0 1 30 8z" fill="#f4dd8c" stroke="none"/>';
+    var nuv='<path d="M14 34h21a8 8 0 0 0 .6-16A12 12 0 0 0 12.500 20.500 7 7 0 0 0 14 34z" fill="'+(c>2?'#8fa3b8':'#c3cfdb')+'" stroke="#fff"/>';
+    var astre=nit?lluna:sol,s,baix='<g transform="translate(0 -5)">'+nuv+'</g>',gota='stroke="#8ed2f5" stroke-width="3"';
+    if(c<=1)s=astre;
+    else if(c===2)s='<g transform="translate(17 0) scale(.62)">'+astre+'</g><g transform="translate(-2 5)">'+nuv+'</g>';
+    else if(c===3)s=nuv;
+    else if(c<=48)s='<path d="M8 15h32M12 24h28M8 33h26" stroke="#fff"/>';
+    else if((c>=71&&c<=77)||c===85||c===86)s=baix+'<path d="M15 35v8M11.500 37l7 4M18.500 37l-7 4M32 35v8M28.500 37l7 4M35.500 37l-7 4" stroke="#fff"/>';
+    else if(c>=95)s=baix+'<path d="M26 31l-6 8h8l-5 7" stroke="#f2c84b" stroke-width="3"/>';
+    else if(c<=57)s=baix+'<path d="M17 35v4M25 35v4M33 35v4" '+gota+'/>';
+    else s=baix+'<path d="M17 34l-3 9M26 34l-3 9M35 34l-3 9" '+gota+'/>';
+    return '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s+'</svg>';
   }
+  var ROSA=['N','NE','E','SE','S','SO','O','NO'];
+  function cel(nom,ic,gran,petit,mm){return '<div class="cel"><p>'+nom+'</p>'+ic+'<b>'+gran+'°</b>'+(petit==null?'':'<i>'+petit+'°</i>')+'<u>'+(mm>=.1?n(mm,mm<10?1:0)+' mm':'&nbsp;')+'</u></div>';}
   function pintaPrevisio(){
-    var H=$('hores'),L=$('dies');
-    if(!previ||!previ.hourly){H.innerHTML='';L.innerHTML='';$('plou').textContent='Encara no hi ha dades';return;}
-    var ho=previ.hourly,d=new Date(),k=clau(d)+'T'+dos(d.getHours())+':00',i0=Math.max(0,ho.time.indexOf(k)),N=Math.min(25,ho.time.length-i0);
-    var T=ho.temperature_2m.slice(i0,i0+N),P=ho.precipitation.slice(i0,i0+N),a=Math.min.apply(null,T),z=Math.max.apply(null,T),pm=Math.max(3,Math.max.apply(null,P)),tot=P.slice(0,24).reduce(function(x,y){return x+(y||0);},0);
-    if(z-a<4){var mig=(a+z)/2;a=mig-2;z=mig+2;}
-    function X(i){return 18+i*524/24;}function Y(t){return 92-(t-a)/(z-a)*62;}
-    var s='<path d="M0 162H560" stroke="#a9a79d" stroke-width="2"/>',pt=[];
-    P.forEach(function(p,i){if(p>0&&i<24){var hh=Math.max(3,p/pm*52);s+='<rect x="'+(X(i)+2)+'" y="'+(161-hh)+'" width="17" height="'+hh+'" fill="#4a6892"/>';}});
-    T.forEach(function(t,i){pt.push(X(i).toFixed(1)+' '+Y(t).toFixed(1));});
-    s+='<path d="M'+pt.join('L')+'" fill="none" stroke="#2b2c2e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
-    for(var i=0;i<N;i+=3){s+='<circle cx="'+X(i)+'" cy="'+Y(T[i])+'" r="4" fill="#2b2c2e"/><text x="'+X(i)+'" y="'+(Y(T[i])-11)+'">'+n(T[i],0)+'°</text><text class="h" x="'+X(i)+'" y="183">'+(i?+ho.time[i0+i].slice(11,13)+' h':'Ara')+'</text>';}
-    H.innerHTML=s;
-    $('plou').textContent=tot>=.1?'Pluja: '+n(tot,1)+' mm en total':'Sense pluja prevista';
-    var D=previ.daily,j0=Math.max(0,D.time.indexOf(clau(d))),mi=Math.min.apply(null,D.temperature_2m_min.slice(j0)),ma=Math.max.apply(null,D.temperature_2m_max.slice(j0)),r=ma-mi||1,o='';
-    for(var j=j0;j<Math.min(D.time.length,j0+7);j++){
-      var mm=D.precipitation_sum[j],t0=D.temperature_2m_min[j],t1=D.temperature_2m_max[j],q=D.time[j].split('-');
-      o+='<li><span class="d">'+(j===j0?'Avui':DIES[new Date(+q[0],q[1]-1,+q[2]).getDay()])+'</span>'+icona(D.weather_code[j])+'<span class="p">'+(mm>=.1?n(mm,mm<10?1:0)+' mm':'')+'</span><span class="m">'+n(t0,0)+'°</span><span class="r"><i style="left:'+((t0-mi)/r*100).toFixed(1)+'%;right:'+((ma-t1)/r*100).toFixed(1)+'%"></i></span><span class="M">'+n(t1,0)+'°</span></li>';
+    var d=new Date(),k=clau(d),e=estacioBona(),c=(previ&&previ.current)||{},D=previ&&previ.daily,ho=previ&&previ.hourly;
+    $('pdata').textContent=DIES[d.getDay()]+', '+d.getDate()+' '+MESOS[d.getMonth()];
+    var j0=D?D.time.indexOf(k):-1;
+    if(!ho||j0<0){$('hores').innerHTML=$('dies').innerHTML='<p class="sense">Encara no hi ha previsió</p>';$('mig').innerHTML='<b>'+hora(d)+'</b><strong>'+(e?n(e.fora,0)+'°':'–')+'</strong><span>Caldes</span>';$('lat').innerHTML='';return;}
+    // Cinc franges de tres hores a partir d'ara
+    var i=ho.time.indexOf(k+'T'+dos(d.getHours())+':00'),s='',x;
+    if(i<0)i=0;i+=(3-(+ho.time[i].slice(11,13))%3);
+    for(x=0;x<5&&i+2<ho.time.length;x++,i+=3){
+      var cd=Math.max(ho.weather_code[i],ho.weather_code[i+1],ho.weather_code[i+2]),mm=ho.precipitation[i]+ho.precipitation[i+1]+ho.precipitation[i+2];
+      if(cd>=51&&mm<.1&&cd<70)cd=ho.weather_code[i];
+      s+=cel(+ho.time[i].slice(11,13)+' h',icona(cd,ho.is_day&&!ho.is_day[i]),n(ho.temperature_2m[i],0),null,mm);
     }
-    L.innerHTML=o;
+    $('hores').innerHTML=s;s='';
+    for(x=j0+1;x<Math.min(D.time.length,j0+7);x++)s+=cel(diaCurt(D.time[x]),icona(D.weather_code[x]),n(D.temperature_2m_max[x],0),n(D.temperature_2m_min[x],0),D.precipitation_sum[x]);
+    $('dies').innerHTML=s;
+    var fresc=Date.now()-previ.quan<7200000,t=e?e.fora:fresc?c.temperature_2m:null;
+    $('mig').innerHTML='<b>'+hora(d)+'</b><strong>'+n(t,0)+'°</strong><span>Màx. '+n(D.temperature_2m_max[j0],0)+'° · Mín. '+n(D.temperature_2m_min[j0],0)+'°</span>';
+    // Columna de la dreta: de l'estació si n'hi ha, i si no d'Open-Meteo
+    if(!fresc)c={};
+    var v=e&&e.vent!=null?e.vent:c.wind_speed_10m,g=e&&e.dir!=null?e.dir:c.wind_direction_10m,hu=e&&e.humitat!=null?e.humitat:c.relative_humidity_2m,p=e&&e.pressio!=null?e.pressio:c.pressure_msl;
+    $('lat').innerHTML='<li>Vent<b>'+n(v,0)+'</b>km/h'+(g==null?'':' '+ROSA[Math.round(g/45)%8])+'</li><li>Humitat<b>'+n(hu,0)+'%</b></li><li>Pressió<b>'+n(p,0)+'</b>hPa</li>'+(D.uv_index_max?'<li>UV màx.<b>'+n(D.uv_index_max[j0],0)+'</b></li>':'')+(D.sunset?'<li>Sol<b style="font-size:1.75vw;line-height:1.35">'+D.sunrise[j0].slice(11).replace(/^0/,'')+'<br>'+D.sunset[j0].slice(11)+'</b></li>':'');
   }
   function demana(u,fet,cos){var x=new XMLHttpRequest();x.open(cos?'POST':'GET',u);x.timeout=45000;x.onload=function(){var j=null;try{j=JSON.parse(x.responseText);}catch(e){}fet(j);};x.onerror=x.ontimeout=function(){fet(null);};x.send(cos||null);}
   function previsio(){
     if(previ&&Date.now()-previ.quan<25*60000)return;
-    demana('https://api.open-meteo.com/v1/forecast?latitude='+LLOC[0]+'&longitude='+LLOC[1]+'&timezone=Europe%2FMadrid&forecast_days=8&current=temperature_2m,weather_code&hourly=temperature_2m,precipitation&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum',function(j){
-      if(j&&j.hourly&&j.daily){j.quan=Date.now();previ=j;desa('previ',JSON.stringify(j));pinta();}
+    demana('https://api.open-meteo.com/v1/forecast?latitude='+LLOC[0]+'&longitude='+LLOC[1]+'&timezone=Europe%2FMadrid&forecast_days=8&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,relative_humidity_2m,pressure_msl&hourly=temperature_2m,precipitation,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,uv_index_max,sunrise,sunset',function(j){
+      if(j&&j.hourly&&j.daily){j.quan=Date.now();previ=j;desa('previ2',JSON.stringify(j));pinta();}
     });
   }
-  ;[["Caldes", 256, 256], ["Girona", 258, 221.3], ["Barcelona", 139.3, 366.3], ["Tarragona", -29.1, 430.7], ["Lleida", -142.9, 309.9], ["Vic", 154.6, 233.5], ["Perpinyà", 271.3, 44.4], ["Figueres", 283.7, 150.8]].forEach(function(v){
-    var c=v[0]==='Caldes';$('llocs').insertAdjacentHTML('beforeend','<circle cx="'+v[1]+'" cy="'+v[2]+'" r="'+(c?5.5:2.8)+'" fill="'+(c?'#9e3c30':'#2b2c2e')+'"/><text x="'+(v[1]+(c?9:6))+'" y="'+(v[2]+4.5)+'">'+v[0]+'</text>');
-  });
+  var LLOCS=[["Caldes", 512, 512, 41.838, 2.811], ["Girona", 514, 477.3, 41.98, 2.822], ["Figueres", 539.7, 406.8, 42.267, 2.963], ["Barcelona", 395.3, 622.3, 41.385, 2.17], ["Vic", 410.6, 489.5, 41.93, 2.254], ["Lleida", 113.1, 565.9, 41.617, 0.62], ["Tarragona", 226.9, 686.7, 41.119, 1.245], ["Perpinyà", 527.3, 300.4, 42.698, 2.895], ["Puigcerdà", 351.3, 366.4, 42.431, 1.928], ["Tremp", 163.2, 431.4, 42.167, 0.895], ["Manresa", 332.5, 539.6, 41.725, 1.825]];
+  function pintaCiutats(){
+    var bo=ciutats&&Date.now()-ciutats.quan<7200000,s='';
+    LLOCS.forEach(function(v,i){
+      var c=!i,q=bo&&ciutats.l[i],x=v[1],y=v[2];
+      if(c){s+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="#c8402f" stroke="#fff" stroke-width="2.500"/><text x="'+(x+13)+'" y="'+(y+7)+'" font-size="21" font-weight="700">Caldes</text>';return;}
+      s+='<circle cx="'+x+'" cy="'+y+'" r="3.200" stroke="none"/><text x="'+(x+7)+'" y="'+(y+5)+'" font-size="15">'+v[0]+(q?' <tspan font-size="18" font-weight="700">'+n(q[0],0)+'°</tspan>':'')+'</text>';
+    });
+    $('llocs').innerHTML=s;
+  }
+  function temperatures(){
+    if(ciutats&&Date.now()-ciutats.quan<55*60000)return;
+    demana('https://api.open-meteo.com/v1/forecast?latitude='+LLOCS.map(function(v){return v[3];}).join(',')+'&longitude='+LLOCS.map(function(v){return v[4];}).join(',')+'&current=temperature_2m',function(j){
+      if(!j||j.length!==LLOCS.length)return;
+      ciutats={quan:Date.now(),l:j.map(function(x){return [x.current.temperature_2m];})};desa('ciutats',JSON.stringify(ciutats));pintaCiutats();
+    });
+  }
+  pintaCiutats();
   var marcs=[], marc=0, radarQuan=0, espera=0;
   function radar(){
     if(Date.now()-radarQuan<5*60000)return;radarQuan=Date.now();
     demana('https://api.rainviewer.com/public/weather-maps.json',function(j){
-      if(!j||!j.radar||!j.radar.past||!j.radar.past.length){radarQuan=0;$('rhora').textContent='No disponible';return;}
+      if(!j||!j.radar||!j.radar.past||!j.radar.past.length){radarQuan=0;$('rhora').textContent='Radar no disponible';return;}
       var g=$('pluja');g.innerHTML='';marcs=[];
       j.radar.past.slice(-7).forEach(function(f){
-        var im=document.createElementNS('http://www.w3.org/2000/svg','image');
-        im.setAttribute('width',512);im.setAttribute('height',512);im.style.opacity=0;
-        im.setAttribute('href',j.host+f.path+'/512/7/'+LLOC[0]+'/'+LLOC[1]+'/2/1_1.png');g.appendChild(im);marcs.push([im,f.time*1000]);
+        var im=new Image();im.alt='';im.draggable=false;im.style.opacity=0;
+        im.src=j.host+f.path+'/512/6/'+LLOC[0]+'/'+LLOC[1]+'/2/1_1.png';g.appendChild(im);marcs.push([im,f.time*1000]);
       });
       marc=marcs.length-1;mostraMarc();
     });
   }
-  function mostraMarc(){marcs.forEach(function(q,i){q[0].style.opacity=i===marc?.9:0;});if(marcs[marc])$('rhora').textContent=hora(new Date(marcs[marc][1]));}
+  function mostraMarc(){marcs.forEach(function(q,i){q[0].style.opacity=i===marc?.82:0;});if(marcs[marc])$('rhora').textContent='Radar '+hora(new Date(marcs[marc][1]));}
   setInterval(function(){if(pag!==2||marcs.length<2)return;if(marc===marcs.length-1&&espera++<5)return;espera=0;marc=(marc+1)%marcs.length;mostraMarc();},700);
 
   // ---------- Menú ----------
@@ -570,7 +598,7 @@ body.nit #nit{display:flex}
   });
 
   function carrega(){
-    previsio();if(pag===2)radar();
+    previsio();if(pag===2){radar();temperatures();pintaCiutats();}
     if(!font){if(!dades||Date.now()-dades.quan>3600000)dades=exemple();dades.quan=Date.now();if(dades.temps)dades.temps.hora=Date.now();pinta();return;}
     demana(font+(font.indexOf('?')<0?'?':'&')+'_='+Date.now(),function(j){if(j&&j.quan){dades=j;desa('dades',JSON.stringify(j));}pinta();});
   }
@@ -582,7 +610,8 @@ body.nit #nit{display:flex}
   function ves(p){
     pag=Math.max(0,Math.min(4,p));$('pista').style.transform='translateX('+(-20*pag)+'%)';
     [].forEach.call($('punts').children,function(b,i){b.className=i===pag?'ara':'';});
-    if(pag!==4)$('nou').blur();if(pag===2){radar();previsio();}
+    if(pag!==4)$('nou').blur();if(pag===2){radar();previsio();temperatures();}
+    document.body.setAttribute('data-p',pag);
     compta();pinta();
   }
   function inici(x,y){x0=x;y0=y;arrossega=false;}
