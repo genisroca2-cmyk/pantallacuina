@@ -34,9 +34,13 @@ button{font:inherit;color:inherit;background:none;border:0;border-radius:0;curso
 #num{font-size:12.6vw;font-weight:700;line-height:.76;letter-spacing:-.05em;margin-left:-.6vw;padding-right:1.8vw;height:9.6vw;margin-top:.35vw}
 #dia h2{font-size:2.3vw;line-height:1.2;margin-top:-.2vw}
 #dia h2 small{display:block;font-size:1.8vw;font-weight:500;color:var(--gris)}
-#ara{flex:none;width:15.5vw}
+#ara{flex:none;width:15.5vw;position:relative}
+#ara>div{transition:opacity .8s ease}
+#ara>.amagat{opacity:0}
+#cara2{position:absolute;left:0;top:1.1vw}
+#rellotge{font-size:5.1vw;font-weight:600;line-height:.86;letter-spacing:-.045em;white-space:nowrap;margin-top:.12vw}
 #t{font-size:6vw;font-weight:600;line-height:.86;letter-spacing:-.045em;white-space:nowrap}
-#tf{font-size:1.4vw;font-weight:500;color:var(--gris);margin-top:1vw}
+#tf{font-size:1.45vw;font-weight:500;line-height:1.25;color:var(--gris);margin-top:.75vw;text-wrap:balance}
 #agenda{flex:1;min-width:0;list-style:none;display:flex}
 #agenda li{flex:0 1 33.333%;min-width:0;margin-right:2.2vw}
 #agenda li:nth-child(3),#agenda li.sol{margin-right:0}
@@ -136,7 +140,7 @@ body.nit #nit{display:flex}
     <div id="fitxa"><p id="fi1"></p><p id="fi2"></p></div>
     <div id="peu">
       <div id="dia"><div id="num"></div><h2 id="data"></h2></div>
-      <div id="ara"><p id="t">–</p><p id="tf"></p></div>
+      <div id="ara"><div id="cara1"><p id="t">–</p><p id="tf"></p></div><div id="cara2" class="amagat"><p id="rellotge"></p></div></div>
       <ul id="agenda"></ul>
     </div>
   </section>
@@ -170,6 +174,7 @@ body.nit #nit{display:flex}
   var TORNA=90;                      // segons sense tocar res abans de tornar al quadre
   var REFRESCA=5;                    // minuts entre actualitzacions
   var CANVIA=60;                     // minuts entre un quadre i el següent
+  var ALTERNA=12;                    // segons de la temperatura i segons de l'hora, al mateix lloc
   var LLOC=[41.838,2.811];           // Caldes de Malavella
   // ----------------------------------
   var DIES=['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'];
@@ -413,9 +418,10 @@ body.nit #nit{display:flex}
     $('num').textContent=ara.getDate();
     var dt=$('data');dt.innerHTML='';dt.appendChild(document.createTextNode(DIES[ara.getDay()]));dt.appendChild(el('small',MESOS[ara.getMonth()]));
     var e=estacioBona(), c=previ&&previ.current;
-    if(e){$('t').textContent=n(e.fora,1)+'°';$('tf').textContent='';}
-    else if(c&&Date.now()-previ.quan<7200000){$('t').textContent=n(c.temperature_2m,1)+'°';$('tf').textContent='Segons Open-Meteo';}
-    else{$('t').textContent='–';$('tf').textContent='';}
+    if(e){$('t').textContent=n(e.fora,1)+'°';}
+    else if(c&&Date.now()-previ.quan<7200000){$('t').textContent=n(c.temperature_2m,1)+'°';}
+    else{$('t').textContent='–';}
+    $('tf').textContent=frase(ara);$('rellotge').textContent=hora(ara);
     pintaAgenda();pintaEstacio();pintaPrevisio();pintaMenu();pintaCompra();
     var av='';
     if(!font)av='Dades d’exemple';
@@ -423,6 +429,46 @@ body.nit #nit{display:flex}
     else if(Date.now()-dades.quan>20*60000)av='Sense dades noves des de les '+hora(new Date(dades.quan));
     else{var er=(dades.errors||[]).filter(function(x){return x!=='estació'||pag===1;});if(er.length)av='No s’ha pogut llegir: '+er.join(', ');}
     $('avis').textContent=missatge||av;
+  }
+  // La temperatura i l'hora comparteixen lloc i es van alternant.
+  setInterval(function(){
+    var h=$('cara2').className==='amagat';
+    if(h)$('rellotge').textContent=hora(new Date());
+    $('cara2').className=h?'':'amagat';$('cara1').className=h?'amagat':'';
+  },ALTERNA*1000);
+  // Una frase amb el que queda del dia o, a partir de les 8 del vespre, amb el que farà demà.
+  function frase(ara){
+    var o=previ&&previ.hourly;if(!o||Date.now()-previ.quan>6*3600000)return '';
+    var h=ara.getHours(),k=clau(ara),s=resum(o,k,h,23);
+    if(h<20||(s&&s.mulla))return s?s.text:'';
+    s=resum(o,clau(new Date(ara.getFullYear(),ara.getMonth(),ara.getDate()+1)),7,23);
+    return s?'Demà, '+s.text.charAt(0).toLowerCase()+s.text.slice(1):'';
+  }
+  function resum(o,k,h0,h1){
+    var a=o.time.indexOf(k+'T'+dos(h0)+':00');if(a<0)return null;
+    var N=h1-h0+1,i,moll=[],c=[],T=[];
+    for(i=0;i<N&&a+i<o.time.length;i++){c.push(o.weather_code[a+i]);T.push(o.temperature_2m[a+i]);moll.push(o.precipitation[a+i]>=.2&&o.weather_code[a+i]>=51);}
+    N=c.length;
+    function les(x){return x===1?'la 1 h':'les '+x+' h';}
+    function de(f){var q=0;for(var j=0;j<N;j++)if(f(c[j],j))q++;return q;}
+    var p=moll.indexOf(true);
+    if(p>=0){
+      // Final del primer episodi: tres hores seguides sense pluja
+      var u=p;for(i=p;i<N&&i-u<=3;i++)if(moll[i])u=i;
+      var cs=c.slice(p,u+1),neu=cs.some(function(x){return (x>=71&&x<=77)||x===85||x===86;}),tro=cs.some(function(x){return x>=95;}),xaf=cs.every(function(x){return x>=80&&x<=82;}),plug=cs.every(function(x){return x<=57;});
+      var nom=tro?'Tempesta':neu?'Neu':xaf?'Ruixats':plug?'Plugim':'Pluja',fi=h0+u+1,s;
+      if(p===0)s=u>=N-3?(N>=8?' bona part del dia':' fins a la nit'):' fins a '+les(fi);
+      else s=u-p<2?' cap a '+les(h0+p):' a partir de '+les(h0+p);
+      return {mulla:true,text:nom+s};
+    }
+    var b=0;while(b<N&&(c[b]===45||c[b]===48))b++;
+    var m=T.indexOf(Math.max.apply(null,T)),max=m>0?', amb màxima de '+n(T[m],0)+'°':'',fosc=h0>=18;
+    if(b>1&&b<N)return {text:'Boira fins a '+les(h0+b)};
+    if(b===N)return {text:'Boira la resta del dia'};
+    var clar=de(function(x){return x<=1;})/N,tapat=de(function(x){return x>=3;})/N,g=Math.floor(N/2),s1,s2;
+    s1=c.slice(0,g).filter(function(x){return x>=3;}).length/(g||1);s2=c.slice(g).filter(function(x){return x>=3;}).length/((N-g)||1);
+    var cel=N>=6&&s2-s1>.6?'S’anirà ennuvolant':N>=6&&s1-s2>.6?'S’anirà aclarint':tapat>.65?'Ennuvolat':clar>.65?(fosc?'Cel serè':'Sol'):fosc?'Alguns núvols':'Sol i núvols';
+    return {text:cel.charAt(0)==='S'&&cel.charAt(1)==='’'?cel:cel+max};
   }
   function pintaAgenda(){
     var u=$('agenda');u.innerHTML='';
