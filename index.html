@@ -10,68 +10,166 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cuina">
 <style>
+:root{--paper:#e9e6db;--tinta:#2b2c2e;--gris:#5a5952;--ratlla:#a9a79d;--blau:#4a6892;--vermell:#9e3c30;--groc:#d8b84e}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#e9e6db;color:#2b2c2e;font-family:"Avenir Next",-apple-system,"Helvetica Neue",Arial,sans-serif;position:fixed;width:100%}
-#pista{display:flex;width:200%;height:100%;transition:transform .35s ease}
-#pista.menu{transform:translateX(-50%)}
-.pag{width:50%;height:100%;padding:3.7vw}
-#p1{display:flex;flex-direction:column}
+html,body{height:100%;overflow:hidden;background:var(--paper);color:var(--tinta);font-family:"Avenir Next",-apple-system,"Helvetica Neue",Arial,sans-serif;position:fixed;width:100%;font-variant-numeric:tabular-nums}
+#pista{display:flex;width:500%;height:100%;transition:transform .35s ease}
+.pag{width:20%;height:100%;padding:3.7vw 3.7vw 4.2vw;display:flex;flex-direction:column;overflow:hidden}
+h1{font-size:4.4vw;line-height:1;font-weight:700}
+h2{font-size:2vw;font-weight:600;line-height:1.2}
+.cap{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2.2vw;flex:none}
+.cap span,.petit{font-size:1.7vw;font-weight:500;color:var(--gris)}
+button{font:inherit;color:inherit;background:none;border:0;border-radius:0;cursor:pointer}
+
+/* 1 · Principal */
 #quadre{width:100%;flex:1 1 0;min-height:0;object-fit:cover;object-position:center 60%;display:block}
 #quadre.punts{object-fit:fill;image-rendering:pixelated}
-#dades{display:flex;flex:none;height:27vw;padding-top:2.4vw}
-#temps{width:36%;display:flex;flex-direction:column;justify-content:space-between}
-h2{font-size:2.2vw;font-weight:600;line-height:1.2}
-#t{font-size:12.6vw;font-weight:600;line-height:.95;letter-spacing:-.05em;margin-left:-.5vw;white-space:nowrap}
-#extra{font-size:2.1vw;font-weight:500;line-height:1.4}
-#compra{flex:1;min-width:0;border-left:2px solid #8f8d84;padding-left:4.2vw}
-#llista{list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:2.4vw;row-gap:.8vw;margin-top:1.4vw;font-size:2.7vw;font-weight:500;line-height:1.25}
-#llista li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-#avis{position:fixed;right:3.7vw;bottom:1vw;font-size:1.5vw;color:#5a5952}
-#p2 h1{font-size:5vw;line-height:1;font-weight:700;margin-bottom:2vw}
-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:2.6vw;text-align:left;line-height:1.15}
-thead th{font-size:1.9vw;font-weight:500;color:#5a5952;padding:0 1vw 1vw 1.8vw}
-thead th:first-child{width:19%}
-tbody th,tbody td{height:7.1vw;padding:.4vw 1vw .4vw 1.8vw;border-bottom:2px solid #a9a79d}
+#fitxa{flex:none;text-align:right;padding-top:1vw;height:7vw;font-size:1.75vw;line-height:1.35;white-space:nowrap}
+#fitxa p{overflow:hidden;text-overflow:ellipsis}
+#fitxa p+p{color:var(--gris);font-size:1.6vw}
+#peu{flex:none;display:flex;height:18.6vw;align-items:stretch}
+#num{font-size:23.5vw;font-weight:700;line-height:.79;letter-spacing:-.06em;margin-left:-1.1vw;padding-right:3vw;flex:none;height:18.6vw;overflow:visible}
+#avui{flex:none;width:25vw;display:flex;flex-direction:column;justify-content:space-between}
+#avui h2{font-size:3vw;line-height:1.1}
+#avui h2 small{display:block;font-size:2.1vw;font-weight:500;color:var(--gris);margin-top:.3vw}
+#t{font-size:7.6vw;font-weight:600;line-height:.86;letter-spacing:-.045em;white-space:nowrap}
+#tf{font-size:1.5vw;font-weight:500;color:var(--gris);margin-top:.9vw;height:1.8vw}
+#agenda{flex:1;min-width:0;border-left:2px solid var(--ratlla);padding-left:2.6vw;list-style:none;display:flex;flex-direction:column;justify-content:space-between}
+#agenda li{overflow:hidden}
+#agenda b,#agenda span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#agenda b{font-size:2.2vw;font-weight:600;line-height:1.2}
+#agenda span{font-size:1.6vw;font-weight:500;color:var(--gris);line-height:1.25}
+#agenda.buida{justify-content:flex-start}
+
+/* 2 · Estació */
+#est{flex:1;display:flex;min-height:0}
+#gran{width:36%;flex:none;display:flex;flex-direction:column;justify-content:space-between;padding-right:2vw}
+.temp b{display:block;font-weight:600;letter-spacing:-.05em;line-height:.95;white-space:nowrap}
+.temp.f b{font-size:15vw;margin:.6vw 0 1vw -.6vw}
+.temp.d b{font-size:8.6vw;margin:.4vw 0 .6vw -.3vw}
+.temp p{font-size:1.9vw;font-weight:500;line-height:1.4}
+#dades{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);border-left:2px solid var(--ratlla);padding-left:3.4vw;column-gap:3vw}
+#dades div{border-top:2px solid var(--ratlla);padding-top:1vw;min-width:0}
+#dades div:nth-child(-n+2){border-top:0;padding-top:0}
+#dades h2{font-size:1.8vw;color:var(--gris);font-weight:500}
+#dades b{display:block;font-size:4.7vw;font-weight:600;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
+#dades b small{font-size:2.1vw;font-weight:500;letter-spacing:0;margin-left:.5vw}
+#dades p{font-size:1.6vw;font-weight:500;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buit{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:2.6vw;line-height:1.45;font-weight:500;color:var(--gris)}
+
+/* 3 · Previsió */
+#prev{flex:1;display:flex;min-height:0}
+#esq{flex:1;min-width:0;padding-right:3vw;display:flex;flex-direction:column}
+#hores{width:100%;height:18.5vw;flex:none;display:block;margin:.6vw 0 1.6vw}
+#hores text{font-size:15px;font-weight:600;fill:var(--tinta);text-anchor:middle}
+#hores .h{font-weight:500;fill:var(--gris);font-size:14px}
+#dies{flex:1;display:flex;flex-direction:column}
+#dies li{flex:1;list-style:none;display:flex;align-items:center;border-top:2px solid var(--ratlla);font-size:2.05vw;font-weight:600}
+#dies .d{width:11.6vw}#dies svg.ic{width:3.7vw;height:3.7vw;flex:none}
+#dies .p{width:8vw;padding-left:1.2vw;font-size:1.65vw;font-weight:500;color:var(--blau);white-space:nowrap}
+#dies .m{width:4vw;text-align:right;color:var(--gris);font-weight:500}#dies .M{width:4vw;text-align:right}
+#dies .r{flex:1;height:.7vw;margin:0 1vw 0 1.4vw;position:relative;background:#d3d0c4;border-radius:1vw}
+#dies .r i{position:absolute;top:0;bottom:0;background:var(--tinta);border-radius:1vw}
+#radar{width:36%;flex:none;display:flex;flex-direction:column}
+#mapa{flex:1;min-height:0;width:100%;display:block;margin-top:.6vw;background:#d5d9d6}
+#mapa text{font-size:12.5px;font-weight:600;fill:var(--tinta);paint-order:stroke;stroke:#f1efe6;stroke-width:3px;stroke-linejoin:round}
+#mapa image{mix-blend-mode:multiply}
+.fila{display:flex;justify-content:space-between;align-items:baseline}
+
+/* 4 · Menú */
+table{width:100%;flex:1;border-collapse:collapse;table-layout:fixed;font-size:2.35vw;text-align:left;line-height:1.15}
+thead th{font-size:1.8vw;font-weight:500;color:var(--gris);padding:0 1vw .8vw 1.6vw;height:1px}
+thead th:first-child{width:21%}
+tbody th,tbody td{padding:.3vw 1vw .3vw 1.6vw;border-bottom:2px solid var(--ratlla);font-weight:500}
 tbody th{font-weight:600}
+tbody th small{font-size:1.7vw;font-weight:500;color:var(--gris);margin-left:.6vw}
 tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
-tr.avui th,tr.avui td{background:#2b2c2e;color:#f4f2ea;font-weight:700;border:0}
+tr.passat{color:#77756b}tr.passat small{color:inherit}
+tr.avui th,tr.avui td{background:var(--tinta);color:#f4f2ea;font-weight:700;border:0}
+tr.avui small{color:inherit}
+td em{font-style:normal;font-size:1.5vw;font-weight:600;border:1.5px solid currentColor;border-radius:1vw;padding:.05vw .7vw;margin-left:.7vw;white-space:nowrap}
+.pas{font-size:2vw;font-weight:600;padding:1.1vw 0 1.1vw 2vw;margin:-1.1vw 0}
+
+/* 5 · Compra */
+#afegir{display:flex;flex:none;margin-bottom:1.6vw;border-bottom:3px solid var(--tinta)}
+#nou{flex:1;min-width:0;font:inherit;font-size:2.9vw;font-weight:500;color:inherit;background:none;border:0;border-radius:0;outline:0;padding:.9vw 0;-webkit-user-select:text;user-select:text;-webkit-appearance:none}
+#nou::placeholder{color:#77756b}
+#afegir button{font-size:2.2vw;font-weight:700;padding:0 0 0 2.4vw}
+#cistella{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;list-style:none;columns:2;column-gap:4vw}
+#cistella li{break-inside:avoid;-webkit-column-break-inside:avoid;border-bottom:2px solid var(--ratlla)}
+#cistella button{display:flex;align-items:center;width:100%;min-height:6.3vw;text-align:left;font-size:2.8vw;font-weight:500;line-height:1.2;padding:.6vw 0}
+#cistella i{flex:none;width:2.9vw;height:2.9vw;border:.28vw solid var(--tinta);border-radius:50%;margin-right:1.7vw}
+#cistella .fet{color:#77756b;text-decoration:line-through;text-decoration-thickness:.25vw}
+#cistella .fet i{background:var(--tinta)}
+#cistella .nova{color:#77756b}
+
+#punts{position:fixed;left:0;right:0;bottom:.5vw;display:flex;justify-content:center}
+#punts button{padding:1vw}
+#punts i{display:block;width:.8vw;height:.8vw;border-radius:50%;background:#bdbaae}
+#punts .ara i{background:var(--tinta)}
+#avis{position:fixed;right:3.7vw;bottom:1vw;font-size:1.4vw;color:var(--gris);max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #nit{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;color:#4a4841;font-size:9vw;font-weight:500;align-items:center;justify-content:center}
 body.nit #nit{display:flex}
-@media (orientation:portrait){#dades{height:36vw}#t{font-size:15vw}#llista{font-size:3.1vw}}
 @media (prefers-reduced-motion:reduce){#pista{transition:none}}
 </style>
 </head>
 <body>
 <div id="pista">
-  <section class="pag" id="p1">
+  <section class="pag">
     <img id="quadre" draggable="false" src="pintura.png" alt="Pintura d’una masia entre camps de blat i roselles">
-    <div id="dades">
-      <div id="temps"><h2 id="data"></h2><p id="t">–</p><p id="extra"></p></div>
-      <div id="compra"><h2>Comprar</h2><ul id="llista"></ul></div>
+    <div id="fitxa"><p id="fi1"></p><p id="fi2"></p></div>
+    <div id="peu">
+      <div id="num"></div>
+      <div id="avui"><h2 id="data"></h2><div><p id="t">–</p><p id="tf"></p></div></div>
+      <ul id="agenda"></ul>
     </div>
   </section>
-  <section class="pag" id="p2">
-    <h1>Menú</h1>
+  <section class="pag">
+    <div class="cap"><h1>Estació</h1><span id="ehora"></span></div>
+    <div id="est"></div>
+  </section>
+  <section class="pag">
+    <div class="cap"><h1>Previsió</h1><span>Caldes de Malavella</span></div>
+    <div id="prev">
+      <div id="esq"><div class="fila"><h2>Pròximes 24 hores</h2><span class="petit" id="plou"></span></div><svg id="hores" viewBox="0 0 560 190" preserveAspectRatio="none"></svg><ul id="dies"></ul></div>
+      <div id="radar"><div class="fila"><h2>Radar de pluja</h2><span class="petit" id="rhora"></span></div>
+        <svg id="mapa" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid slice"><path d="M298.6 -20L297.7 -16.3L297.7 -13.8L300.4 -12.5L300.4 -7.5L299 7.6L297.7 21.4L297.7 31.5L298.4 37.8L297.1 48.2L297.7 61.6L299 71.6L299.7 80L302.3 82.9L306.2 85L311.5 85.8L315.4 87.1L316.7 89.6L316.7 92.5L316.7 95.4L318 97.9L319.4 99.6L322.6 104.1L323.3 109.6L323.3 110.4L315.4 111.6L310.8 112.1L306.2 111.2L302.3 110L300.4 108.7L298.4 107.1L297.1 104.6L295.8 102.1L294.5 101.6L289.2 101.2L287.2 100.8L284 102.9L278.1 100.8L272.2 105.4L269.5 105.8L266.3 105.8L263 106.2L260.4 107.9L255.1 113.3L251.9 115L247.9 115.8L240.7 114.6L237.4 115L234.2 116.6L226.3 122.5L225 125L226.3 129.5L228.9 132L228.9 133.3L224.3 133.3L219.7 132.5L211.9 129.5L207.9 130L206.6 131.2L205.3 134.9L204 136.2L202 136.2L200.1 135.8L196.1 133.7L192.9 132.9L189.6 130L186.3 126.2L185 122.1L182.4 122.1L176.5 120.8L166 115.8L164 113.7L158.8 110.8L152.9 111.6L141.8 115L133.2 114.1L130.6 115.4L129.3 116.6L128 120.4L127.3 121.6L122.7 125L120.1 128.3L117.5 130L114.9 130.4L110.3 131.2L107.7 130.8L105.1 129.1L101.8 126.2L99.8 122.5L97.8 113.3L95.2 109.1L92.6 107.9L88.7 107.5L84.7 106.6L74.3 99.6L70.3 97.9L59.2 96.2L55.9 95L55.9 94.1L55.9 93.7L55.2 92.9L55.9 86.6L57.9 81.2L61.1 78.3L65.7 77.9L65.1 76.6L63.1 74.5L59.2 73.3L55.9 71.2L57.9 66.2L36.9 64.1L34.9 63.3L25.1 56.6L22.5 56.6L17.2 58.7L11.3 58.2L8.7 68.3L4.8 69.9L2.2 66.2L-1.1 57.8L-5 53.2L-7.7 47.4L-9.6 46.5L-10.9 46.1L-12.3 45.3L-11.6 41.9L-15.5 40.7L-20 40.7L-20 -20ZM-20 40.7L-15.5 40.7L-11.6 41.9L-12.3 45.3L-10.9 46.1L-9.6 46.5L-7.7 47.4L-5 53.2L-1.1 57.8L2.2 66.2L4.8 69.9L3.5 71.2L2.8 73.7L2.2 76.2L4.1 77L4.1 78.3L0.8 83.3L0.2 86.2L4.1 85.8L7.4 88.3L8.1 92.5L4.8 95L3.5 95.4L0.2 96.6L6.1 105L6.1 107.9L8.1 109.6L19.2 110.8L20.5 110.8L22.5 109.6L23.8 108.3L24.4 106.6L25.8 105.8L36.9 104.1L42.8 101.6L44.8 95L45.4 94.1L46.1 94.1L46.7 94.1L46.7 95L49.3 95.8L51.3 95.8L53.3 94.6L55.2 92.9L55.9 93.7L55.9 94.1L55.9 95L59.2 96.2L70.3 97.9L74.3 99.6L84.7 106.6L88.7 107.5L92.6 107.9L95.2 109.1L97.8 113.3L99.8 122.5L101.8 126.2L105.1 129.1L107.7 130.8L110.3 131.2L114.9 130.4L117.5 130L120.1 128.3L122.7 125L127.3 121.6L128 120.4L129.3 116.6L130.6 115.4L133.2 114.1L141.8 115L152.9 111.6L158.8 110.8L164 113.7L166 115.8L176.5 120.8L182.4 122.1L185 122.1L186.3 126.2L189.6 130L192.9 132.9L196.1 133.7L200.1 135.8L202 136.2L204 136.2L205.3 134.9L206.6 131.2L207.9 130L211.9 129.5L219.7 132.5L224.3 133.3L228.9 133.3L228.9 132L226.3 129.5L225 125L226.3 122.5L234.2 116.6L237.4 115L240.7 114.6L247.9 115.8L251.9 115L255.1 113.3L260.4 107.9L263 106.2L266.3 105.8L269.5 105.8L272.2 105.4L278.1 100.8L284 102.9L287.2 100.8L289.2 101.2L294.5 101.6L295.8 102.1L297.1 104.6L298.4 107.1L300.4 108.7L302.3 110L306.2 111.2L310.8 112.1L315.4 111.6L323.3 110.4L322.6 113.7L321.3 118.7L322 122.9L322 127L324.6 130.4L327.9 132.9L331.8 132L335.7 132L338.4 135.4L339.7 135.4L341.6 133.7L343.6 134.1L348.2 137L344.3 145.8L343 148.2L343 152L341 153.6L339.7 154.9L338.4 157.4L335.1 156.1L328.5 157.4L322.6 154.9L321.3 152.8L318 153.2L314.1 157.4L312.1 162.8L311.5 171.5L311.5 177.3L312.8 181.9L315.4 185.2L322 188.9L325.3 193.5L329.2 199.7L329.2 202.6L326.6 205.1L325.9 208.4L327.2 212.1L327.9 217.1L328.5 218.7L329.2 220L332.5 222.9L333.1 224.9L332.5 229.5L327.9 237.3L325.9 243.5L322.6 246.8L318 254.2L311.5 253.8L304.9 258.8L303 265.4L297.7 268.7L281.3 281.5L278.1 286.8L272.2 288L268.2 289.3L263 290.5L261 290.9L260.4 291.3L257.8 294.2L257.1 295L256.4 297.1L254.5 297.5L252.5 297.1L249.9 302.9L227 312.7L190.3 330L186.3 333.7L175.8 341.1L162.1 346.8L156.8 350.9L152.2 357.5L143.1 373L137.8 380.4L131.9 386.1L119.5 393.1L112.3 395.1L99.8 396.4L87.4 399.6L83.4 402.1L81.5 402.5L75.6 402.1L40.2 413.1L24.4 414.4L-20 431ZM105.1 107.9L101.1 107.5L98.5 105.4L98.5 102.5L100.5 97.9L102.4 97.1L104.4 99.6L106.4 103.7L108.3 107.1L107.7 107.5L105.7 107.9L105.1 107.9ZM55.2 92.9L53.3 94.6L51.3 95.8L49.3 95.8L46.7 95L46.7 94.1L46.1 94.1L45.4 94.1L44.8 95L42.8 101.6L36.9 104.1L25.8 105.8L24.4 106.6L23.8 108.3L22.5 109.6L20.5 110.8L19.2 110.8L8.1 109.6L6.1 107.9L6.1 105L0.2 96.6L3.5 95.4L4.8 95L8.1 92.5L7.4 88.3L4.1 85.8L0.2 86.2L0.8 83.3L4.1 78.3L4.1 77L2.2 76.2L2.8 73.7L3.5 71.2L4.8 69.9L8.7 68.3L11.3 58.2L17.2 58.7L22.5 56.6L25.1 56.6L34.9 63.3L36.9 64.1L57.9 66.2L55.9 71.2L59.2 73.3L63.1 74.5L65.1 76.6L65.7 77.9L61.1 78.3L57.9 81.2L55.9 86.6L55.2 92.9Z" fill="#f1efe6" stroke="#77756b" stroke-width="1.2"/><path d="M323.3 110.4L315.4 111.6L310.8 112.1L306.2 111.2L302.3 110L300.4 108.7L298.4 107.1L297.1 104.6L295.8 102.1L294.5 101.6L289.2 101.2L287.2 100.8L284 102.9L278.1 100.8L272.2 105.4L269.5 105.8L266.3 105.8L263 106.2L260.4 107.9L255.1 113.3L251.9 115L247.9 115.8L240.7 114.6L237.4 115L234.2 116.6L226.3 122.5L225 125L226.3 129.5L228.9 132L228.9 133.3L224.3 133.3L219.7 132.5L211.9 129.5L207.9 130L206.6 131.2L205.3 134.9L204 136.2L202 136.2L200.1 135.8L196.1 133.7L192.9 132.9L189.6 130L186.3 126.2L185 122.1L182.4 122.1L176.5 120.8L166 115.8L164 113.7L158.8 110.8L152.9 111.6L141.8 115L133.2 114.1L130.6 115.4L129.3 116.6L128 120.4L127.3 121.6L122.7 125L120.1 128.3L117.5 130L114.9 130.4L110.3 131.2L107.7 130.8L105.1 129.1L101.8 126.2L99.8 122.5L97.8 113.3L95.2 109.1L92.6 107.9L88.7 107.5L84.7 106.6L74.3 99.6L70.3 97.9L59.2 96.2L55.9 95L55.9 94.1L55.9 93.7L55.2 92.9L55.9 86.6L57.9 81.2L61.1 78.3L65.7 77.9L65.1 76.6L63.1 74.5L59.2 73.3L55.9 71.2L57.9 66.2L36.9 64.1L34.9 63.3L25.1 56.6L22.5 56.6L17.2 58.7L11.3 58.2L8.7 68.3L4.8 69.9L2.2 66.2L-1.1 57.8L-5 53.2L-7.7 47.4L-9.6 46.5L-10.9 46.1L-12.3 45.3L-11.6 41.9L-15.5 40.7L-37.8 40.7L-44.4 42.4L-46.3 42.4L-49 39.8L-50.9 36.5L-52.2 32.7L-54.2 29L-57.5 26.5M105.1 107.9L105.7 107.9L107.7 107.5L108.3 107.1L106.4 103.7L104.4 99.6L102.4 97.1L100.5 97.9L98.5 102.5L98.5 105.4L101.1 107.5L105.1 107.9M4.8 69.9L3.5 71.2L2.8 73.7L2.2 76.2L4.1 77L4.1 78.3L0.8 83.3L0.2 86.2L4.1 85.8L7.4 88.3L8.1 92.5L4.8 95L3.5 95.4L0.2 96.6L6.1 105L6.1 107.9L8.1 109.6L19.2 110.8L20.5 110.8L22.5 109.6L23.8 108.3L24.4 106.6L25.8 105.8L36.9 104.1L42.8 101.6L44.8 95L45.4 94.1L46.1 94.1L46.7 94.1L46.7 95L49.3 95.8L51.3 95.8L53.3 94.6L55.2 92.9" fill="none" stroke="#a9a79d" stroke-width="1.2"/><g id="pluja"></g><g id="llocs"></g></svg>
+        <span class="petit" style="font-size:1.3vw;margin-top:.5vw">Dades: Open-Meteo i RainViewer</span></div>
+    </div>
+  </section>
+  <section class="pag">
+    <div class="cap"><h1>Menú</h1><button class="pas" id="setm"></button></div>
     <table><thead><tr><th scope="col">Dia</th><th scope="col">Dinar</th><th scope="col">Sopar</th></tr></thead><tbody id="setmana"></tbody></table>
   </section>
+  <section class="pag">
+    <div class="cap"><h1>Compra</h1><span id="quants"></span></div>
+    <form id="afegir" action="#"><input id="nou" type="text" maxlength="100" placeholder="Afegeix un producte" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" aria-label="Producte nou"><button type="submit">Afegeix</button></form>
+    <ul id="cistella"></ul>
+  </section>
 </div>
+<div id="punts"></div>
 <div id="avis"></div>
 <div id="nit"></div>
 <script>
 (function(){
   // ---- Ajustos que pots canviar ----
   var NIT_INICI=23, NIT_FI=6.5;      // hores en què la pantalla es queda negra
-  var TORNA=60;                      // segons que es veu el menú abans de tornar sol
+  var TORNA=90;                      // segons sense tocar res abans de tornar al quadre
   var REFRESCA=5;                    // minuts entre actualitzacions
   var CANVIA=60;                     // minuts entre un quadre i el següent
+  var LLOC=[41.838,2.811];           // Caldes de Malavella
   // ----------------------------------
   var DIES=['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'];
   var MESOS=['de gener','de febrer','de març','d’abril','de maig','de juny','de juliol','d’agost','de setembre','d’octubre','de novembre','de desembre'];
   function $(i){return document.getElementById(i);}
+  function el(t,txt,c){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e;}
   function desa(k,v){try{localStorage.setItem(k,v);}catch(e){}}
   function llegeix(k){try{return localStorage.getItem(k);}catch(e){return null;}}
-  function clau(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
-  function n(v,dec){return v==null?'–':v.toFixed(dec).replace('.',',').replace('-','−');}
+  function recorda(k){try{return JSON.parse(llegeix(k));}catch(e){return null;}}
+  function dos(x){return ('0'+x).slice(-2);}
+  function clau(d){return d.getFullYear()+'-'+dos(d.getMonth()+1)+'-'+dos(d.getDate());}
+  function hora(d){return d.getHours()+':'+dos(d.getMinutes());}
+  function n(v,dec){if(v==null||isNaN(v))return '–';var s=(+v).toFixed(dec);if(/^-0([.]0+)?$/.test(s))s=s.slice(1);return s.replace('.',',').replace('-','−');}
 
   // L'adreça privada va després del # i no s'envia mai a GitHub.
   var font=null, m=location.hash.match(/^#s=(.+)$/);
@@ -80,61 +178,61 @@ body.nit #nit{display:flex}
   if(font&&!/^https:\/\/script\.google\.com\//.test(font))font=null;
   if(font)desa('font',font);
 
-  // Quadres de domini públic, de Wikimedia Commons. El número és l'altura per on es retalla (0 dalt, 100 baix).
+  // Quadres de domini públic, de Wikimedia Commons: arxiu, alçada del retall (0 dalt, 100 baix), títol, autor, any, descripció.
   var OBRES=[
-    ["6/63/Vincent_van_Gogh_-_Wheat_Field_with_Cypresses_-_Google_Art_Project.jpg", 88],
-    ["e/e7/Vincent_van_Gogh_-_Green_Field_-_Google_Art_Project.jpg", 30],
-    ["8/86/Gogh,_Vincent_van_-_Landscape_at_Saint-Rémy_(Enclosed_Field_with_Peasant)_-_Google_Art_Project.jpg", 30],
-    ["a/a6/Vincent_van_Gogh_-_Wheatfield_-_Google_Art_Project.jpg", 30],
-    ["9/98/Vincent_van_Gogh_-_Wheatfield_under_thunderclouds_-_Google_Art_Project.jpg", 50],
-    ["d/d5/Vincent_van_Gogh_-_Wheatfield_with_a_reaper_-_Google_Art_Project.jpg", 30],
-    ["f/f7/Vincent_van_Gogh_-_House_at_Auvers_-_Google_Art_Project.jpg", 50],
-    ["5/54/Vincent_Van_Gogh_-_Wheatfield_With_Cornflowers_-_Google_Art_Project.jpg", 30],
-    ["4/48/Vincent_van_Gogh_-_Montmartre-_molens_en_moestuinen_-_Google_Art_Project.jpg", 75],
-    ["b/bb/Vincent_van_Gogh_-_Montmartre-_achter_de_Moulin_de_la_Galette_-_Google_Art_Project.jpg", 55],
-    ["a/ad/Vincent_van_Gogh_-_Tuin_in_Montmartre_met_geliefden_-_Google_Art_Project.jpg", 60],
-    ["8/89/Claude_Monet_-_Poppy_Field_-_Google_Art_Project.jpg", 55],
-    ["5/51/Claude_Monet_-_Poppy_Field_-_Google_Art_Project_(430231).jpg", 50],
-    ["e/e2/Claude_Monet_-_Poppy_Field_in_a_Hollow_near_Giverny_-_Google_Art_Project.jpg", 40],
-    ["a/a4/Claude_Monet_-_Cliff_Walk_at_Pourville_-_Google_Art_Project.jpg", 55],
-    ["2/2b/Claude_Monet_-_The_Young_Ladies_of_Giverny,_Sun_Effect_-_Google_Art_Project.jpg", 50],
-    ["7/7a/Claude_Monet_-_Haystacks_-_Google_Art_Project.jpg", 65],
-    ["f/ff/Claude_Monet_-_Haystacks,_end_of_Summer_-_Google_Art_Project.jpg", 55],
-    ["a/aa/Claude_Monet_-_Road_of_La_Roche-Guyon_-_Google_Art_Project.jpg", 60],
-    ["1/12/Claude_Monet_-_Road_at_La_Cavée,_Pourville_-_Google_Art_Project.jpg", 50],
-    ["0/08/Camille_Pissarro_-_The_Harvest_-_Google_Art_Project.jpg", 50],
-    ["4/4f/Camille_Pissarro_-_La_Récolte_des_Foins,_Éragny_-_Google_Art_Project.jpg", 60],
-    ["b/b1/Camille_Pissarro_-_Landscape_near_Pontoise,_the_Auvers_Road,_1881_-_Google_Art_Project.jpg", 50],
-    ["2/2b/Camille_Pissarro_-_Peasants'_houses,_Eragny_-_Google_Art_Project.jpg", 50],
-    ["d/d9/Camille_Pissarro_-_Sunset_at_Eragny_-_Google_Art_Project.jpg", 80],
-    ["a/a6/Camille_Pissarro_-_Morning_Sunlight_Effect,_Eragny_-_Google_Art_Project.jpg", 50],
-    ["4/48/Camille_Pissarro_-_Sunlight_on_the_Road,_Pontoise_-_Google_Art_Project.jpg", 50],
-    ["8/81/Camille_Pissarro_-_Route_de_Versailles,_Rocquencourt_-_Google_Art_Project.jpg", 60],
-    ["a/ac/Camille_Pissarro_-_The_Marne_at_Chennevières_-_Google_Art_Project.jpg", 60],
-    ["6/6c/Camille_Pissarro_(French_-_Houses_at_Bougival_(Autumn)_-_Google_Art_Project.jpg", 60],
-    ["8/8e/Camille_Pissarro_-_The_Hay_Cart,_Montfoucault_-_Google_Art_Project.jpg", 50],
-    ["b/bb/Camille_Pissarro_-_Near_Sydenham_Hill_-_Google_Art_Project.jpg", 60],
-    ["d/db/Camille_Jacob_Pissarro_-_The_Oise_near_Pontoise_in_Grey_Weather_-_Google_Art_Project.jpg", 50],
-    ["c/c1/Alfred_Sisley_-_Saint-Mammès._June_Sunshine_-_Google_Art_Project.jpg", 75],
-    ["a/a2/Alferd_Sisley_-_Banks_of_the_Loing_-_Autumn_Effect,_1881_-_Google_Art_Project.jpg", 60],
-    ["a/a2/Alfred_Sisley_-_The_Terrace_at_Saint-Germain,_Spring_-_Google_Art_Project.jpg", 60],
-    ["a/a9/Alfred_Sisley_-_The_Loing's_Canal_-_Google_Art_Project.jpg", 70],
-    ["5/5e/Alfred_Sisley_-_June_Morning_in_Saint-Mammès_-_Google_Art_Project.jpg", 65],
-    ["8/8d/Alfred_Sisley_-_Orchard_in_Spring,_By_-_Google_Art_Project.jpg", 75],
-    ["c/c4/Alfred_Sisley_-_Moret-_The_Banks_of_the_River_Loing,_1877_-_Google_Art_Project.jpg", 75],
-    ["d/df/Alfred_Sisley_-_Un_sentier_aux_Sablons_(A_path_at_Les_Sablons)_-_Google_Art_Project.jpg", 50],
-    ["b/b2/Alfred_Sisley_-_Aqueduct_at_Marly_-_Google_Art_Project.jpg", 40],
-    ["7/76/Alfred_Sisley_-_Landscape_at_Louveciennes_-_Google_Art_Project.jpg", 50],
-    ["9/9a/Alfred_Sisley_-_Barges_on_the_Loing_at_Saint-Mammès_-_Google_Art_Project.jpg", 60],
-    ["4/4b/Paul_Cézanne_-_Poplars_-_Google_Art_Project.jpg", 60],
-    ["9/95/Paul_Cézanne_-_Avenue_of_Chestnut_Trees_at_the_Jas_de_Bouffan_-_Google_Art_Project.jpg", 50],
-    ["c/c0/Paul_Cézanne_-_Chestnut_Trees_at_Jas_de_Bouffan_-_Google_Art_Project.jpg", 60]
+    ["6/63/Vincent_van_Gogh_-_Wheat_Field_with_Cypresses_-_Google_Art_Project.jpg", 88, "Camp de blat amb xiprers", "Vincent van Gogh", "1889", "Blat madur, xiprers i núvols que giren, pintats a Sant Romieg de Provença."],
+    ["e/e7/Vincent_van_Gogh_-_Green_Field_-_Google_Art_Project.jpg", 30, "Camp verd", "Vincent van Gogh", "1889", "L’herba alta es mou al vent davant d’un xiprer i una casa clara."],
+    ["8/86/Gogh,_Vincent_van_-_Landscape_at_Saint-Rémy_(Enclosed_Field_with_Peasant)_-_Google_Art_Project.jpg", 30, "Camp tancat amb pagès", "Vincent van Gogh", "1889", "Un pagès travessa el camp llaurat al peu de les muntanyes de Sant Romieg."],
+    ["a/a6/Vincent_van_Gogh_-_Wheatfield_-_Google_Art_Project.jpg", 30, "Camp de blat", "Vincent van Gogh", "1888", "Els sembrats d’Arle al juny, mig verds i mig daurats, a punt per segar."],
+    ["9/98/Vincent_van_Gogh_-_Wheatfield_under_thunderclouds_-_Google_Art_Project.jpg", 50, "Camp de blat sota núvols de tempesta", "Vincent van Gogh", "1890", "Cel blau fosc sobre camps immensos, pintat el juliol del seu últim estiu."],
+    ["d/d5/Vincent_van_Gogh_-_Wheatfield_with_a_reaper_-_Google_Art_Project.jpg", 30, "Camp de blat amb segador", "Vincent van Gogh", "1889", "Un segador gairebé es perd dins d’un mar de blat groc, sota un cel verdós."],
+    ["f/f7/Vincent_van_Gogh_-_House_at_Auvers_-_Google_Art_Project.jpg", 0, "Casa a Auvers", "Vincent van Gogh", "1890", "Les espigues omplen la tela i la casa queda arraconada a dalt de tot."],
+    ["5/54/Vincent_Van_Gogh_-_Wheatfield_With_Cornflowers_-_Google_Art_Project.jpg", 30, "Camp de blat amb blauets", "Vincent van Gogh", "1890", "El vent pentina el blat i hi fa sortir els punts blaus de les flors."],
+    ["4/48/Vincent_van_Gogh_-_Montmartre-_molens_en_moestuinen_-_Google_Art_Project.jpg", 75, "Montmartre: molins i horts", "Vincent van Gogh", "1887", "Quan Montmartre encara era un poble, amb horts i molins als afores de París."],
+    ["b/bb/Vincent_van_Gogh_-_Montmartre-_achter_de_Moulin_de_la_Galette_-_Google_Art_Project.jpg", 55, "Montmartre: darrere el Moulin de la Galette", "Vincent van Gogh", "1887", "Horts i tanques de fusta amb la plana de París que s’obre al fons."],
+    ["a/ad/Vincent_van_Gogh_-_Tuin_in_Montmartre_met_geliefden_-_Google_Art_Project.jpg", 60, "Jardí amb enamorats", "Vincent van Gogh", "1887", "Parelles que passegen entre els arbres, fetes amb pinzellades curtes i clares."],
+    ["8/89/Claude_Monet_-_Poppy_Field_-_Google_Art_Project.jpg", 55, "Les roselles", "Claude Monet", "1873", "Dues figures baixen per un prat ple de roselles, prop d’Argenteuil."],
+    ["5/51/Claude_Monet_-_Poppy_Field_-_Google_Art_Project_(430231).jpg", 50, "Camp de roselles", "Claude Monet", "1881", "Un sol arbre s’aixeca sobre la línia plana d’un camp vermellós."],
+    ["e/e2/Claude_Monet_-_Poppy_Field_in_a_Hollow_near_Giverny_-_Google_Art_Project.jpg", 40, "Camp de roselles en una fondalada", "Claude Monet", "1885", "Una catifa vermella ocupa el fons d’una petita vall, a la vora de Giverny."],
+    ["a/a4/Claude_Monet_-_Cliff_Walk_at_Pourville_-_Google_Art_Project.jpg", 55, "Passeig pel penya-segat de Pourville", "Claude Monet", "1882", "Dues dones miren el mar des de dalt, en un dia de vent a Normandia."],
+    ["2/2b/Claude_Monet_-_The_Young_Ladies_of_Giverny,_Sun_Effect_-_Google_Art_Project.jpg", 50, "Les senyoretes de Giverny", "Claude Monet", "1894", "No són persones: són garbes de blat, dretes al sol com si fessin rotllana."],
+    ["7/7a/Claude_Monet_-_Haystacks_-_Google_Art_Project.jpg", 65, "Els pallers", "Claude Monet", "1885", "A l’ombra d’un paller, dues figures descansen de la calor de l’estiu."],
+    ["f/ff/Claude_Monet_-_Haystacks,_end_of_Summer_-_Google_Art_Project.jpg", 55, "Pallers, final d’estiu", "Claude Monet", "1891", "En va pintar una sèrie sencera per veure com canviava la llum."],
+    ["a/aa/Claude_Monet_-_Road_of_La_Roche-Guyon_-_Google_Art_Project.jpg", 60, "El camí de La Roche-Guyon", "Claude Monet", "1880", "Un camí pàl·lid s’enfila entre turons amb la llum suau del dia."],
+    ["1/12/Claude_Monet_-_Road_at_La_Cavée,_Pourville_-_Google_Art_Project.jpg", 50, "El camí de La Cavée", "Claude Monet", "1882", "Un sender s’enfonsa entre dos marges d’herba i, al final, apareix el mar."],
+    ["0/08/Camille_Pissarro_-_The_Harvest_-_Google_Art_Project.jpg", 50, "La sega", "Camille Pissarro", "1882", "Dones i homes lliguen garbes en un camp que arriba fins al poble."],
+    ["4/4f/Camille_Pissarro_-_La_Récolte_des_Foins,_Éragny_-_Google_Art_Project.jpg", 60, "La recollida del fenc, Éragny", "Camille Pissarro", "1887", "Pintat a puntets de color pur, com feia aleshores el seu amic Seurat."],
+    ["b/b1/Camille_Pissarro_-_Landscape_near_Pontoise,_the_Auvers_Road,_1881_-_Google_Art_Project.jpg", 50, "La carretera d’Auvers", "Camille Pissarro", "1881", "Un paisatge dels voltants de Pontoise, on va viure i pintar molts anys."],
+    ["2/2b/Camille_Pissarro_-_Peasants'_houses,_Eragny_-_Google_Art_Project.jpg", 50, "Cases de pagès, Éragny", "Camille Pissarro", "1887", "Un hort, una tanca verda i una pagesa, fets amb milers de tocs de color."],
+    ["d/d9/Camille_Pissarro_-_Sunset_at_Eragny_-_Google_Art_Project.jpg", 80, "Posta de sol a Éragny", "Camille Pissarro", "1890", "L’últim sol il·lumina un cel groc i violeta darrere una filera d’arbres."],
+    ["a/a6/Camille_Pissarro_-_Morning_Sunlight_Effect,_Eragny_-_Google_Art_Project.jpg", 50, "Sol de matí a Éragny", "Camille Pissarro", "1899", "La llum del matí es cola entre els arbres del prat de davant de casa seva."],
+    ["4/48/Camille_Pissarro_-_Sunlight_on_the_Road,_Pontoise_-_Google_Art_Project.jpg", 50, "Sol a la carretera, Pontoise", "Camille Pissarro", "1874", "Un genet i una dona es creuen en un camí ple d’ombres d’arbre."],
+    ["8/81/Camille_Pissarro_-_Route_de_Versailles,_Rocquencourt_-_Google_Art_Project.jpg", 60, "La carretera de Versalles, Rocquencourt", "Camille Pissarro", "1871", "Una carretera ampla i tranquil·la, amb més cel que terra."],
+    ["a/ac/Camille_Pissarro_-_The_Marne_at_Chennevières_-_Google_Art_Project.jpg", 60, "El Marne a Chennevières", "Camille Pissarro", "1864–1865", "Obra de joventut: un riu quiet com un mirall sota el turó."],
+    ["6/6c/Camille_Pissarro_(French_-_Houses_at_Bougival_(Autumn)_-_Google_Art_Project.jpg", 60, "Cases a Bougival, tardor", "Camille Pissarro", "1870", "Fulles seques, arbres pelats i teulades vermelles a la vora de París."],
+    ["8/8e/Camille_Pissarro_-_The_Hay_Cart,_Montfoucault_-_Google_Art_Project.jpg", 50, "El carro de fenc, Montfoucault", "Camille Pissarro", "1879", "Descarreguen el fenc davant del graner, amb els cavalls blancs que s’esperen."],
+    ["b/bb/Camille_Pissarro_-_Near_Sydenham_Hill_-_Google_Art_Project.jpg", 60, "Prop de Sydenham Hill", "Camille Pissarro", "1871", "Camps verds als afores de Londres, on s’havia refugiat de la guerra."],
+    ["d/db/Camille_Jacob_Pissarro_-_The_Oise_near_Pontoise_in_Grey_Weather_-_Google_Art_Project.jpg", 50, "L’Oise a prop de Pontoise", "Camille Pissarro", "1876", "El riu en un dia gris, el temps que a ell també li agradava pintar."],
+    ["c/c1/Alfred_Sisley_-_Saint-Mammès._June_Sunshine_-_Google_Art_Project.jpg", 75, "Saint-Mammès, sol de juny", "Alfred Sisley", "1892", "Arbres alts, ombra fresca i un riu que reflecteix tot el blau del cel."],
+    ["a/a2/Alferd_Sisley_-_Banks_of_the_Loing_-_Autumn_Effect,_1881_-_Google_Art_Project.jpg", 60, "Riba del Loing, tardor", "Alfred Sisley", "1881", "Arbres despullats i terra rogenca davant del riu, a la tardor."],
+    ["a/a2/Alfred_Sisley_-_The_Terrace_at_Saint-Germain,_Spring_-_Google_Art_Project.jpg", 60, "La terrassa de Saint-Germain, primavera", "Alfred Sisley", "1875", "Fruiters florits als vessants i el Sena que serpenteja al fons."],
+    ["a/a9/Alfred_Sisley_-_The_Loing's_Canal_-_Google_Art_Project.jpg", 70, "El canal del Loing", "Alfred Sisley", "1892", "Una fila de pollancres prims ressegueix el canal en un dia clar d’hivern."],
+    ["5/5e/Alfred_Sisley_-_June_Morning_in_Saint-Mammès_-_Google_Art_Project.jpg", 65, "Matí de juny a Saint-Mammès", "Alfred Sisley", "1884", "Gent que passeja a l’ombra dels arbres, amb el riu a tocar."],
+    ["8/8d/Alfred_Sisley_-_Orchard_in_Spring,_By_-_Google_Art_Project.jpg", 75, "Fruiters a la primavera, By", "Alfred Sisley", "1881", "Fruiters en flor en un pendent d’herba, sota un cel blau intens."],
+    ["c/c4/Alfred_Sisley_-_Moret-_The_Banks_of_the_River_Loing,_1877_-_Google_Art_Project.jpg", 75, "Moret, la riba del Loing", "Alfred Sisley", "", "Barques, arbres daurats i un cel ple de núvols a la vora del riu."],
+    ["d/df/Alfred_Sisley_-_Un_sentier_aux_Sablons_(A_path_at_Les_Sablons)_-_Google_Art_Project.jpg", 50, "Un sender als Sablons", "Alfred Sisley", "1883", "El camí passa entre horts i cases blanques cap als pollancres."],
+    ["b/b2/Alfred_Sisley_-_Aqueduct_at_Marly_-_Google_Art_Project.jpg", 40, "L’aqüeducte de Marly", "Alfred Sisley", "1874", "El gran aqüeducte de pedra que portava l’aigua cap a Versalles."],
+    ["7/76/Alfred_Sisley_-_Landscape_at_Louveciennes_-_Google_Art_Project.jpg", 50, "Paisatge a Louveciennes", "Alfred Sisley", "1873", "Un prat, un bosc de tardor i un cel gris que ho tapa tot."],
+    ["9/9a/Alfred_Sisley_-_Barges_on_the_Loing_at_Saint-Mammès_-_Google_Art_Project.jpg", 60, "Barcasses al Loing", "Alfred Sisley", "1885", "Barques de càrrega aturades al riu, a Saint-Mammès."],
+    ["4/4b/Paul_Cézanne_-_Poplars_-_Google_Art_Project.jpg", 60, "Els pollancres", "Paul Cézanne", "1879–1880", "Els troncs drets formen una paret verda; tot és ordre i pinzellada."],
+    ["9/95/Paul_Cézanne_-_Avenue_of_Chestnut_Trees_at_the_Jas_de_Bouffan_-_Google_Art_Project.jpg", 50, "L’avinguda dels castanyers", "Paul Cézanne", "cap a 1880", "Una aquarel·la de la finca de la seva família, a Ais de Provença."],
+    ["c/c0/Paul_Cézanne_-_Chestnut_Trees_at_Jas_de_Bouffan_-_Google_Art_Project.jpg", 60, "Castanyers al Jas de Bouffan", "Paul Cézanne", "1880–1891", "Branques nues d’hivern i, entremig, la muntanya de Santa Victòria."]
   ];
   // Les sis tintes de la pantalla
   var TINTES=[[43,44,46],[233,230,219],[158,60,48],[216,184,78],[74,104,146],[78,108,78]];
-  var quadreUrl=null, imatge=null, tall=50;
+  var quadreUrl=null, imatge=null, tall=50, amplePintat=0;
   function seguent(){
-    var cua=[];try{cua=JSON.parse(llegeix('cua'))||[];}catch(e){}
+    var cua=recorda('cua')||[];
     cua=cua.filter(function(i){return i>=0&&i<OBRES.length;});
     if(!cua.length){
       for(var i=0;i<OBRES.length;i++)cua.push(i);
@@ -142,10 +240,10 @@ body.nit #nit{display:flex}
     }
     var o=cua.pop();desa('cua',JSON.stringify(cua));return OBRES[o];
   }
-  function tinta(){
+  function tinta(fet){
     if(!imatge)return;
-    var el=$('quadre'),e=(window.devicePixelRatio||1)>=2?1:.5,W=Math.round(el.clientWidth*e),H=Math.round(el.clientHeight*e);
-    if(!W||!H)return;
+    var im=$('quadre'),e=(window.devicePixelRatio||1)>=2?1:.5,W=Math.round(im.clientWidth*e),H=Math.round(im.clientHeight*e);
+    if(!W||!H)return;amplePintat=im.clientWidth;
     var iw=imatge.naturalWidth*.96,ih=imatge.naturalHeight*.96,s=Math.max(W/iw,H/ih),sw=W/s,sh=H/s;
     var c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');
     g.imageSmoothingQuality='high';
@@ -166,80 +264,260 @@ body.nit #nit{display:flex}
       }
     }
     g.putImageData(D,0,0);
-    c.toBlob(function(bl){if(!bl)return;var u=URL.createObjectURL(bl);el.onload=function(){if(quadreUrl)URL.revokeObjectURL(quadreUrl);quadreUrl=u;el.onload=null;};el.className='punts';el.alt='Quadre: '+imatge.alt;el.src=u;});
+    c.toBlob(function(bl){if(!bl)return;var u=URL.createObjectURL(bl);im.onload=function(){if(quadreUrl)URL.revokeObjectURL(quadreUrl);quadreUrl=u;im.onload=null;if(typeof fet==='function')fet();};im.className='punts';im.src=u;});
+  }
+  function fitxa(o){
+    var p=$('fi1');p.innerHTML='';p.appendChild(el('strong',o[2]));p.appendChild(document.createTextNode(' · '+o[3]+(o[4]?', '+o[4]:'')));
+    $('fi2').textContent=o[5];$('quadre').alt=o[2]+', de '+o[3]+'. '+o[5];
   }
   function quadre(intents){
     var o=seguent(),im=new Image(),nom=o[0].slice(5);
-    im.crossOrigin='anonymous';im.alt=nom.replace(/_-_Google_Art_Project.*$/,'').replace(/_/g,' ');
-    im.onload=function(){imatge=im;tall=o[1];tinta();};
+    im.crossOrigin='anonymous';
+    im.onload=function(){imatge=im;tall=o[1];tinta(function(){fitxa(o);});};
     im.onerror=function(){if(intents>0)setTimeout(function(){quadre(intents-1);},5000);};
     im.src='https://upload.wikimedia.org/wikipedia/commons/thumb/'+o[0].slice(0,5)+encodeURIComponent(nom)+'/1280px-'+encodeURIComponent(nom);
   }
-  var girant;window.addEventListener('resize',function(){clearTimeout(girant);girant=setTimeout(tinta,400);});
+  var girant;window.addEventListener('resize',function(){clearTimeout(girant);girant=setTimeout(function(){if($('quadre').clientWidth!==amplePintat)tinta();},400);});
 
-  var dades=null, desperta=0;
+  // ---------- Dades ----------
+  var dades=null, previ=recorda('previ'), desperta=0;
   function exemple(){
-    var a=['Llenties amb verdures','Arròs a la cassola','Cigrons amb espinacs','Macarrons','Canelons','Fideuada','Pollastre rostit'];
+    var a=['Llenties amb verdures (tupper)','Arròs a la cassola','Cigrons amb espinacs (tupper)','Macarrons (tupper)','Canelons','Fideuada','Pollastre rostit'];
     var b=['Truita de carbassó','Crema de carbassa','Lluç al forn','Amanida i formatge','Brou amb galets','Pizza casolana','Verdura i ou'];
-    var menu={},d=new Date();
-    for(var i=0;i<7;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);menu[clau(x)]={dinar:a[i],sopar:b[i]};}
-    return {quan:Date.now(),temps:{fora:4.2,max:13,min:1,vent:6,pluja:0},compra:['Llet','Ous','Iogurts','Pa de motlle','Carbassó','Tomàquets','Pollastre','Oli d’oliva'],menu:menu};
+    var menu={},d=dilluns(0);
+    for(var i=0;i<14;i++){menu[clau(new Date(d.getFullYear(),d.getMonth(),d.getDate()+i))]={dinar:a[i%7],sopar:b[(i+(i>6?3:0))%7]};}
+    var v=new Date(),dm=clau(new Date(v.getFullYear(),v.getMonth(),v.getDate()+1)),dp=clau(new Date(v.getFullYear(),v.getMonth(),v.getDate()+3));
+    return {quan:Date.now(),temps:{hora:Date.now(),fora:4.2,sensacio:2.9,max:13,min:1,dins:20.6,humitat:71,humitatDins:46,rosada:-.6,pressio:1021.4,vent:6,rafega:14,rafegaMax:31,dir:315,uv:2,sol:184,pluja:0,plujaHora:0,plujaMes:38.4,plujaAny:612},
+      agenda:[{t:'Dentista',dia:clau(v),hora:'17:30'},{t:'Reunió de l’escola',dia:dm,hora:'9:00'},{t:'Dinar amb els avis',dia:dp}],
+      compra:['Llet','Ous','Iogurts','Pa de motlle','Carbassó','Tomàquets','Pollastre','Oli d’oliva'].map(function(s,i){return {id:'e'+i,text:s};}),menu:menu};
   }
+  function dilluns(mes){var d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7+7*mes);}
+  function diaCurt(k){
+    var d=new Date(),v=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);
+    if(k===clau(d))return 'Avui';if(k===clau(v))return 'Demà';
+    var p=k.split('-'),x=new Date(+p[0],p[1]-1,+p[2]);return DIES[x.getDay()]+' '+x.getDate();
+  }
+  function estacioBona(){var t=dades&&dades.temps;return t&&t.fora!=null&&(!t.hora||Date.now()-t.hora<3600000)?t:null;}
+
   function pinta(){
     var ara=new Date(), h=ara.getHours()+ara.getMinutes()/60;
-    $('data').textContent=DIES[ara.getDay()]+' '+ara.getDate()+' '+MESOS[ara.getMonth()];
     var nit=NIT_INICI>NIT_FI?(h>=NIT_INICI||h<NIT_FI):(h>=NIT_INICI&&h<NIT_FI);
     document.body.className=(nit&&Date.now()>desperta)?'nit':'';
-    $('nit').textContent=ara.getHours()+':'+('0'+ara.getMinutes()).slice(-2);
-    if(!dades)return;
-    var t=dades.temps;
-    $('t').textContent=t?n(t.fora,1)+'°':'–';
-    $('t').style.fontSize=$('t').textContent.length>5?'9.6vw':'';
-    $('extra').innerHTML='';
-    if(t){[ 'Màx. '+n(t.max,0)+'° · Mín. '+n(t.min,0)+'°','Vent '+n(t.vent,0)+' km/h · Pluja '+n(t.pluja,1)+' mm'].forEach(function(s){var e=document.createElement('div');e.textContent=s;$('extra').appendChild(e);});}
-    var l=dades.compra||[], ul=$('llista');ul.innerHTML='';
-    var v=l.length>10?l.slice(0,9).concat('i '+(l.length-9)+' més'):l;
-    if(!v.length)v=[dades.compra?'No falta res':'–'];
-    v.forEach(function(s){var e=document.createElement('li');e.textContent=s;ul.appendChild(e);});
-    var tb=$('setmana');tb.innerHTML='';
+    $('nit').textContent=hora(ara);
+    $('num').textContent=ara.getDate();
+    var dt=$('data');dt.innerHTML='';dt.appendChild(document.createTextNode(DIES[ara.getDay()]));dt.appendChild(el('small',MESOS[ara.getMonth()]+' de '+ara.getFullYear()));
+    var e=estacioBona(), c=previ&&previ.current;
+    if(e){$('t').textContent=n(e.fora,1)+'°';$('tf').textContent='';}
+    else if(c&&Date.now()-previ.quan<7200000){$('t').textContent=n(c.temperature_2m,1)+'°';$('tf').textContent='Segons Open-Meteo';}
+    else{$('t').textContent='–';$('tf').textContent='';}
+    pintaAgenda();pintaEstacio();pintaPrevisio();pintaMenu();pintaCompra();
+    var av='';
+    if(!font)av='Dades d’exemple';
+    else if(!dades)av='Carregant…';
+    else if(Date.now()-dades.quan>20*60000)av='Sense dades noves des de les '+hora(new Date(dades.quan));
+    else{var er=(dades.errors||[]).filter(function(x){return x!=='estació'||pag===1;});if(er.length)av='No s’ha pogut llegir: '+er.join(', ');}
+    $('avis').textContent=missatge||av;
+  }
+  function pintaAgenda(){
+    var u=$('agenda');u.innerHTML='';u.className='';
+    var ara=new Date(),k=clau(ara),hm=dos(ara.getHours())+':'+dos(ara.getMinutes());
+    var l=((dades&&dades.agenda)||[]).filter(function(x){return x.dia>k||(x.dia===k&&(!x.hora||!x.fi||x.fi.length<5||x.fi>hm));}).slice(0,3);
+    if(!l.length){u.className='buida';u.appendChild(el('li')).appendChild(el('span',dades?(dades.agenda?'Res a l’agenda els pròxims dies':'–'):''));return;}
+    u.style.justifyContent=l.length<3?'flex-start':'';
+    l.forEach(function(x,i){var li=el('li');if(l.length<3&&i)li.style.marginTop='1.5vw';li.appendChild(el('b',x.t));li.appendChild(el('span',diaCurt(x.dia)+(x.hora?', '+x.hora.replace(/^0/,''):'')));u.appendChild(li);});
+  }
+  function pintaEstacio(){
+    var t=dades&&dades.temps,q=$('est');q.innerHTML='';
+    if(!t){$('ehora').textContent='';var b=el('div',null,'buit');b.appendChild(el('p',dades?'Encara no arriben dades de l’estació.':'Carregant…'));q.appendChild(b);return;}
+    $('ehora').textContent=t.hora?'Actualitzat '+(Date.now()-t.hora>86400000?'fa més d’un dia':'a les '+hora(new Date(t.hora))):'';
+    var g=el('div');g.id='gran';
+    function gran(c,nom,v,l){var d=el('div',null,'temp '+c);d.appendChild(el('h2',nom));d.appendChild(el('b',n(v,1)+'°'));l.forEach(function(s){d.appendChild(el('p',s));});g.appendChild(d);}
+    gran('f','Exterior',t.fora,['Sensació '+n(t.sensacio,1)+'°','Màx. '+n(t.max,1)+'° · Mín. '+n(t.min,1)+'°']);
+    gran('d','Interior',t.dins,['Humitat '+n(t.humitatDins,0)+' %']);
+    q.appendChild(g);
+    var rosa=['N','NE','E','SE','S','SO','O','NO'],dir=t.dir==null?'':'Del '+rosa[Math.round(t.dir/45)%8];
+    var uv=t.uv==null?'':t.uv<3?'Baix':t.uv<6?'Moderat':t.uv<8?'Alt':t.uv<11?'Molt alt':'Extrem';
+    var x=el('div');x.id='dades';
+    [['Humitat',n(t.humitat,0),'%',''],['Punt de rosada',n(t.rosada,1)+'°','',''],
+     ['Vent',n(t.vent,0),'km/h',dir],['Ratxa',n(t.rafega,0),'km/h','Màxima d’avui: '+n(t.rafegaMax,0)+' km/h'],
+     ['Pressió',n(t.pressio,0),'hPa',''],['Índex UV',n(t.uv,0),'',uv+(t.sol==null?'':(uv?' · ':'')+'Radiació '+n(t.sol,0)+' W/m²')],
+     ['Pluja avui',n(t.pluja,1),'mm',t.plujaHora?'Ara: '+n(t.plujaHora,1)+' mm/h':''],['Pluja aquest mes',n(t.plujaMes,1),'mm',t.plujaAny==null?'':'Enguany: '+n(t.plujaAny,0)+' mm']
+    ].forEach(function(r){var d=el('div');d.appendChild(el('h2',r[0]));var b=el('b',r[1]);if(r[2])b.appendChild(el('small',r[2]));d.appendChild(b);if(r[3])d.appendChild(el('p',r[3]));x.appendChild(d);});
+    q.appendChild(x);
+  }
+
+  // ---------- Previsió i radar ----------
+  var SOL='<circle cx="24" cy="24" r="8.5"/><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.900 33.900l3.5 3.5M10.6 37.4l3.5-3.5M33.900 14.100l3.5-3.5"/>';
+  var NUV='<path d="M14 34h21a8 8 0 0 0 .6-16A12 12 0 0 0 12.500 20.500 7 7 0 0 0 14 34z"/>';
+  function amunt(s){return '<g transform="translate(0 -5)">'+s+'</g>';}
+  function icona(c){
+    var s;
+    if(c<=1)s=SOL;
+    else if(c===2)s='<path d="M17 13a8 8 0 0 1 14-2.500M12 6l2.500 2.500M23 2.500v4M7 16h3.500"/><g transform="translate(3 3)">'+NUV+'</g>';
+    else if(c===3)s=NUV;
+    else if(c<=48)s='<path d="M8 16h32M12 24h28M8 32h26"/>';
+    else if((c>=71&&c<=77)||c===85||c===86)s=amunt(NUV)+'<path d="M15 36v7M12 38l6 3M18 38l-6 3M31 36v7M28 38l6 3M34 38l-6 3"/>';
+    else if(c>=95)s=amunt(NUV)+'<path d="M25 32l-5 7h7l-5 7"/>';
+    else if(c<=57)s=amunt(NUV)+'<path d="M17 35v4M25 35v4M33 35v4"/>';
+    else s=amunt(NUV)+'<path d="M17 34l-3 9M26 34l-3 9M35 34l-3 9"/>';
+    return '<svg class="ic" viewBox="0 0 48 48" fill="none" stroke="#2b2c2e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s+'</svg>';
+  }
+  function pintaPrevisio(){
+    var H=$('hores'),L=$('dies');
+    if(!previ||!previ.hourly){H.innerHTML='';L.innerHTML='';$('plou').textContent='Encara no hi ha dades';return;}
+    var ho=previ.hourly,d=new Date(),k=clau(d)+'T'+dos(d.getHours())+':00',i0=Math.max(0,ho.time.indexOf(k)),N=Math.min(25,ho.time.length-i0);
+    var T=ho.temperature_2m.slice(i0,i0+N),P=ho.precipitation.slice(i0,i0+N),a=Math.min.apply(null,T),z=Math.max.apply(null,T),pm=Math.max(3,Math.max.apply(null,P)),tot=P.slice(0,24).reduce(function(x,y){return x+(y||0);},0);
+    if(z-a<4){var mig=(a+z)/2;a=mig-2;z=mig+2;}
+    function X(i){return 18+i*524/24;}function Y(t){return 92-(t-a)/(z-a)*62;}
+    var s='<path d="M0 162H560" stroke="#a9a79d" stroke-width="2"/>',pt=[];
+    P.forEach(function(p,i){if(p>0&&i<24){var hh=Math.max(3,p/pm*52);s+='<rect x="'+(X(i)+2)+'" y="'+(161-hh)+'" width="17" height="'+hh+'" fill="#4a6892"/>';}});
+    T.forEach(function(t,i){pt.push(X(i).toFixed(1)+' '+Y(t).toFixed(1));});
+    s+='<path d="M'+pt.join('L')+'" fill="none" stroke="#2b2c2e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+    for(var i=0;i<N;i+=3){s+='<circle cx="'+X(i)+'" cy="'+Y(T[i])+'" r="4" fill="#2b2c2e"/><text x="'+X(i)+'" y="'+(Y(T[i])-11)+'">'+n(T[i],0)+'°</text><text class="h" x="'+X(i)+'" y="183">'+(i?+ho.time[i0+i].slice(11,13)+' h':'Ara')+'</text>';}
+    H.innerHTML=s;
+    $('plou').textContent=tot>=.1?'Pluja: '+n(tot,1)+' mm en total':'Sense pluja prevista';
+    var D=previ.daily,j0=Math.max(0,D.time.indexOf(clau(d))),mi=Math.min.apply(null,D.temperature_2m_min.slice(j0)),ma=Math.max.apply(null,D.temperature_2m_max.slice(j0)),r=ma-mi||1,o='';
+    for(var j=j0;j<Math.min(D.time.length,j0+7);j++){
+      var mm=D.precipitation_sum[j],t0=D.temperature_2m_min[j],t1=D.temperature_2m_max[j],q=D.time[j].split('-');
+      o+='<li><span class="d">'+(j===j0?'Avui':DIES[new Date(+q[0],q[1]-1,+q[2]).getDay()])+'</span>'+icona(D.weather_code[j])+'<span class="p">'+(mm>=.1?n(mm,mm<10?1:0)+' mm':'')+'</span><span class="m">'+n(t0,0)+'°</span><span class="r"><i style="left:'+((t0-mi)/r*100).toFixed(1)+'%;right:'+((ma-t1)/r*100).toFixed(1)+'%"></i></span><span class="M">'+n(t1,0)+'°</span></li>';
+    }
+    L.innerHTML=o;
+  }
+  function demana(u,fet,cos){var x=new XMLHttpRequest();x.open(cos?'POST':'GET',u);x.timeout=45000;x.onload=function(){var j=null;try{j=JSON.parse(x.responseText);}catch(e){}fet(j);};x.onerror=x.ontimeout=function(){fet(null);};x.send(cos||null);}
+  function previsio(){
+    if(previ&&Date.now()-previ.quan<25*60000)return;
+    demana('https://api.open-meteo.com/v1/forecast?latitude='+LLOC[0]+'&longitude='+LLOC[1]+'&timezone=Europe%2FMadrid&forecast_days=8&current=temperature_2m,weather_code&hourly=temperature_2m,precipitation&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum',function(j){
+      if(j&&j.hourly&&j.daily){j.quan=Date.now();previ=j;desa('previ',JSON.stringify(j));pinta();}
+    });
+  }
+  ;[["Caldes", 256, 256], ["Girona", 258, 221.3], ["Barcelona", 139.3, 366.3], ["Tarragona", -29.1, 430.7], ["Lleida", -142.9, 309.9], ["Vic", 154.6, 233.5], ["Perpinyà", 271.3, 44.4], ["Figueres", 283.7, 150.8]].forEach(function(v){
+    var c=v[0]==='Caldes';$('llocs').insertAdjacentHTML('beforeend','<circle cx="'+v[1]+'" cy="'+v[2]+'" r="'+(c?5.5:2.8)+'" fill="'+(c?'#9e3c30':'#2b2c2e')+'"/><text x="'+(v[1]+(c?9:6))+'" y="'+(v[2]+4.5)+'">'+v[0]+'</text>');
+  });
+  var marcs=[], marc=0, radarQuan=0, espera=0;
+  function radar(){
+    if(Date.now()-radarQuan<5*60000)return;radarQuan=Date.now();
+    demana('https://api.rainviewer.com/public/weather-maps.json',function(j){
+      if(!j||!j.radar||!j.radar.past||!j.radar.past.length){radarQuan=0;$('rhora').textContent='No disponible';return;}
+      var g=$('pluja');g.innerHTML='';marcs=[];
+      j.radar.past.slice(-7).forEach(function(f){
+        var im=document.createElementNS('http://www.w3.org/2000/svg','image');
+        im.setAttribute('width',512);im.setAttribute('height',512);im.style.opacity=0;
+        im.setAttribute('href',j.host+f.path+'/512/7/'+LLOC[0]+'/'+LLOC[1]+'/2/1_1.png');g.appendChild(im);marcs.push([im,f.time*1000]);
+      });
+      marc=marcs.length-1;mostraMarc();
+    });
+  }
+  function mostraMarc(){marcs.forEach(function(q,i){q[0].style.opacity=i===marc?.9:0;});if(marcs[marc])$('rhora').textContent=hora(new Date(marcs[marc][1]));}
+  setInterval(function(){if(pag!==2||marcs.length<2)return;if(marc===marcs.length-1&&espera++<5)return;espera=0;marc=(marc+1)%marcs.length;mostraMarc();},700);
+
+  // ---------- Menú ----------
+  var setmana=0;
+  function pintaMenu(){
+    var tb=$('setmana'),d0=dilluns(setmana),avui=clau(new Date());tb.innerHTML='';
+    $('setm').textContent=setmana?'Aquesta setmana':'Setmana vinent';
     for(var i=0;i<7;i++){
-      var d=new Date(ara.getFullYear(),ara.getMonth(),ara.getDate()+i), q=(dades.menu||{})[clau(d)]||{};
-      var tr=document.createElement('tr');if(!i)tr.className='avui';
-      var th=document.createElement('th');th.scope='row';th.textContent=i?DIES[d.getDay()]:'Avui';tr.appendChild(th);
-      [q.dinar,q.sopar].forEach(function(s){var td=document.createElement('td');td.textContent=s||'–';tr.appendChild(td);});
+      var d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i),k=clau(d),q=((dades&&dades.menu)||{})[k]||{};
+      var tr=el('tr',null,k===avui?'avui':k<avui?'passat':''),th=el('th',DIES[d.getDay()]);th.scope='row';th.appendChild(el('small',d.getDate()));tr.appendChild(th);
+      [q.dinar,q.sopar].forEach(function(s){
+        var td=el('td'),t=/\s*\(tupper\)/i.test(s||'');td.textContent=(s||'–').replace(/\s*\(tupper\)/i,'');
+        if(t)td.appendChild(el('em','tupper'));tr.appendChild(td);});
       tb.appendChild(tr);
     }
-    var min=(Date.now()-dades.quan)/60000, av='';
-    if(!font)av='Dades d’exemple';
-    else if(min>20){var q2=new Date(dades.quan);av='Sense dades noves des de les '+q2.getHours()+':'+('0'+q2.getMinutes()).slice(-2);}
-    else if(dades.errors&&dades.errors.length)av='No s’ha pogut llegir: '+dades.errors.join(', ');
-    $('avis').textContent=av;
   }
-  function carrega(){
-    if(!font){dades=exemple();pinta();return;}
-    var x=new XMLHttpRequest();x.open('GET',font+(font.indexOf('?')<0?'?':'&')+'_='+Date.now());x.timeout=45000;
-    x.onload=function(){try{var j=JSON.parse(x.responseText);if(j&&j.quan){dades=j;desa('dades',x.responseText);}}catch(e){}pinta();};
-    x.onerror=x.ontimeout=pinta;x.send();
-  }
-  if(font){try{dades=JSON.parse(llegeix('dades'));}catch(e){}if(!dades)$('avis').textContent='Carregant…';}
+  $('setm').addEventListener('click',function(){setmana=setmana?0:1;pintaMenu();});
 
-  var tm,x0=null,y0=0;
-  function ves(menu){$('pista').className=menu?'menu':'';clearTimeout(tm);if(menu)tm=setTimeout(function(){ves(false);},TORNA*1000);}
-  function inici(x,y){x0=x;y0=y;}
+  // ---------- Compra ----------
+  // Tocar un producte el ratlla; al cap de 4 segons es marca com a fet a Todoist. Tocar-lo abans ho desfà.
+  var marcats={}, amagats={}, noves=[], missatge='', msgT;
+  function diu(s){missatge=s;clearTimeout(msgT);msgT=setTimeout(function(){missatge='';pinta();},8000);pinta();}
+  function llista(){return ((dades&&dades.compra)||[]).map(function(x){return typeof x==='string'?{text:x}:x;}).filter(function(x){return !(x.id&&amagats[x.id]>Date.now());});}
+  function pintaCompra(){
+    var u=$('cistella'),y=u.scrollTop,l=llista();u.innerHTML='';
+    var falten=l.filter(function(x){return !marcats[x.id];}).length+noves.length;
+    $('quants').textContent=!dades?'':falten?falten+(falten===1?' producte':' productes'):'No falta res';
+    l.forEach(function(x){
+      var li=el('li'),b=el('button');b.type='button';b.appendChild(el('i'));b.appendChild(el('span',x.text));
+      if(marcats[x.id])b.className='fet';b.setAttribute('aria-pressed',!!marcats[x.id]);
+      b.addEventListener('click',function(){toca(x);});li.appendChild(b);u.appendChild(li);});
+    noves.forEach(function(s){var li=el('li'),b=el('button',null,'nova');b.type='button';b.appendChild(el('i'));b.appendChild(el('span',s));li.appendChild(b);u.appendChild(li);});
+    u.scrollTop=y;
+  }
+  function pendents(){var o=[];for(var k in marcats)if(font)o.push(k);desa('pendents',JSON.stringify(o));}
+  function toca(x){
+    if(arrossega)return;
+    if(!x.id){diu('Per ratllar cal actualitzar el Codi.gs');return;}
+    var q=marcats[x.id];
+    if(q){if(q==='enviant')return;clearTimeout(q);delete marcats[x.id];}
+    else marcats[x.id]=setTimeout(function(){fes(x.id);},4000);
+    pendents();pintaCompra();
+  }
+  function resposta(j){if(j&&j.compra&&dades){dades.compra=j.compra;desa('dades',JSON.stringify(dades));return true;}return false;}
+  function fes(id){
+    marcats[id]='enviant';
+    if(!font){delete marcats[id];dades.compra=llista().filter(function(x){return x.id!==id;});pinta();return;}
+    demana(font,function(j){
+      delete marcats[id];pendents();
+      if(resposta(j)){amagats[id]=Date.now()+60000;pinta();}
+      else diu('No s’ha pogut ratllar. Torna-ho a provar.');
+    },JSON.stringify({que:'fet',id:id}));
+  }
+  $('afegir').addEventListener('submit',function(e){
+    e.preventDefault();var i=$('nou'),s=i.value.trim();if(!s)return;
+    var igual=function(x){return x.toLowerCase()===s.toLowerCase();};
+    if(noves.some(igual)||llista().some(function(x){return igual(x.text)&&!marcats[x.id];})){i.value='';diu(s+' ja hi és');return;}
+    i.value='';
+    if(!font){dades.compra.push({id:'e'+Date.now(),text:s});pinta();return;}
+    noves.push(s);pinta();
+    demana(font,function(j){
+      noves.splice(noves.indexOf(s),1);
+      if(resposta(j))pinta();else{if(!i.value)i.value=s;diu('No s’ha pogut afegir. Torna-ho a provar.');}
+    },JSON.stringify({que:'nova',text:s}));
+  });
+
+  function carrega(){
+    previsio();if(pag===2)radar();
+    if(!font){if(!dades||Date.now()-dades.quan>3600000)dades=exemple();dades.quan=Date.now();if(dades.temps)dades.temps.hora=Date.now();pinta();return;}
+    demana(font+(font.indexOf('?')<0?'?':'&')+'_='+Date.now(),function(j){if(j&&j.quan){dades=j;desa('dades',JSON.stringify(j));}pinta();});
+  }
+
+  // ---------- Passar pàgines ----------
+  var pag=0, tm, x0=null, y0=0, arrossega=false;
+  for(var i=0;i<5;i++)(function(i){var b=el('button');b.type='button';b.setAttribute('aria-label',['Quadre','Estació','Previsió','Menú','Compra'][i]);b.appendChild(el('i'));b.addEventListener('click',function(){ves(i);});$('punts').appendChild(b);})(i);
+  function compta(){clearTimeout(tm);if(pag)tm=setTimeout(function(){$('nou').blur();setmana=0;ves(0);},TORNA*1000);}
+  function ves(p){
+    pag=Math.max(0,Math.min(4,p));$('pista').style.transform='translateX('+(-20*pag)+'%)';
+    [].forEach.call($('punts').children,function(b,i){b.className=i===pag?'ara':'';});
+    if(pag!==4)$('nou').blur();if(pag===2){radar();previsio();}
+    compta();pinta();
+  }
+  function inici(x,y){x0=x;y0=y;arrossega=false;}
   function final(x,y){
-    if(x0===null)return;var dx=x-x0,dy=y-y0;x0=null;
-    if(document.body.className==='nit'){desperta=Date.now()+TORNA*1000;pinta();return;}
-    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))ves(dx<0);
+    if(x0===null)return;var dx=x-x0,dy=y-y0;x0=null;compta();
+    if(document.body.className==='nit'){desperta=Date.now()+TORNA*1000;pinta();arrossega=true;return;}
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){arrossega=true;ves(pag+(dx<0?1:-1));}
   }
   document.addEventListener('touchstart',function(e){inici(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
   document.addEventListener('touchend',function(e){final(e.changedTouches[0].clientX,e.changedTouches[0].clientY);});
-  document.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
+  document.addEventListener('touchmove',function(e){
+    var c=e.target.closest&&e.target.closest('#cistella'),t=e.touches[0];
+    if(c&&c.scrollHeight>c.clientHeight&&x0!==null&&Math.abs(t.clientY-y0)>Math.abs(t.clientX-x0))return;
+    if(x0!==null&&Math.abs(t.clientX-x0)<9&&Math.abs(t.clientY-y0)<9)return; // un toc amb una mica de tremolor continua sent un toc
+    if(e.cancelable)e.preventDefault();
+  },{passive:false});
   document.addEventListener('mousedown',function(e){inici(e.clientX,e.clientY);});
   document.addEventListener('mouseup',function(e){final(e.clientX,e.clientY);});
-  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')ves(true);if(e.key==='ArrowLeft')ves(false);});
+  var roda=0;document.addEventListener('wheel',function(e){compta();if(Math.abs(e.deltaX)<25||Math.abs(e.deltaX)<Math.abs(e.deltaY)||Date.now()-roda<900)return;roda=Date.now();ves(pag+(e.deltaX>0?1:-1));},{passive:true});
+  document.addEventListener('keydown',function(e){compta();if(e.target===$('nou'))return;if(e.key==='ArrowRight')ves(pag+1);if(e.key==='ArrowLeft')ves(pag-1);});
+  window.addEventListener('scroll',function(){window.scrollTo(0,0);});
+  $('nou').addEventListener('blur',function(){window.scrollTo(0,0);});
   window.addEventListener('hashchange',function(){location.reload();});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)carrega();});
-  pinta();carrega();setInterval(carrega,REFRESCA*60000);setInterval(pinta,20000);
+
+  if(font){
+    dades=recorda('dades');
+    (recorda('pendents')||[]).forEach(function(id){marcats[id]=setTimeout(function(){fes(id);},4000);});
+  }
+  ves(0);carrega();setInterval(carrega,REFRESCA*60000);setInterval(pinta,20000);
   quadre(3);setInterval(function(){if(document.body.className!=='nit')quadre(3);},CANVIA*60000);
 })();
 </script>
