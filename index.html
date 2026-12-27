@@ -79,11 +79,14 @@ button{font:inherit;color:inherit;background:none;border:0;border-radius:0;curso
 #tira>div{display:flex;padding:1.2vw .6vw 3.3vw}
 #hores{flex:5;background:rgba(43,78,122,.74)}
 #dies{flex:6.6;background:rgba(31,56,90,.76)}
+#tira>#hores,#tira>#dies{min-width:0;flex-wrap:wrap;align-content:flex-start;padding-top:.8vw}
+#hores::before,#dies::before{content:'Properes hores';box-sizing:border-box;flex:0 0 100%;text-align:left;font-size:1.45vw;font-weight:600;line-height:1.2;color:#dbe5f0;padding:0 0 .7vw .9vw}
+#dies::before{content:'Propers dies'}
 #mig{flex:none;width:17vw;background:rgba(18,30,48,.8);flex-direction:column;align-items:center;justify-content:space-between}
 #mig b{font-size:3.3vw;font-weight:500;line-height:1}
 #mig strong{font-size:6.6vw;font-weight:600;line-height:.95;letter-spacing:-.04em}
 #mig span{font-size:1.5vw;font-weight:500;white-space:nowrap}
-.cel{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
+.cel{flex:1 1 12%;min-width:0;display:flex;flex-direction:column;align-items:center}
 .cel p{font-size:1.75vw;font-weight:500;line-height:1.2;white-space:nowrap}
 .cel svg{width:5vw;height:5vw;margin:.5vw 0 .3vw}
 .cel b{font-size:2.7vw;font-weight:600;line-height:1.1}
@@ -545,7 +548,7 @@ body.nit #nit{display:flex}
       if(j&&j.hourly&&j.daily){j.quan=Date.now();previ=j;desa('previ2',JSON.stringify(j));pinta();}
     });
   }
-  var LLOCS=[["Caldes", 512, 512, 41.838, 2.811], ["Girona", 514, 477.3, 41.98, 2.822], ["Figueres", 539.7, 406.8, 42.267, 2.963], ["Barcelona", 395.3, 622.3, 41.385, 2.17], ["Vic", 410.6, 489.5, 41.93, 2.254], ["Lleida", 113.1, 565.9, 41.617, 0.62], ["Tarragona", 226.9, 686.7, 41.119, 1.245], ["Perpinyà", 527.3, 300.4, 42.698, 2.895], ["Puigcerdà", 351.3, 366.4, 42.431, 1.928], ["Tremp", 163.2, 431.4, 42.167, 0.895], ["Manresa", 332.5, 539.6, 41.725, 1.825]];
+  var LLOCS=[["Caldes", 512, 512, 41.838, 2.811], ["Girona", 514, 477.3, 41.98, 2.822], ["Figueres", 539.7, 406.8, 42.267, 2.963], ["Barcelona", 395.3, 622.3, 41.385, 2.17], ["Vic", 410.6, 489.5, 41.93, 2.254], ["Lleida", 113.1, 565.9, 41.617, 0.62], ["Tarragona", 226.9, 686.7, 41.119, 1.245], ["Perpinyà", 527.3, 300.4, 42.698, 2.895], ["Puigcerdà", 351.3, 366.4, 42.431, 1.928], ["Tremp", 163.2, 431.4, 42.167, 0.895], ["Manresa", 332.5, 539.6, 41.725, 1.825], ["Borgonyà", 408.3, 456.7, 42.064, 2.2415]];
   function pintaCiutats(){
     var bo=ciutats&&Date.now()-ciutats.quan<7200000,s='';
     LLOCS.forEach(function(v,i){
@@ -556,7 +559,7 @@ body.nit #nit{display:flex}
     $('llocs').innerHTML=s;
   }
   function temperatures(){
-    if(ciutats&&Date.now()-ciutats.quan<55*60000)return;
+    if(ciutats&&ciutats.l.length===LLOCS.length&&Date.now()-ciutats.quan<55*60000)return;
     demana('https://api.open-meteo.com/v1/forecast?latitude='+LLOCS.map(function(v){return v[3];}).join(',')+'&longitude='+LLOCS.map(function(v){return v[4];}).join(',')+'&current=temperature_2m',function(j){
       if(!j||j.length!==LLOCS.length)return;
       ciutats={quan:Date.now(),l:j.map(function(x){return [x.current.temperature_2m];})};desa('ciutats',JSON.stringify(ciutats));pintaCiutats();
