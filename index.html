@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>Cuina</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cuina">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#e9e6db;color:#2b2c2e;font-family:"Avenir Next",-apple-system,"Helvetica Neue",Arial,sans-serif;position:fixed;width:100%}
+#pista{display:flex;width:200%;height:100%;transition:transform .35s ease}
+#pista.menu{transform:translateX(-50%)}
+.pag{width:50%;height:100%;padding:3.7vw}
+#p1{display:flex;flex-direction:column}
+#quadre{width:100%;flex:1 1 0;min-height:0;object-fit:cover;object-position:center 60%;display:block}
+#quadre.punts{object-fit:fill;image-rendering:pixelated}
+#dades{display:flex;flex:none;height:27vw;padding-top:2.4vw}
+#temps{width:36%;display:flex;flex-direction:column;justify-content:space-between}
+h2{font-size:2.2vw;font-weight:600;line-height:1.2}
+#t{font-size:12.6vw;font-weight:600;line-height:.95;letter-spacing:-.05em;margin-left:-.5vw;white-space:nowrap}
+#extra{font-size:2.1vw;font-weight:500;line-height:1.4}
+#compra{flex:1;min-width:0;border-left:2px solid #8f8d84;padding-left:4.2vw}
+#llista{list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:2.4vw;row-gap:.8vw;margin-top:1.4vw;font-size:2.7vw;font-weight:500;line-height:1.25}
+#llista li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#avis{position:fixed;right:3.7vw;bottom:1vw;font-size:1.5vw;color:#5a5952}
+#p2 h1{font-size:5vw;line-height:1;font-weight:700;margin-bottom:2vw}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:2.6vw;text-align:left;line-height:1.15}
+thead th{font-size:1.9vw;font-weight:500;color:#5a5952;padding:0 1vw 1vw 1.8vw}
+thead th:first-child{width:19%}
+tbody th,tbody td{height:7.1vw;padding:.4vw 1vw .4vw 1.8vw;border-bottom:2px solid #a9a79d}
+tbody th{font-weight:600}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tr.avui th,tr.avui td{background:#2b2c2e;color:#f4f2ea;font-weight:700;border:0}
+#nit{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;color:#4a4841;font-size:9vw;font-weight:500;align-items:center;justify-content:center}
+body.nit #nit{display:flex}
+@media (orientation:portrait){#dades{height:36vw}#t{font-size:15vw}#llista{font-size:3.1vw}}
+@media (prefers-reduced-motion:reduce){#pista{transition:none}}
+</style>
+</head>
+<body>
+<div id="pista">
+  <section class="pag" id="p1">
+    <img id="quadre" draggable="false" src="pintura.png" alt="Pintura d’una masia entre camps de blat i roselles">
+    <div id="dades">
+      <div id="temps"><h2 id="data"></h2><p id="t">–</p><p id="extra"></p></div>
+      <div id="compra"><h2>Comprar</h2><ul id="llista"></ul></div>
+    </div>
+  </section>
+  <section class="pag" id="p2">
+    <h1>Menú</h1>
+    <table><thead><tr><th scope="col">Dia</th><th scope="col">Dinar</th><th scope="col">Sopar</th></tr></thead><tbody id="setmana"></tbody></table>
+  </section>
+</div>
+<div id="avis"></div>
+<div id="nit"></div>
+<script>
+(function(){
+  // ---- Ajustos que pots canviar ----
+  var NIT_INICI=23, NIT_FI=6.5;      // hores en què la pantalla es queda negra
+  var TORNA=60;                      // segons que es veu el menú abans de tornar sol
+  var REFRESCA=5;                    // minuts entre actualitzacions
+  var CANVIA=60;                     // minuts entre un quadre i el següent
+  // ----------------------------------
+  var DIES=['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'];
+  var MESOS=['de gener','de febrer','de març','d’abril','de maig','de juny','de juliol','d’agost','de setembre','d’octubre','de novembre','de desembre'];
+  function $(i){return document.getElementById(i);}
+  function desa(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function llegeix(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function clau(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
+  function n(v,dec){return v==null?'–':v.toFixed(dec).replace('.',',').replace('-','−');}
+
+  // L'adreça privada va després del # i no s'envia mai a GitHub.
+  var font=null, m=location.hash.match(/^#s=(.+)$/);
+  if(m){try{font=decodeURIComponent(m[1]);}catch(e){font=m[1];} }
+  else font=llegeix('font');
+  if(font&&!/^https:\/\/script\.google\.com\//.test(font))font=null;
+  if(font)desa('font',font);
+
+  // Quadres de domini públic, de Wikimedia Commons. El número és l'altura per on es retalla (0 dalt, 100 baix).
+  var OBRES=[
+    ["6/63/Vincent_van_Gogh_-_Wheat_Field_with_Cypresses_-_Google_Art_Project.jpg", 88],
+    ["e/e7/Vincent_van_Gogh_-_Green_Field_-_Google_Art_Project.jpg", 30],
+    ["8/86/Gogh,_Vincent_van_-_Landscape_at_Saint-Rémy_(Enclosed_Field_with_Peasant)_-_Google_Art_Project.jpg", 30],
+    ["a/a6/Vincent_van_Gogh_-_Wheatfield_-_Google_Art_Project.jpg", 30],
+    ["9/98/Vincent_van_Gogh_-_Wheatfield_under_thunderclouds_-_Google_Art_Project.jpg", 50],
+    ["d/d5/Vincent_van_Gogh_-_Wheatfield_with_a_reaper_-_Google_Art_Project.jpg", 30],
+    ["f/f7/Vincent_van_Gogh_-_House_at_Auvers_-_Google_Art_Project.jpg", 50],
+    ["5/54/Vincent_Van_Gogh_-_Wheatfield_With_Cornflowers_-_Google_Art_Project.jpg", 30],
+    ["4/48/Vincent_van_Gogh_-_Montmartre-_molens_en_moestuinen_-_Google_Art_Project.jpg", 75],
+    ["b/bb/Vincent_van_Gogh_-_Montmartre-_achter_de_Moulin_de_la_Galette_-_Google_Art_Project.jpg", 55],
+    ["a/ad/Vincent_van_Gogh_-_Tuin_in_Montmartre_met_geliefden_-_Google_Art_Project.jpg", 60],
+    ["8/89/Claude_Monet_-_Poppy_Field_-_Google_Art_Project.jpg", 55],
+    ["5/51/Claude_Monet_-_Poppy_Field_-_Google_Art_Project_(430231).jpg", 50],
+    ["e/e2/Claude_Monet_-_Poppy_Field_in_a_Hollow_near_Giverny_-_Google_Art_Project.jpg", 40],
+    ["a/a4/Claude_Monet_-_Cliff_Walk_at_Pourville_-_Google_Art_Project.jpg", 55],
+    ["2/2b/Claude_Monet_-_The_Young_Ladies_of_Giverny,_Sun_Effect_-_Google_Art_Project.jpg", 50],
+    ["7/7a/Claude_Monet_-_Haystacks_-_Google_Art_Project.jpg", 65],
+    ["f/ff/Claude_Monet_-_Haystacks,_end_of_Summer_-_Google_Art_Project.jpg", 55],
+    ["a/aa/Claude_Monet_-_Road_of_La_Roche-Guyon_-_Google_Art_Project.jpg", 60],
+    ["1/12/Claude_Monet_-_Road_at_La_Cavée,_Pourville_-_Google_Art_Project.jpg", 50],
+    ["0/08/Camille_Pissarro_-_The_Harvest_-_Google_Art_Project.jpg", 50],
+    ["4/4f/Camille_Pissarro_-_La_Récolte_des_Foins,_Éragny_-_Google_Art_Project.jpg", 60],
+    ["b/b1/Camille_Pissarro_-_Landscape_near_Pontoise,_the_Auvers_Road,_1881_-_Google_Art_Project.jpg", 50],
+    ["2/2b/Camille_Pissarro_-_Peasants'_houses,_Eragny_-_Google_Art_Project.jpg", 50],
+    ["d/d9/Camille_Pissarro_-_Sunset_at_Eragny_-_Google_Art_Project.jpg", 80],
+    ["a/a6/Camille_Pissarro_-_Morning_Sunlight_Effect,_Eragny_-_Google_Art_Project.jpg", 50],
+    ["4/48/Camille_Pissarro_-_Sunlight_on_the_Road,_Pontoise_-_Google_Art_Project.jpg", 50],
+    ["8/81/Camille_Pissarro_-_Route_de_Versailles,_Rocquencourt_-_Google_Art_Project.jpg", 60],
+    ["a/ac/Camille_Pissarro_-_The_Marne_at_Chennevières_-_Google_Art_Project.jpg", 60],
+    ["6/6c/Camille_Pissarro_(French_-_Houses_at_Bougival_(Autumn)_-_Google_Art_Project.jpg", 60],
+    ["8/8e/Camille_Pissarro_-_The_Hay_Cart,_Montfoucault_-_Google_Art_Project.jpg", 50],
+    ["b/bb/Camille_Pissarro_-_Near_Sydenham_Hill_-_Google_Art_Project.jpg", 60],
+    ["d/db/Camille_Jacob_Pissarro_-_The_Oise_near_Pontoise_in_Grey_Weather_-_Google_Art_Project.jpg", 50],
+    ["c/c1/Alfred_Sisley_-_Saint-Mammès._June_Sunshine_-_Google_Art_Project.jpg", 75],
+    ["a/a2/Alferd_Sisley_-_Banks_of_the_Loing_-_Autumn_Effect,_1881_-_Google_Art_Project.jpg", 60],
+    ["a/a2/Alfred_Sisley_-_The_Terrace_at_Saint-Germain,_Spring_-_Google_Art_Project.jpg", 60],
+    ["a/a9/Alfred_Sisley_-_The_Loing's_Canal_-_Google_Art_Project.jpg", 70],
+    ["5/5e/Alfred_Sisley_-_June_Morning_in_Saint-Mammès_-_Google_Art_Project.jpg", 65],
+    ["8/8d/Alfred_Sisley_-_Orchard_in_Spring,_By_-_Google_Art_Project.jpg", 75],
+    ["c/c4/Alfred_Sisley_-_Moret-_The_Banks_of_the_River_Loing,_1877_-_Google_Art_Project.jpg", 75],
+    ["d/df/Alfred_Sisley_-_Un_sentier_aux_Sablons_(A_path_at_Les_Sablons)_-_Google_Art_Project.jpg", 50],
+    ["b/b2/Alfred_Sisley_-_Aqueduct_at_Marly_-_Google_Art_Project.jpg", 40],
+    ["7/76/Alfred_Sisley_-_Landscape_at_Louveciennes_-_Google_Art_Project.jpg", 50],
+    ["9/9a/Alfred_Sisley_-_Barges_on_the_Loing_at_Saint-Mammès_-_Google_Art_Project.jpg", 60],
+    ["4/4b/Paul_Cézanne_-_Poplars_-_Google_Art_Project.jpg", 60],
+    ["9/95/Paul_Cézanne_-_Avenue_of_Chestnut_Trees_at_the_Jas_de_Bouffan_-_Google_Art_Project.jpg", 50],
+    ["c/c0/Paul_Cézanne_-_Chestnut_Trees_at_Jas_de_Bouffan_-_Google_Art_Project.jpg", 60]
+  ];
+  // Les sis tintes de la pantalla
+  var TINTES=[[43,44,46],[233,230,219],[158,60,48],[216,184,78],[74,104,146],[78,108,78]];
+  var quadreUrl=null, imatge=null, tall=50;
+  function seguent(){
+    var cua=[];try{cua=JSON.parse(llegeix('cua'))||[];}catch(e){}
+    cua=cua.filter(function(i){return i>=0&&i<OBRES.length;});
+    if(!cua.length){
+      for(var i=0;i<OBRES.length;i++)cua.push(i);
+      for(var j=cua.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1)),q=cua[j];cua[j]=cua[k];cua[k]=q;}
+    }
+    var o=cua.pop();desa('cua',JSON.stringify(cua));return OBRES[o];
+  }
+  function tinta(){
+    if(!imatge)return;
+    var el=$('quadre'),e=(window.devicePixelRatio||1)>=2?1:.5,W=Math.round(el.clientWidth*e),H=Math.round(el.clientHeight*e);
+    if(!W||!H)return;
+    var iw=imatge.naturalWidth*.96,ih=imatge.naturalHeight*.96,s=Math.max(W/iw,H/ih),sw=W/s,sh=H/s;
+    var c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');
+    g.imageSmoothingQuality='high';
+    g.drawImage(imatge,imatge.naturalWidth*.02+(iw-sw)/2,imatge.naturalHeight*.02+(ih-sh)*tall/100,sw,sh,0,0,W,H);
+    var D=g.getImageData(0,0,W,H),d=D.data,b=new Float32Array(W*H*3),i,k;
+    for(i=0;i<W*H;i++){
+      var r=d[i*4],v=d[i*4+1],z=d[i*4+2],l=.3*r+.59*v+.11*z;
+      b[i*3]=l+(r-l)*1.3;b[i*3+1]=l+(v-l)*1.3;b[i*3+2]=l+(z-l)*1.3;
+    }
+    for(var y=0;y<H;y++)for(var x=0;x<W;x++){
+      i=y*W+x;var p=i*3,m=1e9,t=null;
+      for(k=0;k<6;k++){var u=TINTES[k],a0=b[p]-u[0],a1=b[p+1]-u[1],a2=b[p+2]-u[2],q=a0*a0+a1*a1+a2*a2;if(q<m){m=q;t=u;}}
+      for(k=0;k<3;k++){
+        var er=Math.max(-90,Math.min(90,b[p+k]-t[k]));
+        if(x+1<W)b[p+3+k]+=er*.4375;
+        if(y+1<H){var n0=p+W*3+k;if(x)b[n0-3]+=er*.1875;b[n0]+=er*.3125;if(x+1<W)b[n0+3]+=er*.0625;}
+        d[i*4+k]=t[k]*.62+d[i*4+k]*.38;
+      }
+    }
+    g.putImageData(D,0,0);
+    c.toBlob(function(bl){if(!bl)return;var u=URL.createObjectURL(bl);el.onload=function(){if(quadreUrl)URL.revokeObjectURL(quadreUrl);quadreUrl=u;el.onload=null;};el.className='punts';el.alt='Quadre: '+imatge.alt;el.src=u;});
+  }
+  function quadre(intents){
+    var o=seguent(),im=new Image(),nom=o[0].slice(5);
+    im.crossOrigin='anonymous';im.alt=nom.replace(/_-_Google_Art_Project.*$/,'').replace(/_/g,' ');
+    im.onload=function(){imatge=im;tall=o[1];tinta();};
+    im.onerror=function(){if(intents>0)setTimeout(function(){quadre(intents-1);},5000);};
+    im.src='https://upload.wikimedia.org/wikipedia/commons/thumb/'+o[0].slice(0,5)+encodeURIComponent(nom)+'/1280px-'+encodeURIComponent(nom);
+  }
+  var girant;window.addEventListener('resize',function(){clearTimeout(girant);girant=setTimeout(tinta,400);});
+
+  var dades=null, desperta=0;
+  function exemple(){
+    var a=['Llenties amb verdures','Arròs a la cassola','Cigrons amb espinacs','Macarrons','Canelons','Fideuada','Pollastre rostit'];
+    var b=['Truita de carbassó','Crema de carbassa','Lluç al forn','Amanida i formatge','Brou amb galets','Pizza casolana','Verdura i ou'];
+    var menu={},d=new Date();
+    for(var i=0;i<7;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);menu[clau(x)]={dinar:a[i],sopar:b[i]};}
+    return {quan:Date.now(),temps:{fora:4.2,max:13,min:1,vent:6,pluja:0},compra:['Llet','Ous','Iogurts','Pa de motlle','Carbassó','Tomàquets','Pollastre','Oli d’oliva'],menu:menu};
+  }
+  function pinta(){
+    var ara=new Date(), h=ara.getHours()+ara.getMinutes()/60;
+    $('data').textContent=DIES[ara.getDay()]+' '+ara.getDate()+' '+MESOS[ara.getMonth()];
+    var nit=NIT_INICI>NIT_FI?(h>=NIT_INICI||h<NIT_FI):(h>=NIT_INICI&&h<NIT_FI);
+    document.body.className=(nit&&Date.now()>desperta)?'nit':'';
+    $('nit').textContent=ara.getHours()+':'+('0'+ara.getMinutes()).slice(-2);
+    if(!dades)return;
+    var t=dades.temps;
+    $('t').textContent=t?n(t.fora,1)+'°':'–';
+    $('t').style.fontSize=$('t').textContent.length>5?'9.6vw':'';
+    $('extra').innerHTML='';
+    if(t){[ 'Màx. '+n(t.max,0)+'° · Mín. '+n(t.min,0)+'°','Vent '+n(t.vent,0)+' km/h · Pluja '+n(t.pluja,1)+' mm'].forEach(function(s){var e=document.createElement('div');e.textContent=s;$('extra').appendChild(e);});}
+    var l=dades.compra||[], ul=$('llista');ul.innerHTML='';
+    var v=l.length>10?l.slice(0,9).concat('i '+(l.length-9)+' més'):l;
+    if(!v.length)v=[dades.compra?'No falta res':'–'];
+    v.forEach(function(s){var e=document.createElement('li');e.textContent=s;ul.appendChild(e);});
+    var tb=$('setmana');tb.innerHTML='';
+    for(var i=0;i<7;i++){
+      var d=new Date(ara.getFullYear(),ara.getMonth(),ara.getDate()+i), q=(dades.menu||{})[clau(d)]||{};
+      var tr=document.createElement('tr');if(!i)tr.className='avui';
+      var th=document.createElement('th');th.scope='row';th.textContent=i?DIES[d.getDay()]:'Avui';tr.appendChild(th);
+      [q.dinar,q.sopar].forEach(function(s){var td=document.createElement('td');td.textContent=s||'–';tr.appendChild(td);});
+      tb.appendChild(tr);
+    }
+    var min=(Date.now()-dades.quan)/60000, av='';
+    if(!font)av='Dades d’exemple';
+    else if(min>20){var q2=new Date(dades.quan);av='Sense dades noves des de les '+q2.getHours()+':'+('0'+q2.getMinutes()).slice(-2);}
+    else if(dades.errors&&dades.errors.length)av='No s’ha pogut llegir: '+dades.errors.join(', ');
+    $('avis').textContent=av;
+  }
+  function carrega(){
+    if(!font){dades=exemple();pinta();return;}
+    var x=new XMLHttpRequest();x.open('GET',font+(font.indexOf('?')<0?'?':'&')+'_='+Date.now());x.timeout=45000;
+    x.onload=function(){try{var j=JSON.parse(x.responseText);if(j&&j.quan){dades=j;desa('dades',x.responseText);}}catch(e){}pinta();};
+    x.onerror=x.ontimeout=pinta;x.send();
+  }
+  if(font){try{dades=JSON.parse(llegeix('dades'));}catch(e){}if(!dades)$('avis').textContent='Carregant…';}
+
+  var tm,x0=null,y0=0;
+  function ves(menu){$('pista').className=menu?'menu':'';clearTimeout(tm);if(menu)tm=setTimeout(function(){ves(false);},TORNA*1000);}
+  function inici(x,y){x0=x;y0=y;}
+  function final(x,y){
+    if(x0===null)return;var dx=x-x0,dy=y-y0;x0=null;
+    if(document.body.className==='nit'){desperta=Date.now()+TORNA*1000;pinta();return;}
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))ves(dx<0);
+  }
+  document.addEventListener('touchstart',function(e){inici(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
+  document.addEventListener('touchend',function(e){final(e.changedTouches[0].clientX,e.changedTouches[0].clientY);});
+  document.addEventListener('touchmove',function(e){e.preventDefault();},{passive:false});
+  document.addEventListener('mousedown',function(e){inici(e.clientX,e.clientY);});
+  document.addEventListener('mouseup',function(e){final(e.clientX,e.clientY);});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')ves(true);if(e.key==='ArrowLeft')ves(false);});
+  window.addEventListener('hashchange',function(){location.reload();});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)carrega();});
+  pinta();carrega();setInterval(carrega,REFRESCA*60000);setInterval(pinta,20000);
+  quadre(3);setInterval(function(){if(document.body.className!=='nit')quadre(3);},CANVIA*60000);
+})();
+</script>
+</body>
+</html>
