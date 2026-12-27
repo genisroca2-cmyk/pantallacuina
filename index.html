@@ -49,19 +49,30 @@ button{font:inherit;color:inherit;background:none;border:0;border-radius:0;curso
 #agenda b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:1.95vw;font-weight:600;line-height:1.22;overflow-wrap:break-word}
 
 /* 2 · Estació */
-#est{flex:1;display:flex;min-height:0}
-#gran{width:36%;flex:none;display:flex;flex-direction:column;justify-content:space-between;padding-right:2vw}
-.temp b{display:block;font-weight:600;letter-spacing:-.05em;line-height:.95;white-space:nowrap}
-.temp.f b{font-size:15vw;margin:.6vw 0 1vw -.6vw}
-.temp.d b{font-size:8.6vw;margin:.4vw 0 .6vw -.3vw}
-.temp p{font-size:1.9vw;font-weight:500;line-height:1.4}
-#dades{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);border-left:2px solid var(--ratlla);padding-left:3.4vw;column-gap:3vw}
-#dades div{border-top:2px solid var(--ratlla);padding-top:1vw;min-width:0}
-#dades div:nth-child(-n+2){border-top:0;padding-top:0}
-#dades h2{font-size:1.8vw;color:var(--gris);font-weight:500}
-#dades b{display:block;font-size:4.7vw;font-weight:600;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
-#dades b small{font-size:2.1vw;font-weight:500;letter-spacing:0;margin-left:.5vw}
-#dades p{font-size:1.6vw;font-weight:500;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#frases{flex:none;font-size:2.2vw;line-height:1.5;white-space:nowrap;font-weight:500}
+#frases b{font-weight:700}
+#frases h1{font-size:3.6vw;line-height:1.1;margin-bottom:.9vw}
+#est{flex:1;display:flex;flex-direction:column;min-height:0}
+#grafics{flex:1;min-height:0;display:flex;margin:2vw 0 1.4vw}
+#grafics>div{border-top:2px solid var(--tinta);padding-top:.9vw;display:flex;flex-direction:column;min-height:0}
+#bru{flex:none;width:25vw;margin-right:3vw}
+#cor{flex:1;min-width:0}
+#grafics h2{font-size:1.6vw;font-weight:600;display:flex;justify-content:space-between;flex:none}
+#grafics h2 span{font-weight:500;color:var(--gris);font-size:1.4vw}
+#grafics h2 i{display:inline-block;width:2.6vw;border-top:.28vw solid var(--tinta);vertical-align:middle;margin:0 .6vw 0 1.6vw}
+#grafics h2 i.franja{border:0;height:1.1vw;width:1.6vw;background:#c9c6ba}
+#grafics h2 i.rosa{border:0;height:1.1vw;width:1.6vw;background:#b3bbc2}
+#grafics h2 i.any{border-top:.24vw dashed #8d8b80}
+#grafics svg{flex:1;min-height:0;width:100%;display:block}
+#grafics text{font-size:14px;font-weight:500;fill:var(--gris)}
+#bru text{font-size:17px;font-weight:600;fill:var(--tinta);text-anchor:middle}
+#grafics .res{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.7vw;line-height:1.4;font-weight:500;color:var(--gris)}
+#dades{flex:none;display:grid;grid-template-columns:repeat(6,1fr);column-gap:2vw;row-gap:1vw}
+#dades div{border-top:2px solid var(--ratlla);padding-top:.7vw;min-width:0;height:9.3vw}
+#dades h2{font-size:1.5vw;color:var(--gris);font-weight:500}
+#dades b{display:block;font-size:3.5vw;font-weight:600;letter-spacing:-.03em;line-height:1.2;white-space:nowrap}
+#dades b small{font-size:1.6vw;font-weight:500;letter-spacing:0;margin-left:.4vw}
+#dades p{font-size:1.4vw;font-weight:500;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .buit{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-size:2.6vw;line-height:1.45;font-weight:500;color:var(--gris)}
 
 /* 3 · Previsió: el mapa omple la pantalla, amb Caldes al mig de la part visible */
@@ -148,7 +159,7 @@ body.nit #nit{display:flex}
     </div>
   </section>
   <section class="pag">
-    <div class="cap"><h1>Estació</h1><span id="ehora"></span></div>
+    <div id="frases"></div>
     <div id="est"></div>
   </section>
   <section class="pag mapa" aria-label="Previsió">
@@ -401,7 +412,10 @@ body.nit #nit{display:flex}
     var menu={},d=dilluns(0);
     for(var i=0;i<14;i++){menu[clau(new Date(d.getFullYear(),d.getMonth(),d.getDate()+i))]={dinar:a[i%7],sopar:b[(i+(i>6?3:0))%7]};}
     var v=new Date(),dm=clau(new Date(v.getFullYear(),v.getMonth(),v.getDate()+1)),dp=clau(new Date(v.getFullYear(),v.getMonth(),v.getDate()+3));
-    return {quan:Date.now(),temps:{hora:Date.now(),fora:4.2,sensacio:2.9,max:13,min:1,dins:20.6,humitat:71,humitatDins:46,rosada:-.6,pressio:1021.4,vent:6,rafega:14,rafegaMax:31,dir:315,uv:2,sol:184,pluja:0,plujaHora:0,plujaMes:38.4,plujaAny:612},
+    var ds=[];
+    for(i=30;i>=1;i--){var x=new Date(v.getFullYear(),v.getMonth(),v.getDate()-i),mj=8+2.6*Math.sin(i/4.1)+1.3*Math.sin(i*1.9),am=3.6+1.4*Math.sin(i*2.7);
+      ds.push([clau(x),Math.round(mj*10)/10,Math.round((mj-am)*10)/10,Math.round((mj+am*1.15)*10)/10,Math.round((9.6+2.2*Math.sin(i/5.3+2)+.9*Math.sin(i*2.3))*10)/10]);}
+    return {quan:Date.now(),temps:{dies:ds,rosa:[.09,0,0,0,0,0,0,0,0,0,.03,.06,.1,.17,.33,.22],hora:Date.now(),fora:4.2,sensacio:2.9,max:13,min:1,dins:20.6,humitat:71,humitatDins:46,rosada:-.6,pressio:1021.4,vent:6,rafega:14,rafegaMax:31,dir:315,uv:2,sol:184,pluja:0,plujaHora:0,plujaMes:38.4,plujaMesAbans:52,plujaAnyAbans:687,plujaAny:612},
       agenda:[{t:'Dentista',dia:clau(v),hora:'17:30'},{t:'Reunió de l’escola',dia:dm,hora:'9:00'},{t:'Dinar amb els avis',dia:dp}],
       compra:['Llet','Ous','Iogurts','Pa de motlle','Carbassó','Tomàquets','Pollastre','Oli d’oliva'].map(function(s,i){return {id:'e'+i,text:s};}),menu:menu};
   }
@@ -431,6 +445,7 @@ body.nit #nit{display:flex}
     else if(!dades)av='Carregant…';
     else if(Date.now()-dades.quan>20*60000)av='Sense dades noves des de les '+hora(new Date(dades.quan));
     else{var er=(dades.errors||[]).filter(function(x){return x!=='estació'||pag===1;});if(er.length)av='No s’ha pogut llegir: '+er.join(', ');}
+    if(!av&&pag===1&&dades&&dades.temps&&dades.temps.hora)av=Date.now()-dades.temps.hora>86400000?'L’estació fa més d’un dia que no envia dades':'Actualitzat a les '+hora(new Date(dades.temps.hora));
     $('avis').textContent=missatge||av;
   }
   // La temperatura i l'hora comparteixen lloc i es van alternant.
@@ -480,22 +495,65 @@ body.nit #nit{display:flex}
     if(!l.length){u.appendChild(el('li',null,'sol')).appendChild(el('span',dades?(dades.agenda?'Res a l’agenda els pròxims dies':'–'):''));return;}
     l.forEach(function(x){var li=el('li');li.appendChild(el('span',diaCurt(x.dia)+(x.hora?', '+x.hora.replace(/^0/,''):'')));li.appendChild(el('b',x.t));u.appendChild(li);});
   }
+  // El vent: nom segons d'on ve, i força segons la velocitat mitjana en km/h
+  var VENTS=['tramuntana','gregal','llevant','xaloc','migjorn','garbí','ponent','mestral'];
+  function vent(v,dir){
+    if(v==null)return '';
+    if(v<2)return 'No fa vent.';
+    return 'Vent <b>'+(v<=20?'fluix':v<=40?'moderat':v<=70?'fort':'molt fort')+'</b>'+(dir==null?'':' de <b>'+VENTS[Math.round(dir/45)%8]+'</b>')+'.';
+  }
+  function pintaFrases(t){
+    var d=new Date(),D=previ&&previ.daily,j=D&&D.sunrise?D.time.indexOf(clau(d)):-1,c=(previ&&Date.now()-previ.quan<7200000&&previ.current)||{},s=[];
+    function h(x){return x.slice(11,16).replace(/^0/,'');}
+    if(j>=0)s.push('Avui el sol surt a les <b>'+h(D.sunrise[j])+'</b> i es pon a les <b>'+h(D.sunset[j])+'</b>.');
+    var fora=t?t.fora:c.temperature_2m,mx=t?t.max:j>=0?D.temperature_2m_max[j]:null,mn=t?t.min:j>=0?D.temperature_2m_min[j]:null;
+    if(fora!=null)s.push('La temperatura actual és de <b>'+n(fora,1)+'°</b>'+(mx!=null&&mn!=null?', amb una màxima de <b>'+n(mx,1)+'°</b> i una mínima de <b>'+n(mn,1)+'°</b>':'')+'.');
+    var w=t?vent(t.vent,t.dir):vent(c.wind_speed_10m,c.wind_direction_10m);if(w)s.push(w);
+    var hh=d.getHours(),hola=hh<5||hh>=22?'Bona nit':hh<14?'Bon dia':hh<20?'Bona tarda':'Bon vespre';
+    $('frases').innerHTML='<h1>'+hola+'</h1>'+s.map(function(x){return '<p>'+x+'</p>';}).join('');
+  }
+  // Brúixola: l'agulla assenyala d'on ve el vent ara; l'ombra, d'on ha vingut les últimes hores
+  function bruixola(t){
+    var s='<circle r="80" fill="none" stroke="#a9a79d" stroke-width="2"/>',i,a,R=t.rosa,mx=R?Math.max.apply(null,R):0;
+    function pt(g,r){g=g*Math.PI/180;return (Math.sin(g)*r).toFixed(1)+' '+(-Math.cos(g)*r).toFixed(1);}
+    if(mx)for(i=0;i<16;i++)if(R[i]){a=i*22.5;var q=22+54*R[i]/mx;s+='<path d="M0 0L'+pt(a-10.6,q)+'A'+q.toFixed(1)+' '+q.toFixed(1)+' 0 0 1 '+pt(a+10.6,q)+'Z" fill="#4a6892" fill-opacity=".34"/>';}
+    for(i=0;i<16;i++)s+='<path d="M'+pt(i*22.5,80)+'L'+pt(i*22.5,i%4?i%2?76:73:69)+'" stroke="#a9a79d" stroke-width="2"/>';
+    ['N','E','S','O'].forEach(function(l,k){var p=pt(k*90,95).split(' ');s+='<text x="'+p[0]+'" y="'+(+p[1]+6)+'">'+l+'</text>';});
+    if(t.dir!=null&&t.vent>=2)s+='<g transform="rotate('+t.dir+')"><path d="M0-72L7 0H-7Z" fill="#9e3c30"/><path d="M0 40L7 0H-7Z" fill="#2b2c2e"/></g>';
+    return '<svg viewBox="-108 -108 216 216" role="img" aria-label="Direcció del vent">'+s+'<circle r="5" fill="#e9e6db" stroke="#2b2c2e" stroke-width="2.500"/></svg>';
+  }
+  // Els últims 30 dies: mitjana de cada dia, franja de la mínima a la màxima i, si n'hi ha, la mitjana de fa un any
+  var MES3=['gen.','febr.','març','abr.','maig','juny','jul.','ag.','set.','oct.','nov.','des.'];
+  function corba(t){
+    var L=t.dies||[],W=640,H=215,x0=38,x1=622,y0=12,y1=H-28,v=[],k,i;
+    if(L.filter(function(p){return p[1]!=null;}).length<2)return '';
+    L.forEach(function(p){for(var a=1;a<5;a++)if(p[a]!=null)v.push(p[a]);});
+    var lo=Math.min.apply(null,v),hi=Math.max.apply(null,v),pas=hi-lo>12?5:hi-lo>5?3:1;
+    lo=Math.floor(lo/pas)*pas;hi=Math.ceil(hi/pas)*pas;if(hi===lo)hi+=pas;
+    function X(i){return +(x0+8+(x1-x0-8)*i/(L.length-1)).toFixed(1);}function Y(q){return +(y1-(y1-y0)*(q-lo)/(hi-lo)).toFixed(1);}
+    function linia(c){var o='',u=false;L.forEach(function(p,i){if(p[c]==null){u=false;return;}o+=(u?'L':'M')+X(i)+' '+Y(p[c]);if(!u&&(!L[i+1]||L[i+1][c]==null))o+='h.1';u=true;});return o;}
+    var s='',tram=[];
+    function tanca(){if(tram.length>1)s+='<path d="M'+tram.map(function(i){return X(i)+' '+Y(L[i][3]);}).join('L')+'L'+tram.slice().reverse().map(function(i){return X(i)+' '+Y(L[i][2]);}).join('L')+'Z" fill="#c9c6ba"/>';tram=[];}
+    L.forEach(function(p,i){if(p[2]==null||p[3]==null)tanca();else tram.push(i);});tanca();
+    for(k=lo;k<=hi;k+=pas)s+='<path d="M'+x0+' '+Y(k)+'H'+x1+'" stroke="#a9a79d" stroke-opacity=".55" stroke-width="1"/><text x="'+(x0-8)+'" y="'+(Y(k)+5)+'" text-anchor="end">'+n(k,0)+'°</text>';
+    for(i=L.length-1;i>=0;i-=5){var q=L[i][0].split('-');s+='<text x="'+X(i)+'" y="'+(H-5)+'" text-anchor="'+(i===L.length-1?'end':'middle')+'">'+(i===L.length-1?'Ahir':+q[2]+' '+MES3[q[1]-1])+'</text>';}
+    s+='<path d="'+linia(4)+'" fill="none" stroke="#7d7b70" stroke-width="2.200" stroke-dasharray="6 5" stroke-linejoin="round"/><path d="'+linia(1)+'" fill="none" stroke="#2b2c2e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+    return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Temperatura dels últims 30 dies">'+s+'</svg>';
+  }
   function pintaEstacio(){
-    var t=dades&&dades.temps,q=$('est');q.innerHTML='';
-    if(!t){$('ehora').textContent='';var b=el('div',null,'buit');b.appendChild(el('p',dades?'Encara no arriben dades de l’estació.':'Carregant…'));q.appendChild(b);return;}
-    $('ehora').textContent=t.hora?'Actualitzat '+(Date.now()-t.hora>86400000?'fa més d’un dia':'a les '+hora(new Date(t.hora))):'';
-    var g=el('div');g.id='gran';
-    function gran(c,nom,v,l){var d=el('div',null,'temp '+c);d.appendChild(el('h2',nom));d.appendChild(el('b',n(v,1)+'°'));l.forEach(function(s){d.appendChild(el('p',s));});g.appendChild(d);}
-    gran('f','Exterior',t.fora,['Sensació '+n(t.sensacio,1)+'°','Màx. '+n(t.max,1)+'° · Mín. '+n(t.min,1)+'°']);
-    gran('d','Interior',t.dins,['Humitat '+n(t.humitatDins,0)+' %']);
+    var t=dades&&dades.temps,q=$('est');q.innerHTML='';pintaFrases(t);
+    if(!t){var b=el('div',null,'buit');b.appendChild(el('p',dades?'Encara no arriben dades de l’estació.':'Carregant…'));q.appendChild(b);return;}
+    var g=el('div'),hi=(t.dies||[]).some(function(p){return p[4]!=null;}),co=corba(t);g.id='grafics';
+    g.innerHTML='<div id="bru"><h2>D’on ve el vent<span>'+(t.rosa?'<i class="rosa"></i>Últimes 6 h':'')+'</span></h2>'+bruixola(t)+'</div><div id="cor"><h2>Temperatura, últims 30 dies'+(co?'<span><i></i>Mitjana<i class="franja"></i>Mín. i màx.'+(hi?'<i class="any"></i>Fa un any':'')+'</span>':'')+'</h2>'+(co||'<p class="res">El gràfic s’anirà omplint a mesura que passin els dies.</p>')+'</div>';
     q.appendChild(g);
-    var rosa=['N','NE','E','SE','S','SO','O','NO'],dir=t.dir==null?'':'Del '+rosa[Math.round(t.dir/45)%8];
-    var uv=t.uv==null?'':t.uv<3?'Baix':t.uv<6?'Moderat':t.uv<8?'Alt':t.uv<11?'Molt alt':'Extrem';
+    var uv=t.uv==null?'':t.uv<3?'Baix':t.uv<6?'Moderat':t.uv<8?'Alt':t.uv<11?'Molt alt':'Extrem',nv=t.dir==null||!(t.vent>=2)?'':VENTS[Math.round(t.dir/45)%8];
     var x=el('div');x.id='dades';
-    [['Humitat',n(t.humitat,0),'%',''],['Punt de rosada',n(t.rosada,1)+'°','',''],
-     ['Vent',n(t.vent,0),'km/h',dir],['Ratxa',n(t.rafega,0),'km/h','Màxima d’avui: '+n(t.rafegaMax,0)+' km/h'],
-     ['Pressió',n(t.pressio,0),'hPa',''],['Índex UV',n(t.uv,0),'',uv+(t.sol==null?'':(uv?' · ':'')+'Radiació '+n(t.sol,0)+' W/m²')],
-     ['Pluja avui',n(t.pluja,1),'mm',t.plujaHora?'Ara: '+n(t.plujaHora,1)+' mm/h':''],['Pluja aquest mes',n(t.plujaMes,1),'mm',t.plujaAny==null?'':'Enguany: '+n(t.plujaAny,0)+' mm']
+    [['Exterior',n(t.fora,1)+'°','','Sensació '+n(t.sensacio,1)+'°'],['Interior',n(t.dins,1)+'°','','Humitat '+n(t.humitatDins,0)+' %'],
+     ['Humitat',n(t.humitat,0),'%',''],['Punt de rosada',n(t.rosada,1)+'°','',''],
+     ['Pressió',n(t.pressio,0),'hPa',''],['Índex UV',n(t.uv,0),'',uv],
+     ['Vent',n(t.vent,0),'km/h',nv.charAt(0).toUpperCase()+nv.slice(1)],['Ratxa',n(t.rafega,0),'km/h','Màx. avui '+n(t.rafegaMax,0)],
+     ['Radiació solar',n(t.sol,0),'W/m²',''],['Pluja avui',n(t.pluja,1),'mm',t.plujaHora?'Ara '+n(t.plujaHora,1)+' mm/h':''],
+     ['Pluja del mes',n(t.plujaMes,1),'mm',t.plujaMesAbans==null?'':'Any passat: '+n(t.plujaMesAbans,0)],['Pluja de l’any',n(t.plujaAny,0),'mm',t.plujaAnyAbans==null?'':'Any passat: '+n(t.plujaAnyAbans,0)]
     ].forEach(function(r){var d=el('div');d.appendChild(el('h2',r[0]));var b=el('b',r[1]);if(r[2])b.appendChild(el('small',r[2]));d.appendChild(b);if(r[3])d.appendChild(el('p',r[3]));x.appendChild(d);});
     q.appendChild(x);
   }
