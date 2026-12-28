@@ -831,7 +831,19 @@ body.nit #nit{display:flex}
   document.addEventListener('keydown',function(e){compta();if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')ves(pag+1,1);if(e.key==='ArrowLeft')ves(pag-1,-1);});
   window.addEventListener('scroll',function(){window.scrollTo(0,0);});
   window.addEventListener('hashchange',function(){location.reload();});
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)carrega();});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){carrega();versio();}});
+
+  // Si a GitHub hi ha una versió més nova que aquesta, es carrega sola quan hi ha la pintura a la pantalla
+  var novetat='';
+  function versio(){
+    if(!/^http/.test(location.protocol)||!window.fetch)return;
+    fetch(location.pathname,{cache:'reload'}).then(function(r){
+      var s=r.ok&&r.headers.get('last-modified'),p=document.lastModified.split(/\D/);
+      if(s&&Date.parse(s)>+new Date(+p[2],p[0]-1,+p[1],+p[3],+p[4],+p[5])+2000&&llegeix('versio')!==s){novetat=s;estrena();}
+    }).catch(function(){});
+  }
+  function estrena(){if(novetat&&pag===0){desa('versio',novetat);if(llegeix('versio')===novetat)location.reload();novetat='';}}
+  setInterval(versio,15*60000);setInterval(estrena,20000);
 
   if(font){
     dades=recorda('dades');
