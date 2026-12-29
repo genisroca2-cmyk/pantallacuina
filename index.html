@@ -100,6 +100,8 @@ button{font:inherit;color:inherit;background:none;border:0;border-radius:0;curso
 #fletxes,#mon canvas{display:none}
 #mon canvas{position:absolute;left:0;top:0;width:100%;height:100%}#colors{opacity:.62}
 .ambvent #fletxes,.ambvent canvas{display:block!important}.ambvent #pluja{display:none}
+#pluja canvas{display:block}
+#previ .futur{color:#2f5f95}
 /* la costa i les fronteres passen per sobre dels colors i de la pluja */
 #mon img+svg{z-index:1}#llocs{z-index:2}
 #quinmapa{position:absolute;left:calc(1.6*var(--u));top:calc(1.6*var(--u));display:flex;background:rgba(28,40,52,.72);border-radius:calc(.8*var(--u));overflow:hidden}
@@ -678,9 +680,10 @@ body.nit #nit{display:flex}
     });
   }
   // ---------- Mapa de vent ----------
-  // Una graella de 8 x 10 punts que cobreix tot el tros de mapa que es veu
-  var NX=8, NY=10, GX=105, GY=40, GD=104;
-  var PUNTS=[], ventM=null, ventHora=0, ventDemanat=0;
+  // Una graella de 12 x 15 punts que cobreix tot el tros de mapa que es veu. Serveix per al vent i per a la previsió de pluja
+  var NX=12, NY=15, GX=105, GY=40, GD=66;
+  var HORES=6;   // hores de previsió de pluja que s'afegeixen al final del radar
+  var PUNTS=[], ventM=null, ventDemanat=0;
   (function(){
     function merc(la){return Math.log(Math.tan(Math.PI/4+la*Math.PI/360));}
     var S=1024/5.625,R=S*180/Math.PI,x,y;   // el mapa fa 5,625 graus d'ample
@@ -689,9 +692,9 @@ body.nit #nit{display:flex}
       PUNTS.push([px,py,+((2*Math.atan(Math.exp(merc(LLOC[0])-(py-512)/R))-Math.PI/2)*180/Math.PI).toFixed(3),+(LLOC[1]+(px-512)/S).toFixed(3)]);
     }
   })();
-  // Velocitat (km/h) i direcció d'on ve, al punt i i a l'hora que s'està mirant
+  // Velocitat (km/h) i direcció d'on ve, ara, al punt i
   function hores0(){var h=0,q=Date.now();if(ventM)while(h<ventM.h.length-1&&ventM.h[h+1]<=q)h++;return h;}
-  function ventAra(i){return ventM&&ventM.l[i]&&ventM.l[i][Math.min(hores0()+ventHora,ventM.h.length-1)];}
+  function ventAra(i){return ventM&&ventM.l[i]&&ventM.l[i][hores0()];}
   var ESCALA=[[0,70,112,184],[10,58,150,176],[20,76,172,104],[35,226,206,70],[50,238,134,48],[70,206,48,66],[100,146,52,156]];
   function colorVent(v){
     for(var i=1;i<ESCALA.length-1&&v>ESCALA[i][0];i++);
@@ -740,7 +743,7 @@ body.nit #nit{display:flex}
     $('linies').getContext('2d').clearRect(0,0,1024,1024);movent=true;requestAnimationFrame(mou);
   }
   function pintaVent(){
-    var h=hores0(),s='',t;
+    var s='';
     if(!ventM||Date.now()-ventM.quan>3*3600000){
       camp=null;$('colors').getContext('2d').clearRect(0,0,48,48);$('linies').getContext('2d').clearRect(0,0,1024,1024);$('fletxes').innerHTML='';
       $('rhora').textContent=ventDemanat?'Carregant…':'No disponible';pintaCiutats();return;
@@ -749,41 +752,68 @@ body.nit #nit{display:flex}
     // Si l'iPad té activat «Redueix el moviment», fletxes quietes en lloc de línies
     if(quietud){
       PUNTS.forEach(function(p,i){
-        var w=ventAra(i),L;if(!w||w[0]==null)return;L=12+Math.min(w[0],70)*.35;
+        var w=ventAra(i),L;if(!w||w[0]==null||i%2||(i/NX|0)%2)return;L=12+Math.min(w[0],70)*.35;
         if(LLOCS.some(function(v){return p[0]>v[1]-24&&p[0]<v[1]+118&&Math.abs(p[1]-v[2])<26;}))return;
         s+='<path transform="translate('+p[0]+' '+p[1]+') rotate('+Math.round(w[1]+180)+')" d="M0 '+L.toFixed(1)+'V'+(-L).toFixed(1)+'M-7 '+(9-L).toFixed(1)+'L0 '+(-L).toFixed(1)+'L7 '+(9-L).toFixed(1)+'"/>';
       });
       $('fletxes').innerHTML='<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+s+'</g>';
     }
     engega();
-    t=ventM.h[Math.min(h+ventHora,ventM.h.length-1)];
-    $('rhora').textContent=ventHora?'Previsió '+hora(new Date(t)):'Ara · km/h';
+    $('rhora').textContent='Ara · km/h';
     pintaCiutats();
   }
-  function vents(){
-    if(ventM&&Date.now()-ventM.quan<55*60000){pintaVent();return;}
-    if(ventDemanat)return;ventDemanat=1;pintaVent();
+  // Una sola consulta cada hora per als dos mapes
+  function graella(){
+    function fet(){if(mapaVent)pintaVent();else futurs();}
+    if(ventM&&Date.now()-ventM.quan<55*60000){fet();return;}
+    if(ventDemanat)return;ventDemanat=1;if(mapaVent)pintaVent();
     var P=PUNTS.map(function(p){return [p[2],p[3]];}).concat(LLOCS.map(function(v){return [v[3],v[4]];}));
-    demana('https://api.open-meteo.com/v1/forecast?latitude='+P.map(function(p){return p[0];}).join(',')+'&longitude='+P.map(function(p){return p[1];}).join(',')+'&hourly=wind_speed_10m,wind_direction_10m&forecast_hours=14&timeformat=unixtime',function(j){
+    demana('https://api.open-meteo.com/v1/forecast?latitude='+P.map(function(p){return p[0];}).join(',')+'&longitude='+P.map(function(p){return p[1];}).join(',')+'&hourly=wind_speed_10m,wind_direction_10m,precipitation&forecast_hours='+(HORES+3)+'&timeformat=unixtime',function(j){
       ventDemanat=0;
       if(j&&j.length===P.length&&j[0].hourly){
-        ventM={quan:Date.now(),h:j[0].hourly.time.map(function(x){return x*1000;}),l:j.map(function(q){return q.hourly.time.map(function(_,k){return [q.hourly.wind_speed_10m[k],q.hourly.wind_direction_10m[k]];});})};ventHora=0;
+        ventM={quan:Date.now(),h:j[0].hourly.time.map(function(x){return x*1000;}),l:j.map(function(q){return q.hourly.time.map(function(_,k){return [q.hourly.wind_speed_10m[k],q.hourly.wind_direction_10m[k],q.hourly.precipitation[k]];});})};
       }
-      if(mapaVent)pintaVent();
+      fet();
     });
+  }
+  // --- Previsió de pluja a continuació del radar, amb els mateixos colors ---
+  var PLUJA=[[.05,206,200,170,0],[.2,206,200,170,.6],[.6,136,221,238,.85],[1.5,0,163,224,.95],[3.5,0,119,170,1],[7,0,85,136,1],[12,255,238,0,1],[20,255,170,0,1],[40,220,30,30,1]];
+  function colorPluja(v){
+    if(v<=PLUJA[0][0])return [0,0,0,0];
+    for(var i=1;i<PLUJA.length-1&&v>PLUJA[i][0];i++);
+    var a=PLUJA[i-1],b=PLUJA[i],k=Math.min(1,(v-a[0])/(b[0]-a[0]));
+    return [1,2,3,4].map(function(q){return (a[q]+(b[q]-a[q])*k)*(q===4?255:1);});
+  }
+  function llencPluja(h){
+    var N=128,e=document.createElement('canvas'),c,im,x,y,k=0,q,a,b,i,j,f,g,V=PUNTS.map(function(_,i){return +ventM.l[i][h][2]||0;});
+    e.width=e.height=N;c=e.getContext('2d');im=c.createImageData(N,N);
+    for(y=0;y<N;y++)for(x=0;x<N;x++){
+      a=Math.max(0,Math.min(NX-1.001,((x+.5)*1024/N-GX)/GD));b=Math.max(0,Math.min(NY-1.001,((y+.5)*1024/N-GY)/GD));i=a|0;j=b|0;f=a-i;g=b-j;
+      q=colorPluja((V[j*NX+i]*(1-f)+V[j*NX+i+1]*f)*(1-g)+(V[j*NX+NX+i]*(1-f)+V[j*NX+NX+i+1]*f)*g);
+      im.data[k++]=q[0];im.data[k++]=q[1];im.data[k++]=q[2];im.data[k++]=q[3];
+    }
+    c.putImageData(im,0,0);e.style.opacity=0;return e;
+  }
+  function futurs(){
+    var ara=marcs[marc]&&marcs[marc][0],n=0;
+    marcs=marcs.filter(function(m){if(m[2]&&m[0].parentNode)m[0].parentNode.removeChild(m[0]);return !m[2];});
+    var des=Math.max(Date.now(),marcs.length?marcs[marcs.length-1][1]:0);
+    if(ventM&&Date.now()-ventM.quan<3*3600000)ventM.h.forEach(function(h,i){
+      if(h<=des+10*60000||n>=HORES)return;n++;
+      var e=llencPluja(i);$('pluja').appendChild(e);marcs.push([e,h,1]);
+    });
+    marc=0;marcs.forEach(function(m,i){if(m[0]===ara)marc=i;});
+    if(!marcs[marc]||marcs[marc][0]!==ara)marc=Math.max(0,marcs.length-n-1);
+    mostraMarc();
   }
   function triaMapa(v){
     mapaVent=v;desa('mapa',v?'vent':'pluja');$('mapa').className=v?'ambvent':'';$('rtitol').textContent=v?'Vent':'Radar';
     $('cred').textContent=v?'Open-Meteo · NASA/METI':'Open-Meteo · RainViewer · NASA/METI';$('rhora').textContent='';
-    [].forEach.call($('quinmapa').children,function(b,i){b.setAttribute('aria-pressed',!!i===v);});
-    if(v){ventHora=0;if(pag===2)vents();else pintaCiutats();}else{pintaCiutats();if(pag===2)radar();mostraMarc();}
+    [].forEach.call($('quinmapa').children,function(b,i){b.setAttribute('aria-pressed',!!i===v);});$('rtitol').className=$('rhora').className='';
+    if(pag===2)mapes();else pintaCiutats();if(!v)mostraMarc();
   }
   $('llegenda').innerHTML='<i style="background:linear-gradient(90deg,'+[0,10,20,30,40,50,60,70,80].map(function(v){return 'rgb('+colorVent(v)+') '+v/.8+'%';}).join(',')+')"></i><span><b>0</b><b>20</b><b>40</b><b>60</b><b>80 km/h</b></span>';
   [].forEach.call($('quinmapa').children,function(b,i){b.addEventListener('click',function(){if(!arrossega)triaMapa(!!i);});});
-  setInterval(function(){
-    if(pag!==2||!mapaVent||!ventM||dorm()||ventDemanat)return;
-    if(!ventHora&&espera++<4)return;espera=0;ventHora=ventHora>=12?0:ventHora+1;pintaVent();
-  },2000);
   var marcs=[], marc=0, radarQuan=0, espera=0;
   function radar(){
     if(Date.now()-radarQuan<5*60000)return;radarQuan=Date.now();
@@ -794,11 +824,20 @@ body.nit #nit{display:flex}
         var im=new Image();im.alt='';im.draggable=false;im.style.opacity=0;
         im.src=j.host+f.path+'/512/6/'+LLOC[0]+'/'+LLOC[1]+'/2/1_1.png';g.appendChild(im);marcs.push([im,f.time*1000]);
       });
-      marc=marcs.length-1;mostraMarc();
+      marc=marcs.length-1;futurs();
     });
   }
-  function mostraMarc(){marcs.forEach(function(q,i){q[0].style.opacity=i===marc?.82:0;});if(marcs[marc]&&!mapaVent)$('rhora').textContent=hora(new Date(marcs[marc][1]));}
-  setInterval(function(){if(pag!==2||mapaVent||marcs.length<2||dorm())return;if(marc===marcs.length-1&&espera++<5)return;espera=0;marc=(marc+1)%marcs.length;mostraMarc();},700);
+  function mostraMarc(){
+    var m=marcs[marc];marcs.forEach(function(q,i){q[0].style.opacity=i===marc?.82:0;});if(!m||mapaVent)return;
+    $('rhora').textContent=hora(new Date(m[1]));$('rtitol').textContent=m[2]?'Previsió':'Radar';$('rtitol').className=$('rhora').className=m[2]?'futur':'';
+  }
+  // Passa el radar, s'atura una mica a l'última imatge real i segueix amb la previsió, més a poc a poc
+  setInterval(function(){
+    if(pag!==2||mapaVent||marcs.length<2||dorm())return;
+    var m=marcs[marc],s=marcs[marc+1];
+    if(espera++<(!s?4:!m[2]&&s[2]?4:m[2]?1:0))return;
+    espera=0;marc=(marc+1)%marcs.length;mostraMarc();
+  },700);
 
   // ---------- Menú ----------
   var setmana=0;
@@ -957,7 +996,7 @@ body.nit #nit{display:flex}
     demana(font+(font.indexOf('?')<0?'?':'&')+'_='+Date.now(),function(j){if(j&&j.quan){if(!j.temps&&dades&&dades.temps)j.temps=dades.temps;dades=j;desa('dades',JSON.stringify(j));}pinta();});
   }
 
-  function mapes(){if(mapaVent)vents();else{radar();temperatures();pintaCiutats();}}
+  function mapes(){if(!mapaVent){radar();temperatures();pintaCiutats();}graella();}
 
   // ---------- Passar pàgines ----------
   var pag=0, tm, x0=null, y0=0, arrossega=false;
