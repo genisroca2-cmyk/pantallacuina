@@ -97,14 +97,18 @@ button{font:inherit;color:inherit;background:none;border:0;border-radius:0;curso
 #mon>img{filter:saturate(.55) brightness(1.18) contrast(.86)}
 #llocs{font-weight:600;fill:#fff;stroke:none}
 #llocs .vora{fill:#1c2834;stroke:#1c2834;stroke-width:3.5px;stroke-linejoin:round;opacity:.7}
-#fletxes{opacity:0}
-.ambvent #fletxes{opacity:1}.ambvent #pluja{display:none}
+#fletxes,#mon canvas{display:none}
+#mon canvas{position:absolute;left:0;top:0;width:100%;height:100%}#colors{opacity:.62}
+.ambvent #fletxes,.ambvent canvas{display:block!important}.ambvent #pluja{display:none}
+/* amb el vent, la costa i les fronteres passen per sobre dels colors */
+.ambvent img+svg{z-index:1}.ambvent #llocs{z-index:2}
 #quinmapa{position:absolute;left:calc(1.6*var(--u));top:calc(1.6*var(--u));display:flex;background:rgba(28,40,52,.72);border-radius:calc(.8*var(--u));overflow:hidden}
 #quinmapa button{min-height:calc(4.4*var(--u));padding:0 calc(2*var(--u));font-size:calc(1.758*var(--u));font-weight:600;color:#fff}
 #quinmapa [aria-pressed=true]{background:#fff;color:#1c2834}
 #llegenda{display:none;position:absolute;left:calc(1.172*var(--u));bottom:calc(3.2*var(--u));font-size:calc(1.367*var(--u));font-weight:600;background:rgba(28,40,52,.72);border-radius:calc(.5*var(--u));padding:calc(.5*var(--u)) calc(1*var(--u))}
 .ambvent #llegenda{display:block}
-#llegenda i{display:inline-block;width:calc(1*var(--u));height:calc(1*var(--u));border-radius:50%;margin:0 calc(.5*var(--u)) 0 calc(1.2*var(--u))}#llegenda i:first-child{margin-left:0}
+#llegenda i{display:block;height:calc(.8*var(--u));border-radius:calc(.4*var(--u));margin-bottom:calc(.3*var(--u))}
+#llegenda span{display:flex;justify-content:space-between;width:calc(24*var(--u))}
 #cred{position:absolute;left:calc(1.172*var(--u));bottom:calc(0.977*var(--u));font-size:calc(1.074*var(--u));text-shadow:0 0 calc(.4*var(--u)) #123}
 #previ{flex:1;min-width:0;padding:calc(3.906*var(--u)) calc(4.688*var(--u)) calc(3.516*var(--u)) calc(4.297*var(--u));display:flex;flex-direction:column}
 #mig{display:flex;align-items:flex-end;gap:calc(1.953*var(--u));margin-top:calc(1.758*var(--u))}
@@ -213,7 +217,7 @@ body.nit #nit{display:flex}
     <div id="est"></div>
   </section>
   <section class="pag min radar" aria-label="Radar i previsió">
-    <div id="mapa"><div id="mon"><img src="mapa.jpg" alt="Mapa físic centrat a Caldes de Malavella" draggable="false"><svg viewBox="0 0 1024 1024"><path d="M579.3 366.4L571.4 367.6L566.8 368.1L562.2 367.2L558.3 366L556.4 364.7L554.4 363.1L553.1 360.6L551.8 358.1L550.5 357.6L545.2 357.2L543.2 356.8L540 358.9L534.1 356.8L528.2 361.4L525.5 361.8L522.3 361.8L519 362.2L516.4 363.9L511.1 369.3L507.9 371L503.9 371.8L496.7 370.6L493.4 371L490.2 372.6L482.3 378.5L481 381L482.3 385.5L484.9 388L484.9 389.3L480.3 389.3L475.7 388.5L467.9 385.5L463.9 386L462.6 387.2L461.3 390.9L460 392.2L458 392.2L456.1 391.8L452.1 389.7L448.9 388.9L445.6 386L442.3 382.2L441 378.1L438.4 378.1L432.5 376.8L422 371.8L420 369.7L414.8 366.8L408.9 367.6L397.8 371L389.2 370.1L386.6 371.4L385.3 372.6L384 376.4L383.3 377.6L378.7 381L376.1 384.3L373.5 386L370.9 386.4L366.3 387.2L363.7 386.8L361.1 385.1L357.8 382.2L355.8 378.5L353.8 369.3L351.2 365.1L348.6 363.9L344.7 363.5L340.7 362.6L330.3 355.6L326.3 353.9L315.2 352.2L311.9 351L311.9 350.1L311.9 349.7L311.2 348.9L311.9 342.6L313.9 337.2L317.1 334.3L321.7 333.9L321.1 332.6L319.1 330.5L315.2 329.3L311.9 327.2L313.9 322.2L292.9 320.1L290.9 319.3L281.1 312.6L278.5 312.6L273.2 314.7L267.3 314.2L264.7 324.3L260.8 325.9L258.2 322.2L254.9 313.8L251 309.2L248.3 303.4L246.4 302.5L245.1 302.1L243.7 301.3L244.4 297.9L240.5 296.7L218.2 296.7L211.6 298.4L209.7 298.4L207 295.8L205.1 292.5L203.8 288.7L201.8 285L198.5 282.5L194.6 281.2L179.5 279.9L177.5 279.1L174.9 276.6L173 276.2L171.7 276.6L169.7 278.3L167.7 279.1L165.8 278.3L163.1 275.3L161.8 274.1L155.9 272L148.1 267.4L145.4 267L141.5 267L138.2 266.5L132.3 264L129.1 263.6L123.8 264L119.9 265.7L118.6 269L119.2 274.5L116.6 281.6L118.6 284.1L117.3 285.4L116.6 286.2L115.3 288.7L117.9 289.6L120.5 292.5L121.8 296.3L121.2 300.5L121.2 300.9L119.9 303L117.3 303.8L110.7 303L88.4 303.4L85.1 302.1L78.6 304.2L74.7 304.2L71.4 303.8L70.1 303L70.1 301.7L70.1 300.9L70.1 300L64.8 295.4L61.5 296.7L58.3 300L53 307.1L50.4 307.6L47.8 304.2L43.9 297.5L40.6 295.8L30.7 293.3L28.1 293.8L24.8 296.3L13.7 297.9L-0.7 303L-6.6 303.8L-13.8 300.9L-15.1 299.6L-15.8 298.4L-17.1 297.1L-19.7 296.7L-21.7 295.8L-21.7 294.2L-22.3 292.5L-23 291.2L-26.3 288.7L-28.2 285L-29.5 280.8L-28.9 276.2M361.1 363.9L361.7 363.9L363.7 363.5L364.3 363.1L362.4 359.7L360.4 355.6L358.4 353.1L356.5 353.9L354.5 358.5L354.5 361.4L357.1 363.5L361.1 363.9M260.8 325.9L259.5 327.2L258.8 329.7L258.2 332.2L260.1 333L260.1 334.3L256.8 339.3L256.2 342.2L260.1 341.8L263.4 344.3L264.1 348.5L260.8 351L259.5 351.4L256.2 352.6L262.1 361L262.1 363.9L264.1 365.6L275.2 366.8L276.5 366.8L278.5 365.6L279.8 364.3L280.4 362.6L281.8 361.8L292.9 360.1L298.8 357.6L300.8 351L301.4 350.1L302.1 350.1L302.7 350.1L302.7 351L305.3 351.8L307.3 351.8L309.3 350.6L311.2 348.9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/></svg><div id="pluja"></div><svg id="fletxes" viewBox="0 0 1024 1024" aria-hidden="true"></svg><svg id="llocs" viewBox="0 0 1024 1024"></svg></div><div id="quinmapa"><button type="button">Pluja</button><button type="button">Vent</button></div><p id="llegenda"></p><p id="cred"></p></div>
+    <div id="mapa"><div id="mon"><img src="mapa.jpg" alt="Mapa físic centrat a Caldes de Malavella" draggable="false"><svg viewBox="0 0 1024 1024"><path d="M579.3 366.4L571.4 367.6L566.8 368.1L562.2 367.2L558.3 366L556.4 364.7L554.4 363.1L553.1 360.6L551.8 358.1L550.5 357.6L545.2 357.2L543.2 356.8L540 358.9L534.1 356.8L528.2 361.4L525.5 361.8L522.3 361.8L519 362.2L516.4 363.9L511.1 369.3L507.9 371L503.9 371.8L496.7 370.6L493.4 371L490.2 372.6L482.3 378.5L481 381L482.3 385.5L484.9 388L484.9 389.3L480.3 389.3L475.7 388.5L467.9 385.5L463.9 386L462.6 387.2L461.3 390.9L460 392.2L458 392.2L456.1 391.8L452.1 389.7L448.9 388.9L445.6 386L442.3 382.2L441 378.1L438.4 378.1L432.5 376.8L422 371.8L420 369.7L414.8 366.8L408.9 367.6L397.8 371L389.2 370.1L386.6 371.4L385.3 372.6L384 376.4L383.3 377.6L378.7 381L376.1 384.3L373.5 386L370.9 386.4L366.3 387.2L363.7 386.8L361.1 385.1L357.8 382.2L355.8 378.5L353.8 369.3L351.2 365.1L348.6 363.9L344.7 363.5L340.7 362.6L330.3 355.6L326.3 353.9L315.2 352.2L311.9 351L311.9 350.1L311.9 349.7L311.2 348.9L311.9 342.6L313.9 337.2L317.1 334.3L321.7 333.9L321.1 332.6L319.1 330.5L315.2 329.3L311.9 327.2L313.9 322.2L292.9 320.1L290.9 319.3L281.1 312.6L278.5 312.6L273.2 314.7L267.3 314.2L264.7 324.3L260.8 325.9L258.2 322.2L254.9 313.8L251 309.2L248.3 303.4L246.4 302.5L245.1 302.1L243.7 301.3L244.4 297.9L240.5 296.7L218.2 296.7L211.6 298.4L209.7 298.4L207 295.8L205.1 292.5L203.8 288.7L201.8 285L198.5 282.5L194.6 281.2L179.5 279.9L177.5 279.1L174.9 276.6L173 276.2L171.7 276.6L169.7 278.3L167.7 279.1L165.8 278.3L163.1 275.3L161.8 274.1L155.9 272L148.1 267.4L145.4 267L141.5 267L138.2 266.5L132.3 264L129.1 263.6L123.8 264L119.9 265.7L118.6 269L119.2 274.5L116.6 281.6L118.6 284.1L117.3 285.4L116.6 286.2L115.3 288.7L117.9 289.6L120.5 292.5L121.8 296.3L121.2 300.5L121.2 300.9L119.9 303L117.3 303.8L110.7 303L88.4 303.4L85.1 302.1L78.6 304.2L74.7 304.2L71.4 303.8L70.1 303L70.1 301.7L70.1 300.9L70.1 300L64.8 295.4L61.5 296.7L58.3 300L53 307.1L50.4 307.6L47.8 304.2L43.9 297.5L40.6 295.8L30.7 293.3L28.1 293.8L24.8 296.3L13.7 297.9L-0.7 303L-6.6 303.8L-13.8 300.9L-15.1 299.6L-15.8 298.4L-17.1 297.1L-19.7 296.7L-21.7 295.8L-21.7 294.2L-22.3 292.5L-23 291.2L-26.3 288.7L-28.2 285L-29.5 280.8L-28.9 276.2M361.1 363.9L361.7 363.9L363.7 363.5L364.3 363.1L362.4 359.7L360.4 355.6L358.4 353.1L356.5 353.9L354.5 358.5L354.5 361.4L357.1 363.5L361.1 363.9M260.8 325.9L259.5 327.2L258.8 329.7L258.2 332.2L260.1 333L260.1 334.3L256.8 339.3L256.2 342.2L260.1 341.8L263.4 344.3L264.1 348.5L260.8 351L259.5 351.4L256.2 352.6L262.1 361L262.1 363.9L264.1 365.6L275.2 366.8L276.5 366.8L278.5 365.6L279.8 364.3L280.4 362.6L281.8 361.8L292.9 360.1L298.8 357.6L300.8 351L301.4 350.1L302.1 350.1L302.7 350.1L302.7 351L305.3 351.8L307.3 351.8L309.3 350.6L311.2 348.9" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/></svg><div id="pluja"></div><canvas id="colors" width="48" height="48"></canvas><canvas id="linies" width="1024" height="1024"></canvas><svg id="fletxes" viewBox="0 0 1024 1024" aria-hidden="true"></svg><svg id="llocs" viewBox="0 0 1024 1024"></svg></div><div id="quinmapa"><button type="button">Pluja</button><button type="button">Vent</button></div><p id="llegenda"></p><p id="cred"></p></div>
     <div id="previ">
       <header><h1 id="rtitol">Radar</h1><span id="rhora"></span></header>
       <div id="mig"></div>
@@ -674,28 +678,84 @@ body.nit #nit{display:flex}
     });
   }
   // ---------- Mapa de vent ----------
+  // Una graella de 8 x 10 punts que cobreix tot el tros de mapa que es veu
+  var NX=8, NY=10, GX=105, GY=40, GD=104;
   var PUNTS=[], ventM=null, ventHora=0, ventDemanat=0;
   (function(){
     function merc(la){return Math.log(Math.tan(Math.PI/4+la*Math.PI/360));}
     var S=1024/5.625,R=S*180/Math.PI,x,y;   // el mapa fa 5,625 graus d'ample
-    for(y=90;y<=930;y+=93)for(x=150;x<=800;x+=92){
-      if(LLOCS.some(function(v){return x>v[1]-24&&x<v[1]+(v[1]===512&&v[2]===512?120:112)&&Math.abs(y-v[2])<26;}))continue;
-      PUNTS.push([x,y,+((2*Math.atan(Math.exp(merc(LLOC[0])-(y-512)/R))-Math.PI/2)*180/Math.PI).toFixed(3),+(LLOC[1]+(x-512)/S).toFixed(3)]);
+    for(y=0;y<NY;y++)for(x=0;x<NX;x++){
+      var px=GX+x*GD,py=GY+y*GD;
+      PUNTS.push([px,py,+((2*Math.atan(Math.exp(merc(LLOC[0])-(py-512)/R))-Math.PI/2)*180/Math.PI).toFixed(3),+(LLOC[1]+(px-512)/S).toFixed(3)]);
     }
   })();
   // Velocitat (km/h) i direcció d'on ve, al punt i i a l'hora que s'està mirant
   function hores0(){var h=0,q=Date.now();if(ventM)while(h<ventM.h.length-1&&ventM.h[h+1]<=q)h++;return h;}
   function ventAra(i){return ventM&&ventM.l[i]&&ventM.l[i][Math.min(hores0()+ventHora,ventM.h.length-1)];}
-  function colorVent(v){return v<=20?'#fff':v<=40?'#ffd84d':v<=70?'#ff8a3c':'#ff4fa3';}
+  var ESCALA=[[0,70,112,184],[10,58,150,176],[20,76,172,104],[35,226,206,70],[50,238,134,48],[70,206,48,66],[100,146,52,156]];
+  function colorVent(v){
+    for(var i=1;i<ESCALA.length-1&&v>ESCALA[i][0];i++);
+    var a=ESCALA[i-1],b=ESCALA[i],k=Math.max(0,Math.min(1,(v-a[0])/(b[0]-a[0])));
+    return [1,2,3].map(function(q){return Math.round(a[q]+(b[q]-a[q])*k);});
+  }
+  // --- Línies que es mouen amb el vent ---
+  var camp=null, GRANS=[], quietud=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // El vent a qualsevol lloc del mapa, barrejant els quatre punts de la graella que té al voltant
+  function ventA(x,y,o){
+    var a=Math.max(0,Math.min(NX-1.001,(x-GX)/GD)),b=Math.max(0,Math.min(NY-1.001,(y-GY)/GD)),i=a|0,j=b|0,f=a-i,g=b-j,k=j*NX+i;
+    var p=(1-f)*(1-g),q=f*(1-g),r=(1-f)*g,s=f*g;
+    o[0]=camp.u[k]*p+camp.u[k+1]*q+camp.u[k+NX]*r+camp.u[k+NX+1]*s;
+    o[1]=camp.v[k]*p+camp.v[k+1]*q+camp.v[k+NX]*r+camp.v[k+NX+1]*s;
+    return o;
+  }
+  function preparaCamp(){
+    var u=[],v=[],o=[0,0],c=$('colors').getContext('2d'),N=48,im=c.createImageData(N,N),x,y,k=0,q;
+    PUNTS.forEach(function(p,i){var w=ventAra(i)||[0,0],a=(w[1]||0)*Math.PI/180;u.push(-(w[0]||0)*Math.sin(a));v.push((w[0]||0)*Math.cos(a));});
+    camp={u:u,v:v};
+    for(y=0;y<N;y++)for(x=0;x<N;x++){
+      ventA((x+.5)*1024/N,(y+.5)*1024/N,o);q=colorVent(Math.sqrt(o[0]*o[0]+o[1]*o[1]));
+      im.data[k++]=q[0];im.data[k++]=q[1];im.data[k++]=q[2];im.data[k++]=255;
+    }
+    c.putImageData(im,0,0);
+  }
+  function neix(g){g[0]=105+Math.random()*730;g[1]=35+Math.random()*930;g[2]=20+Math.random()*70;return g;}
+  var ultimQ=0, movent=false;
+  function mou(t){
+    if(pag!==2||!mapaVent||!camp||quietud||dorm()){movent=false;return;}
+    requestAnimationFrame(mou);
+    if(t-ultimQ<30)return;ultimQ=t;      // uns 30 quadres per segon: es veu fluid i gasta la meitat
+    var c=$('linies').getContext('2d'),o=[0,0],i,g,m;
+    c.globalCompositeOperation='destination-out';c.fillStyle='rgba(0,0,0,.075)';c.fillRect(0,0,1024,1024);
+    c.globalCompositeOperation='source-over';c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=1.9;c.lineCap='round';c.beginPath();
+    for(i=0;i<GRANS.length;i++){
+      g=GRANS[i];ventA(g[0],g[1],o);m=Math.sqrt(o[0]*o[0]+o[1]*o[1]);
+      if(--g[2]<0||m<.5||g[0]<100||g[0]>840||g[1]<30||g[1]>970){neix(g);continue;}
+      m=(.5+m*.05)/m;c.moveTo(g[0],g[1]);g[0]+=o[0]*m;g[1]+=o[1]*m;c.lineTo(g[0],g[1]);
+    }
+    c.stroke();
+  }
+  function engega(){
+    if(movent||quietud||!camp||pag!==2||!mapaVent||dorm())return;
+    while(GRANS.length<650)GRANS.push(neix([0,0,0]));
+    $('linies').getContext('2d').clearRect(0,0,1024,1024);movent=true;requestAnimationFrame(mou);
+  }
   function pintaVent(){
-    var s='',v='',h=hores0(),t;
-    if(!ventM||Date.now()-ventM.quan>3*3600000){$('fletxes').innerHTML='';$('rhora').textContent=ventDemanat?'Carregant…':'No disponible';pintaCiutats();return;}
-    PUNTS.forEach(function(p,i){
-      var w=ventAra(i);if(!w||w[0]==null)return;
-      var L=12+Math.min(w[0],70)*.38,d='<path transform="translate('+p[0]+' '+p[1]+') rotate('+Math.round(w[1]+180)+')" d="M0 '+L.toFixed(1)+'V'+(-L).toFixed(1)+'M-7 '+(9-L).toFixed(1)+'L0 '+(-L).toFixed(1)+'L7 '+(9-L).toFixed(1)+'"';
-      v+=d+'/>';s+=d+' stroke="'+colorVent(w[0])+'"/>';
-    });
-    $('fletxes').innerHTML='<g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#1c2834" stroke-opacity=".65" stroke-width="7">'+v+'</g><g stroke-width="3.500">'+s+'</g></g>';
+    var h=hores0(),s='',t;
+    if(!ventM||Date.now()-ventM.quan>3*3600000){
+      camp=null;$('colors').getContext('2d').clearRect(0,0,48,48);$('linies').getContext('2d').clearRect(0,0,1024,1024);$('fletxes').innerHTML='';
+      $('rhora').textContent=ventDemanat?'Carregant…':'No disponible';pintaCiutats();return;
+    }
+    preparaCamp();
+    // Si l'iPad té activat «Redueix el moviment», fletxes quietes en lloc de línies
+    if(quietud){
+      PUNTS.forEach(function(p,i){
+        var w=ventAra(i),L;if(!w||w[0]==null)return;L=12+Math.min(w[0],70)*.35;
+        if(LLOCS.some(function(v){return p[0]>v[1]-24&&p[0]<v[1]+118&&Math.abs(p[1]-v[2])<26;}))return;
+        s+='<path transform="translate('+p[0]+' '+p[1]+') rotate('+Math.round(w[1]+180)+')" d="M0 '+L.toFixed(1)+'V'+(-L).toFixed(1)+'M-7 '+(9-L).toFixed(1)+'L0 '+(-L).toFixed(1)+'L7 '+(9-L).toFixed(1)+'"/>';
+      });
+      $('fletxes').innerHTML='<g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+s+'</g>';
+    }
+    engega();
     t=ventM.h[Math.min(h+ventHora,ventM.h.length-1)];
     $('rhora').textContent=ventHora?'Previsió '+hora(new Date(t)):'Ara · km/h';
     pintaCiutats();
@@ -718,12 +778,12 @@ body.nit #nit{display:flex}
     [].forEach.call($('quinmapa').children,function(b,i){b.setAttribute('aria-pressed',!!i===v);});
     if(v){ventHora=0;if(pag===2)vents();else pintaCiutats();}else{pintaCiutats();if(pag===2)radar();mostraMarc();}
   }
-  $('llegenda').innerHTML=[['fins a 20',10],['20–40',30],['40–70',50],['més de 70 km/h',90]].map(function(x){return '<i style="background:'+colorVent(x[1])+'"></i>'+x[0];}).join('');
+  $('llegenda').innerHTML='<i style="background:linear-gradient(90deg,'+[0,10,20,30,40,50,60,70,80].map(function(v){return 'rgb('+colorVent(v)+') '+v/.8+'%';}).join(',')+')"></i><span><b>0</b><b>20</b><b>40</b><b>60</b><b>80 km/h</b></span>';
   [].forEach.call($('quinmapa').children,function(b,i){b.addEventListener('click',function(){if(!arrossega)triaMapa(!!i);});});
   setInterval(function(){
     if(pag!==2||!mapaVent||!ventM||dorm()||ventDemanat)return;
     if(!ventHora&&espera++<4)return;espera=0;ventHora=ventHora>=12?0:ventHora+1;pintaVent();
-  },1000);
+  },2000);
   var marcs=[], marc=0, radarQuan=0, espera=0;
   function radar(){
     if(Date.now()-radarQuan<5*60000)return;radarQuan=Date.now();
