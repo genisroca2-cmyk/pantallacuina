@@ -20,6 +20,11 @@
 :root{--fil:#c4c1b4;--pluja:#3b5f85;--paper:#e9e6db;--tinta:#2b2c2e;--gris:#5a5952;--ratlla:#a9a79d;--blau:#4a6892;--vermell:#9e3c30;--groc:#d8b84e}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden;background:var(--paper);color:var(--tinta);font-family:"Avenir Next",-apple-system,"Helvetica Neue",Arial,sans-serif;position:fixed;width:100%;font-variant-numeric:tabular-nums}
+/* Oberta des de la icona, l'iPad dona una alçada de menys (la de la barra d'estat) i a sota quedava una franja clara.
+   La classe «app» la posa mesura(), i fa que la pàgina ocupi la pantalla de debò */
+html.app,html.app body{position:relative;height:var(--alt);min-height:var(--alt)}
+html:has(body.nit){background:#000}
+html.app:has(body[data-p="2"]:not(.nit)){background:linear-gradient(90deg,#5b6b7e 58.594%,var(--paper) 0)}
 #pista{position:relative;height:100%}
 .pag{position:absolute;left:0;top:0;width:100%;height:100%;padding:calc(3.7*var(--u)) calc(3.7*var(--u)) calc(4.2*var(--u));display:flex;flex-direction:column;overflow:hidden;visibility:hidden;transition:transform .4s cubic-bezier(.3,.1,.2,1)}
 h1{font-size:calc(4.4*var(--u));line-height:1;font-weight:700}
@@ -198,6 +203,7 @@ body[data-p="2"] #avis:empty{display:none}
 #avis{position:absolute;right:calc(3.7*var(--u));bottom:calc(1*var(--u));font-size:calc(1.4*var(--u));color:var(--gris);max-width:calc(42*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #nit{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;color:#4a4841;font-size:calc(9*var(--u));font-weight:500;align-items:center;justify-content:center}
 body.nit #nit{display:flex}
+html.app #nit{position:absolute;bottom:auto;height:var(--alt)}
 @media (prefers-reduced-motion:reduce){.pag{transition:none}}
 </style>
 </head>
@@ -471,6 +477,16 @@ body.nit #nit{display:flex}
     im.onerror=function(){if(intents>0)setTimeout(function(){quadre(intents-1);},5000);};
     im.src='https://upload.wikimedia.org/wikipedia/commons/thumb/'+o[0].slice(0,5)+encodeURIComponent(nom)+'/1280px-'+encodeURIComponent(nom);
   }
+  function mesura(){
+    var d=document.documentElement,a=screen.width,b=screen.height,H=innerWidth>innerHeight?Math.min(a,b):Math.max(a,b),f=H-innerHeight;
+    if(navigator.standalone!==true||f>60)return;     // més de 60 és el teclat, no la barra d'estat
+    d.className=f>0?'app':'';
+    if(f>0)d.style.setProperty('--alt',H+'px');else d.style.removeProperty('--alt');
+  }
+  mesura();
+  window.addEventListener('resize',mesura);window.addEventListener('orientationchange',function(){setTimeout(mesura,300);});
+  document.addEventListener('visibilitychange',mesura);
+  window.addEventListener('scroll',function(){if(document.documentElement.className==='app'&&(window.scrollY||window.scrollX)&&document.activeElement.tagName!=='INPUT')window.scrollTo(0,0);});
   var girant;window.addEventListener('resize',function(){clearTimeout(girant);girant=setTimeout(function(){if(imatge&&mida().join()!==midaPintada)tinta();},400);});
 
   // ---------- Dades ----------
