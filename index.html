@@ -36,9 +36,9 @@ button{font:inherit;color:inherit;background:none;border:0;border-radius:0;curso
 /* 1 · Principal */
 #quadre{width:100%;flex:1 1 0;min-height:0;object-fit:cover;object-position:center 60%;display:block}
 #quadre.punts{object-position:center;image-rendering:pixelated}
-#fitxa{flex:none;text-align:right;padding-top:calc(.8*var(--u));height:calc(6.4*var(--u));font-size:calc(1.75*var(--u));line-height:1.35;white-space:nowrap}
-#fitxa p{overflow:hidden;text-overflow:ellipsis}
-#fitxa p+p{color:var(--gris);font-size:calc(1.6*var(--u))}
+#fitxa{flex:none;text-align:right;padding-top:calc(.8*var(--u));height:calc(8.9*var(--u));font-size:calc(1.75*var(--u));line-height:1.35}
+#fi1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#fi2{color:var(--gris);font-size:calc(1.66*var(--u));line-height:1.38;margin-left:auto;max-width:calc(80*var(--u))}
 #peu{flex:none;display:flex;height:calc(11.6*var(--u))}
 #peu>div,#agenda li{border-top:2px solid var(--tinta);padding-top:calc(1.1*var(--u))}
 #peu>div{margin-right:calc(2.2*var(--u))}
@@ -78,17 +78,26 @@ button{font:inherit;color:inherit;background:none;border:0;border-radius:0;curso
 #piles{position:absolute;right:calc(5.469*var(--u));top:calc(4.3*var(--u));font-size:calc(1.562*var(--u));color:var(--gris);display:flex;align-items:center}
 #piles svg{width:calc(2.6*var(--u));margin-right:calc(.7*var(--u))}
 #est{flex:1;display:flex;flex-direction:column;min-height:0}
-#grafics{display:flex;gap:calc(5.078*var(--u));margin-top:calc(2.148*var(--u))}
-#bru{flex:none;width:calc(18.555*var(--u))}#cor{flex:1;min-width:0}
+#grafics{display:flex;gap:calc(5.078*var(--u));margin-top:calc(.6*var(--u))}
+#bru{flex:none;width:calc(18.555*var(--u));padding-top:calc(.9*var(--u))}#cor{flex:1;min-width:0}
 #grafics h2{display:flex;justify-content:space-between;margin-bottom:calc(0.781*var(--u))}
-#grafics h2 span{font-size:calc(1.465*var(--u))}
-#grafics h2 i{display:inline-block;width:calc(2.344*var(--u));border-top:2px dashed #7d7b70;vertical-align:middle;margin:0 calc(0.781*var(--u)) 0 calc(1.953*var(--u))}
+#grafics .gcap{display:flex;justify-content:space-between;align-items:center;margin-bottom:calc(.5*var(--u))}
+#grafics .gcap h2{margin:0;justify-content:flex-start;align-items:baseline;gap:calc(1.6*var(--u));white-space:nowrap}
+#grafics .gcap b{font-weight:600;color:var(--tinta)}
+#grafics .gcap span{font-size:calc(1.465*var(--u));font-weight:400}
+#grafics .gcap i{display:inline-block;width:calc(2.344*var(--u));border-top:2px dashed #7d7b70;vertical-align:middle;margin-right:calc(.781*var(--u))}
+.tries{display:flex;gap:calc(.4*var(--u))}
+.tries button{min-height:calc(4.4*var(--u));padding:0 calc(1.5*var(--u));font-size:calc(1.66*var(--u));color:var(--gris);border-radius:calc(.7*var(--u));cursor:pointer}
+.tries .on{background:var(--tinta);color:var(--paper);font-weight:600}
 #grafics svg{display:block;width:100%}
 #grafics text{font-size:14px;font-weight:500;fill:var(--gris)}
 #bru text{font-size:18px;font-weight:600;fill:var(--tinta);text-anchor:middle}
+#cor svg{overflow:visible}
 #grafics .res{font-size:calc(1.758*var(--u));line-height:1.4;color:var(--gris);margin-top:calc(1.562*var(--u))}
 #dades{margin-top:auto;border-top:1px solid var(--fil);padding-top:calc(1.562*var(--u));display:grid;grid-template-columns:repeat(7,1fr);column-gap:calc(1.758*var(--u));row-gap:calc(0.781*var(--u))}
 #dades div{min-width:0}
+#dades [data-g]{cursor:pointer}
+#dades .tria h2{color:var(--tinta);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:calc(.5*var(--u))}
 #dades h2{font-size:calc(1.562*var(--u))}
 #dades b{display:block;font-size:calc(2.539*var(--u));font-weight:500;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
 #dades b small{font-size:calc(1.465*var(--u));letter-spacing:0;margin-left:calc(0.391*var(--u));color:var(--gris);font-weight:500}
@@ -291,140 +300,110 @@ body.nit #nit{display:flex}
   if(font&&!/^https:\/\/script\.google\.com\//.test(font))font=null;
   if(font)desa('font',font);
 
-  // Quadres de domini públic, de Wikimedia Commons: arxiu, alçada del retall (0 dalt, 100 baix), títol, autor, any, curiositat.
+  // Quadres de domini públic, de Wikimedia Commons: arxiu, alçada del retall (0 dalt, 100 baix), títol, autor, any i què en podem aprendre.
   var OBRES=[
-    ["6/63/Vincent_van_Gogh_-_Wheat_Field_with_Cypresses_-_Google_Art_Project.jpg", 88, "Camp de blat amb xiprers", "Vincent van Gogh", "1889", "El va pintar mentre vivia al sanatori de Sant Romieg, on va passar un any."],
-    ["e/e7/Vincent_van_Gogh_-_Green_Field_-_Google_Art_Project.jpg", 30, "Camp verd", "Vincent van Gogh", "1889", "Durant l’any que va viure a Sant Romieg va fer unes 150 pintures."],
-    ["8/86/Gogh,_Vincent_van_-_Landscape_at_Saint-Rémy_(Enclosed_Field_with_Peasant)_-_Google_Art_Project.jpg", 30, "Camp tancat amb pagès", "Vincent van Gogh", "1889", "És de principis d’octubre del 1889. La finestra de la seva habitació donava a aquest camp."],
-    ["a/a6/Vincent_van_Gogh_-_Wheatfield_-_Google_Art_Project.jpg", 30, "Camp de blat", "Vincent van Gogh", "1888", "És del juny del 1888, quan va pintar deu quadres de la collita en poc més d’una setmana."],
-    ["9/98/Vincent_van_Gogh_-_Wheatfield_under_thunderclouds_-_Google_Art_Project.jpg", 50, "Camp de blat sota núvols de tempesta", "Vincent van Gogh", "1890", "Les últimes setmanes, a Auvers, feia servir sovint aquest format allargat, d’un metre per mig."],
-    ["d/d5/Vincent_van_Gogh_-_Wheatfield_with_a_reaper_-_Google_Art_Project.jpg", 30, "Camp de blat amb segador", "Vincent van Gogh", "1889", "És del setembre del 1889. El va fer a l’estudi, a partir d’una versió que havia començat al juny."],
-    ["f/f7/Vincent_van_Gogh_-_House_at_Auvers_-_Google_Art_Project.jpg", 0, "Casa a Auvers", "Vincent van Gogh", "1890", "A Auvers hi va viure uns setanta dies, i hi va pintar gairebé un quadre al dia."],
-    ["5/54/Vincent_Van_Gogh_-_Wheatfield_With_Cornflowers_-_Google_Art_Project.jpg", 30, "Camp de blat amb blauets", "Vincent van Gogh", "1890", "Només va ser pintor deu anys, però va deixar més de 800 quadres."],
-    ["4/48/Vincent_van_Gogh_-_Montmartre-_molens_en_moestuinen_-_Google_Art_Project.jpg", 75, "Montmartre: molins i horts", "Vincent van Gogh", "1887", "Aleshores vivia a Montmartre amb el seu germà Theo, que era marxant d’art."],
-    ["b/bb/Vincent_van_Gogh_-_Montmartre-_achter_de_Moulin_de_la_Galette_-_Google_Art_Project.jpg", 55, "Montmartre: darrere el Moulin de la Galette", "Vincent van Gogh", "1887", "A París va conèixer els impressionistes i va deixar els colors foscos que usava a Holanda."],
-    ["a/ad/Vincent_van_Gogh_-_Tuin_in_Montmartre_met_geliefden_-_Google_Art_Project.jpg", 60, "Jardí amb enamorats", "Vincent van Gogh", "1887", "De l’època de París en queden poques cartes: vivia amb Theo, que era a qui més escrivia."],
-    ["8/89/Claude_Monet_-_Poppy_Field_-_Google_Art_Project.jpg", 55, "Les roselles", "Claude Monet", "1873", "Es va veure el 1874 a la primera exposició dels impressionistes, a París."],
-    ["5/51/Claude_Monet_-_Poppy_Field_-_Google_Art_Project_(430231).jpg", 50, "Camp de roselles", "Claude Monet", "1881", "L’any que el va pintar va marxar de Vétheuil, on havia viscut tres anys."],
-    ["e/e2/Claude_Monet_-_Poppy_Field_in_a_Hollow_near_Giverny_-_Google_Art_Project.jpg", 40, "Camp de roselles en una fondalada", "Claude Monet", "1885", "Feia dos anys que vivia a Giverny, on es va quedar fins que va morir, el 1926."],
-    ["a/a4/Claude_Monet_-_Cliff_Walk_at_Pourville_-_Google_Art_Project.jpg", 55, "Passeig pel penya-segat de Pourville", "Claude Monet", "1882", "Aquell any va passar mesos pintant la costa de Pourville, a Normandia."],
-    ["2/2b/Claude_Monet_-_The_Young_Ladies_of_Giverny,_Sun_Effect_-_Google_Art_Project.jpg", 50, "Les senyoretes de Giverny", "Claude Monet", "1894", "Un any abans havia comprat el terreny on va fer el famós estany dels nenúfars."],
-    ["7/7a/Claude_Monet_-_Haystacks_-_Google_Art_Project.jpg", 65, "Els pallers", "Claude Monet", "1885", "És cinc anys anterior a la famosa sèrie dels pallers."],
-    ["f/ff/Claude_Monet_-_Haystacks,_end_of_Summer_-_Google_Art_Project.jpg", 55, "Pallers, final d’estiu", "Claude Monet", "1891", "El maig del 1891 va exposar quinze quadres de pallers a París i es van vendre en pocs dies."],
-    ["a/aa/Claude_Monet_-_Road_of_La_Roche-Guyon_-_Google_Art_Project.jpg", 60, "El camí de La Roche-Guyon", "Claude Monet", "1880", "Aquell any va fer la seva primera exposició individual, a la revista La Vie Moderne."],
-    ["1/12/Claude_Monet_-_Road_at_La_Cavée,_Pourville_-_Google_Art_Project.jpg", 50, "El camí de La Cavée", "Claude Monet", "1882", "Monet es va criar a la costa de Normandia, a Le Havre, on de jove venia caricatures."],
-    ["0/08/Camille_Pissarro_-_The_Harvest_-_Google_Art_Project.jpg", 50, "La sega", "Camille Pissarro", "1882", "Va ser l’únic pintor que va participar a les vuit exposicions impressionistes."],
-    ["4/4f/Camille_Pissarro_-_La_Récolte_des_Foins,_Éragny_-_Google_Art_Project.jpg", 60, "La recollida del fenc, Éragny", "Camille Pissarro", "1887", "Als 55 anys es va passar al puntillisme de Seurat i Signac, uns trenta anys més joves que ell."],
-    ["b/b1/Camille_Pissarro_-_Landscape_near_Pontoise,_the_Auvers_Road,_1881_-_Google_Art_Project.jpg", 50, "La carretera d’Auvers", "Camille Pissarro", "1881", "Aquell any Cézanne va tornar a Pontoise per pintar al seu costat."],
-    ["2/2b/Camille_Pissarro_-_Peasants'_houses,_Eragny_-_Google_Art_Project.jpg", 50, "Cases de pagès, Éragny", "Camille Pissarro", "1887", "Tres anys abans s’havia instal·lat a Éragny, on va viure fins al final."],
-    ["d/d9/Camille_Pissarro_-_Sunset_at_Eragny_-_Google_Art_Project.jpg", 80, "Posta de sol a Éragny", "Camille Pissarro", "1890", "Cap al 1890 va anar deixant el puntillisme, perquè el trobava massa lent."],
-    ["a/a6/Camille_Pissarro_-_Morning_Sunlight_Effect,_Eragny_-_Google_Art_Project.jpg", 50, "Sol de matí a Éragny", "Camille Pissarro", "1899", "De gran tenia problemes als ulls i sovint pintava des de darrere d’una finestra."],
-    ["4/48/Camille_Pissarro_-_Sunlight_on_the_Road,_Pontoise_-_Google_Art_Project.jpg", 50, "Sol a la carretera, Pontoise", "Camille Pissarro", "1874", "És del mateix any que la primera exposició impressionista, que ell va ajudar a organitzar."],
-    ["8/81/Camille_Pissarro_-_Route_de_Versailles,_Rocquencourt_-_Google_Art_Project.jpg", 60, "La carretera de Versalles, Rocquencourt", "Camille Pissarro", "1871", "Aquell any va tornar de Londres i va trobar que la guerra li havia fet perdre molts quadres."],
-    ["a/ac/Camille_Pissarro_-_The_Marne_at_Chennevières_-_Google_Art_Project.jpg", 60, "El Marne a Chennevières", "Camille Pissarro", "1864–1865", "Pissarro va néixer a l’illa de Saint Thomas, al Carib, i va arribar a París el 1855."],
-    ["6/6c/Camille_Pissarro_(French_-_Houses_at_Bougival_(Autumn)_-_Google_Art_Project.jpg", 60, "Cases a Bougival, tardor", "Camille Pissarro", "1870", "Aquell mateix any va marxar cap a Londres per la guerra francoprussiana."],
-    ["8/8e/Camille_Pissarro_-_The_Hay_Cart,_Montfoucault_-_Google_Art_Project.jpg", 50, "El carro de fenc, Montfoucault", "Camille Pissarro", "1879", "Montfoucault era la granja d’un amic seu, el pintor Ludovic Piette, i hi anava sovint."],
-    ["b/bb/Camille_Pissarro_-_Near_Sydenham_Hill_-_Google_Art_Project.jpg", 60, "Prop de Sydenham Hill", "Camille Pissarro", "1871", "A Londres va coincidir amb Monet, i tots dos van estudiar els paisatges de Turner i Constable."],
-    ["d/db/Camille_Jacob_Pissarro_-_The_Oise_near_Pontoise_in_Grey_Weather_-_Google_Art_Project.jpg", 50, "L’Oise a prop de Pontoise", "Camille Pissarro", "1876", "Va viure a Pontoise, a la riba de l’Oise, gairebé tota la dècada del 1870."],
-    ["c/c1/Alfred_Sisley_-_Saint-Mammès._June_Sunshine_-_Google_Art_Project.jpg", 75, "Saint-Mammès, sol de juny", "Alfred Sisley", "1892", "Sisley era fill d’anglesos. Va néixer a París, però mai no va tenir la nacionalitat francesa."],
-    ["a/a2/Alferd_Sisley_-_Banks_of_the_Loing_-_Autumn_Effect,_1881_-_Google_Art_Project.jpg", 60, "Riba del Loing, tardor", "Alfred Sisley", "1881", "L’any abans s’havia mudat a la vora del Loing, i ja no va deixar mai la zona."],
-    ["a/a2/Alfred_Sisley_-_The_Terrace_at_Saint-Germain,_Spring_-_Google_Art_Project.jpg", 60, "La terrassa de Saint-Germain, primavera", "Alfred Sisley", "1875", "De jove, la família el va enviar a Londres perquè aprengués l’ofici de comerciant."],
-    ["a/a9/Alfred_Sisley_-_The_Loing's_Canal_-_Google_Art_Project.jpg", 70, "El canal del Loing", "Alfred Sisley", "1892", "Va viure els últims anys a Moret-sur-Loing, a tocar d’aquest canal."],
-    ["5/5e/Alfred_Sisley_-_June_Morning_in_Saint-Mammès_-_Google_Art_Project.jpg", 65, "Matí de juny a Saint-Mammès", "Alfred Sisley", "1884", "Va estudiar amb Monet, Renoir i Bazille al taller del pintor Charles Gleyre."],
-    ["8/8d/Alfred_Sisley_-_Orchard_in_Spring,_By_-_Google_Art_Project.jpg", 75, "Fruiters a la primavera, By", "Alfred Sisley", "1881", "En va pintar uns 900, i gairebé tots són paisatges fets a l’aire lliure."],
-    ["c/c4/Alfred_Sisley_-_Moret-_The_Banks_of_the_River_Loing,_1877_-_Google_Art_Project.jpg", 75, "Moret, la riba del Loing", "Alfred Sisley", "", "Va morir el 1899 amb pocs diners. L’any següent, un quadre seu ja es va vendre molt car."],
-    ["d/df/Alfred_Sisley_-_Un_sentier_aux_Sablons_(A_path_at_Les_Sablons)_-_Google_Art_Project.jpg", 50, "Un sender als Sablons", "Alfred Sisley", "1883", "Aquell any el marxant Durand-Ruel li va organitzar una exposició individual a París."],
-    ["b/b2/Alfred_Sisley_-_Aqueduct_at_Marly_-_Google_Art_Project.jpg", 40, "L’aqüeducte de Marly", "Alfred Sisley", "1874", "Aquell any va ser a la primera exposició impressionista i va passar l’estiu a Anglaterra."],
-    ["7/76/Alfred_Sisley_-_Landscape_at_Louveciennes_-_Google_Art_Project.jpg", 50, "Paisatge a Louveciennes", "Alfred Sisley", "1873", "Aleshores vivia a Louveciennes, un poble on també van pintar Renoir i Pissarro."],
-    ["9/9a/Alfred_Sisley_-_Barges_on_the_Loing_at_Saint-Mammès_-_Google_Art_Project.jpg", 60, "Barcasses al Loing", "Alfred Sisley", "1885", "La guerra del 1870 va arruïnar la seva família, i va haver de viure de la pintura."],
-    ["4/4b/Paul_Cézanne_-_Poplars_-_Google_Art_Project.jpg", 60, "Els pollancres", "Paul Cézanne", "1879–1880", "Va ser Pissarro, nou anys més gran, qui el va animar a pintar a l’aire lliure."],
-    ["9/95/Paul_Cézanne_-_Avenue_of_Chestnut_Trees_at_the_Jas_de_Bouffan_-_Google_Art_Project.jpg", 50, "L’avinguda dels castanyers", "Paul Cézanne", "cap a 1880", "El Jas de Bouffan era la finca que son pare, banquer, havia comprat el 1859."],
-    ["c/c0/Paul_Cézanne_-_Chestnut_Trees_at_Jas_de_Bouffan_-_Google_Art_Project.jpg", 60, "Castanyers al Jas de Bouffan", "Paul Cézanne", "1880–1891", "Cézanne va néixer i va morir a Ais de Provença, i hi va pintar tota la vida."]
+    ["6/63/Vincent_van_Gogh_-_Wheat_Field_with_Cypresses_-_Google_Art_Project.jpg", 88, "Camp de blat amb xiprers", "Vincent van Gogh", "1889", "La primera de tres versions, feta al camp mateix: dins la pintura han quedat pedretes i una pellofa de blat. Trobava estrany que ningú hagués pintat encara els xiprers tal com ell els veia."],
+    ["e/e7/Vincent_van_Gogh_-_Green_Field_-_Google_Art_Project.jpg", 30, "Camp verd", "Vincent van Gogh", "1889", "Dels primers mesos al sanatori de Sant Romieg. Ha deixat enrere els colors plans d’Arle i fa servir pinzellades que s’ondulen, com si el vent mogués tot el camp."],
+    ["8/86/Gogh,_Vincent_van_-_Landscape_at_Saint-Rémy_(Enclosed_Field_with_Peasant)_-_Google_Art_Project.jpg", 30, "Camp tancat amb pagès", "Vincent van Gogh", "1889", "És el camp tancat del costat del sanatori. Hi va treballar tot l’any, amb sembrat, blat i rostoll, perquè era el paisatge que tenia més a mà quan no podia anar lluny."],
+    ["a/a6/Vincent_van_Gogh_-_Wheatfield_-_Google_Art_Project.jpg", 30, "Camp de blat", "Vincent van Gogh", "1888", "A Arle buscava la llum forta del sud i els colors clars que li agradaven de les estampes japoneses. Pintava els camps a ple sol i de pressa, abans que s’acabés la sega."],
+    ["9/98/Vincent_van_Gogh_-_Wheatfield_under_thunderclouds_-_Google_Art_Project.jpg", 50, "Camp de blat sota núvols de tempesta", "Vincent van Gogh", "1890", "Del juliol del 1890, l’últim mes de la seva vida. Va escriure que amb aquests camps volia expressar tristesa i solitud, però també la força i la salut que trobava al camp."],
+    ["d/d5/Vincent_van_Gogh_-_Wheatfield_with_a_reaper_-_Google_Art_Project.jpg", 30, "Camp de blat amb segador", "Vincent van Gogh", "1889", "Per a ell, el segador era la mort i el blat que talla, la humanitat. Però deia que no hi havia res de trist: passa a plena llum del dia, amb un sol que ho banya tot d’or."],
+    ["f/f7/Vincent_van_Gogh_-_House_at_Auvers_-_Google_Art_Project.jpg", 0, "Casa a Auvers", "Vincent van Gogh", "1890", "Se’n va anar a Auvers per ser a prop del seu germà i del doctor Gachet, que l’havia de vigilar. De seguida li van agradar les cases velles amb teulada de palla, que ja desapareixien."],
+    ["5/54/Vincent_Van_Gogh_-_Wheatfield_With_Cornflowers_-_Google_Art_Project.jpg", 30, "Camp de blat amb blauets", "Vincent van Gogh", "1890", "De les últimes setmanes de la seva vida. Posa blaus i grocs de costat perquè l’un faci brillar l’altre: ho havia après llegint sobre els colors de Delacroix."],
+    ["4/48/Vincent_van_Gogh_-_Montmartre-_molens_en_moestuinen_-_Google_Art_Project.jpg", 75, "Montmartre: molins i horts", "Vincent van Gogh", "1887", "Montmartre encara era mig poble, amb horts i molins. A París va descobrir els impressionistes, i aquí ja ha canviat els tons foscos d’Holanda per colors clars i pinzellada solta."],
+    ["b/bb/Vincent_van_Gogh_-_Montmartre-_achter_de_Moulin_de_la_Galette_-_Google_Art_Project.jpg", 55, "Montmartre: darrere el Moulin de la Galette", "Vincent van Gogh", "1887", "El va exposar a París el 1888. N’estava tan content que va pensar a regalar-lo a un museu de l’Haia, perquè a Holanda veiessin què feia, però no ho va arribar a fer."],
+    ["a/ad/Vincent_van_Gogh_-_Tuin_in_Montmartre_met_geliefden_-_Google_Art_Project.jpg", 60, "Jardí amb enamorats", "Vincent van Gogh", "1887", "Una versió lliure del puntillisme, la tècnica de punts de Seurat i Signac. És una de les teles més grans que va pintar a París, i ell en deia «el jardí amb enamorats»."],
+    ["8/89/Claude_Monet_-_Poppy_Field_-_Google_Art_Project.jpg", 55, "Les roselles", "Claude Monet", "1873", "La dona i el nen de davant deuen ser la seva dona Camille i el seu fill Jean. Les roselles són massa grans expressament: li importava més la impressió que el detall."],
+    ["5/51/Claude_Monet_-_Poppy_Field_-_Google_Art_Project_(430231).jpg", 50, "Camp de roselles", "Claude Monet", "1881", "L’últim any a Vétheuil. Dos anys abans hi havia mort la seva dona, Camille, i des d’aleshores pintava cada cop menys persones i més paisatge."],
+    ["e/e2/Claude_Monet_-_Poppy_Field_in_a_Hollow_near_Giverny_-_Google_Art_Project.jpg", 40, "Camp de roselles en una fondalada", "Claude Monet", "1885", "Vermell i verd són complementaris: de costat, cada un fa vibrar l’altre. A Giverny va tornar sovint als camps de roselles per jugar amb aquest contrast."],
+    ["a/a4/Claude_Monet_-_Cliff_Walk_at_Pourville_-_Google_Art_Project.jpg", 55, "Passeig pel penya-segat de Pourville", "Claude Monet", "1882", "Les noies deuen ser la Marthe i la Blanche, filles de la seva futura dona. Els raigs X han revelat que Monet va fer més petita la roca de la dreta perquè hi hagués més mar i cel."],
+    ["2/2b/Claude_Monet_-_The_Young_Ladies_of_Giverny,_Sun_Effect_-_Google_Art_Project.jpg", 50, "Les senyoretes de Giverny", "Claude Monet", "1894", "Les «senyoretes» del títol no són persones, són les garbes. Les deien així per la forma. Les posaven dretes per protegir el gra del mal temps fins que feien els pallers."],
+    ["7/7a/Claude_Monet_-_Haystacks_-_Google_Art_Project.jpg", 65, "Els pallers", "Claude Monet", "1885", "Encara no és la sèrie famosa. Cinc anys després tornaria als pallers per pintar-los una vegada i una altra, i el tema de debò ja no seria el paller, sinó la llum."],
+    ["f/ff/Claude_Monet_-_Haystacks,_end_of_Summer_-_Google_Art_Project.jpg", 55, "Pallers, final d’estiu", "Claude Monet", "1891", "En va pintar uns 25, amb llums i estacions diferents. Kandinsky va veure un paller de Monet a Moscou i no va saber què era: allò el va ajudar a imaginar la pintura abstracta."],
+    ["a/aa/Claude_Monet_-_Road_of_La_Roche-Guyon_-_Google_Art_Project.jpg", 60, "El camí de La Roche-Guyon", "Claude Monet", "1880", "De quan vivia a Vétheuil, en uns anys de pocs diners. Aquell 1880 va provar sort per última vegada al Saló oficial, i després ja no s’hi va presentar mai més."],
+    ["1/12/Claude_Monet_-_Road_at_La_Cavée,_Pourville_-_Google_Art_Project.jpg", 50, "El camí de La Cavée", "Claude Monet", "1882", "Aquell any va pintar prop de cent teles a la costa de Normandia. Molts dels punts de vista atrevits que hi fa servir venen de les estampes japoneses que col·leccionava."],
+    ["0/08/Camille_Pissarro_-_The_Harvest_-_Google_Art_Project.jpg", 50, "La sega", "Camille Pissarro", "1882", "No és a l’oli, sinó al tremp, i segurament és el més gran que va fer així. S’hi va estar prop d’un any, amb molts dibuixos previs: tot el contrari d’una impressió ràpida."],
+    ["4/4f/Camille_Pissarro_-_La_Récolte_des_Foins,_Éragny_-_Google_Art_Project.jpg", 60, "La recollida del fenc, Éragny", "Camille Pissarro", "1887", "És puntillista: de lluny, els punts de color es barregen a l’ull i fan més llum. El va vendre Theo van Gogh, que era marxant, i potser en Vincent el va veure."],
+    ["b/b1/Camille_Pissarro_-_Landscape_near_Pontoise,_the_Auvers_Road,_1881_-_Google_Art_Project.jpg", 50, "La carretera d’Auvers", "Camille Pissarro", "1881", "L’estiu del 1881, Cézanne i Gauguin van anar a Pontoise a pintar amb ell. Tots dos en van aprendre a mirar el camp i a posar el color a pinzellades petites."],
+    ["2/2b/Camille_Pissarro_-_Peasants'_houses,_Eragny_-_Google_Art_Project.jpg", 50, "Cases de pagès, Éragny", "Camille Pissarro", "1887", "Passats els 50, quan ja tenia un nom, es va passar al puntillisme d’en Seurat, que era trenta anys més jove. Aquest canvi li va fer perdre compradors."],
+    ["d/d9/Camille_Pissarro_-_Sunset_at_Eragny_-_Google_Art_Project.jpg", 80, "Posta de sol a Éragny", "Camille Pissarro", "1890", "Una posta de sol dura minuts, i fer-la a punts demanava setmanes. Cap al 1890, cansat d’un mètode tan lent, va anar tornant a una pinzellada més lliure."],
+    ["a/a6/Camille_Pissarro_-_Morning_Sunlight_Effect,_Eragny_-_Google_Art_Project.jpg", 50, "Sol de matí a Éragny", "Camille Pissarro", "1899", "Una malaltia dels ulls li impedia treballar a fora amb vent i pols. Per això molts quadres dels últims anys són el que es veu des d’una finestra."],
+    ["4/48/Camille_Pissarro_-_Sunlight_on_the_Road,_Pontoise_-_Google_Art_Project.jpg", 50, "Sol a la carretera, Pontoise", "Camille Pissarro", "1874", "Del 1874, l’any de la primera exposició impressionista, que va ajudar a organitzar. Un crític se’n va burlar dient que els seus camps eren ratlladures de paleta sobre una tela bruta."],
+    ["8/81/Camille_Pissarro_-_Route_de_Versailles,_Rocquencourt_-_Google_Art_Project.jpg", 60, "La carretera de Versalles, Rocquencourt", "Camille Pissarro", "1871", "Acabava de tornar de Londres. Durant la guerra, els soldats prussians li havien ocupat la casa, i de tot el que havia pintat en vint anys només en van quedar unes quaranta teles."],
+    ["a/ac/Camille_Pissarro_-_The_Marne_at_Chennevières_-_Google_Art_Project.jpg", 60, "El Marne a Chennevières", "Camille Pissarro", "1864–1865", "Encara no és impressionista: posa la pintura amb espàtula, com Courbet, i ordena el paisatge com Corot i Daubigny. El va exposar al Saló oficial del 1865."],
+    ["6/6c/Camille_Pissarro_(French_-_Houses_at_Bougival_(Autumn)_-_Google_Art_Project.jpg", 60, "Cases a Bougival, tardor", "Camille Pissarro", "1870", "En aquests pobles del Sena, ell, Monet i Renoir estaven inventant l’impressionisme: pintar a fora, de pressa i amb colors clars. Poc després, la guerra els va fer fugir."],
+    ["8/8e/Camille_Pissarro_-_The_Hay_Cart,_Montfoucault_-_Google_Art_Project.jpg", 50, "El carro de fenc, Montfoucault", "Camille Pissarro", "1879", "Anava a la granja del seu amic Piette a buscar el camp de debò, amb pagesos i animals. Li interessava la feina de la terra, no el paisatge bonic per a la gent de ciutat."],
+    ["b/bb/Camille_Pissarro_-_Near_Sydenham_Hill_-_Google_Art_Project.jpg", 60, "Prop de Sydenham Hill", "Camille Pissarro", "1871", "Refugiat a Londres per la guerra, hi va trobar Monet. Junts van anar als museus a veure Turner i Constable, que ja pintaven la boira, la pluja i la llum."],
+    ["d/db/Camille_Jacob_Pissarro_-_The_Oise_near_Pontoise_in_Grey_Weather_-_Google_Art_Project.jpg", 50, "L’Oise a prop de Pontoise", "Camille Pissarro", "1876", "Un dia gris també li anava bé: els impressionistes no buscaven el dia més bonic, sinó la llum que hi havia. Al riu Oise no amagava les barques ni les fàbriques."],
+    ["c/c1/Alfred_Sisley_-_Saint-Mammès._June_Sunshine_-_Google_Art_Project.jpg", 75, "Saint-Mammès, sol de juny", "Alfred Sisley", "1892", "Aquell 1892 va escriure que el cel no pot ser només un fons: dona profunditat i moviment al quadre. Per això sempre començava a pintar pel cel."],
+    ["a/a2/Alferd_Sisley_-_Banks_of_the_Loing_-_Autumn_Effect,_1881_-_Google_Art_Project.jpg", 60, "Riba del Loing, tardor", "Alfred Sisley", "1881", "Sense diners, va deixar els voltants de París i es va instal·lar a prop del Loing, on la vida era més barata. El riu li va donar tema per a la resta de la vida."],
+    ["a/a2/Alfred_Sisley_-_The_Terrace_at_Saint-Germain,_Spring_-_Google_Art_Project.jpg", 60, "La terrassa de Saint-Germain, primavera", "Alfred Sisley", "1875", "La terrassa és obra de Le Nôtre, el jardiner de Versalles. A Sisley no li interessa el monument, sinó com la llum de primavera omple tota la vall del Sena."],
+    ["a/a9/Alfred_Sisley_-_The_Loing's_Canal_-_Google_Art_Project.jpg", 70, "El canal del Loing", "Alfred Sisley", "1892", "Quan va morir, el 1899, un grup d’amics encapçalat per Monet va regalar aquest quadre a l’Estat francès, perquè Sisley fos en un museu. Ara és al Museu d’Orsay."],
+    ["5/5e/Alfred_Sisley_-_June_Morning_in_Saint-Mammès_-_Google_Art_Project.jpg", 65, "Matí de juny a Saint-Mammès", "Alfred Sisley", "1884", "Als anys vuitanta, Monet, Renoir i Pissarro buscaven camins nous. Sisley, en canvi, va ser fidel tota la vida a l’impressionisme dels començaments."],
+    ["8/8d/Alfred_Sisley_-_Orchard_in_Spring,_By_-_Google_Art_Project.jpg", 75, "Fruiters a la primavera, By", "Alfred Sisley", "1881", "By és el nom d’un llogaret prop del Loing, on també vivia la pintora Rosa Bonheur. Els fruiters florits duren pocs dies, i calia pintar-los allà mateix i de pressa."],
+    ["c/c4/Alfred_Sisley_-_Moret-_The_Banks_of_the_River_Loing,_1877_-_Google_Art_Project.jpg", 75, "Moret, la riba del Loing", "Alfred Sisley", "", "Tornava sovint als mateixos racons del riu amb una altra llum o una altra estació. No canviava de lloc per canviar de quadre: en tenia prou que canviés el temps."],
+    ["d/df/Alfred_Sisley_-_Un_sentier_aux_Sablons_(A_path_at_Les_Sablons)_-_Google_Art_Project.jpg", 50, "Un sender als Sablons", "Alfred Sisley", "1883", "Un camí que se’n va cap al fons: és el recurs que més feia servir per donar profunditat. Ve de Corot i dels paisatgistes de Barbizon, que admirava des de jove."],
+    ["b/b2/Alfred_Sisley_-_Aqueduct_at_Marly_-_Google_Art_Project.jpg", 40, "L’aqüeducte de Marly", "Alfred Sisley", "1874", "L’aqüeducte portava aigua del Sena als jardins de Lluís XIV. Sisley el va pintar l’any de la primera exposició impressionista, com una part més del paisatge."],
+    ["7/76/Alfred_Sisley_-_Landscape_at_Louveciennes_-_Google_Art_Project.jpg", 50, "Paisatge a Louveciennes", "Alfred Sisley", "1873", "La guerra del 1870 havia arruïnat el seu pare. Sisley, que fins aleshores pintava sense patir pels diners, es va trobar que n’havia de viure, i li va costar molt."],
+    ["9/9a/Alfred_Sisley_-_Barges_on_the_Loing_at_Saint-Mammès_-_Google_Art_Project.jpg", 60, "Barcasses al Loing", "Alfred Sisley", "1885", "A Saint-Mammès, el Loing s’ajunta amb el Sena, i era un poble de barquers. Sisley hi va pintar el riu com un lloc de feina, i no només com un paisatge tranquil."],
+    ["4/4b/Paul_Cézanne_-_Poplars_-_Google_Art_Project.jpg", 60, "Els pollancres", "Paul Cézanne", "1879–1880", "Ja no busca l’instant, com els impressionistes. Ordena les fulles amb pinzellades inclinades i paral·leles, perquè el quadre tingui estructura i no només llum."],
+    ["9/95/Paul_Cézanne_-_Avenue_of_Chestnut_Trees_at_the_Jas_de_Bouffan_-_Google_Art_Project.jpg", 50, "L’avinguda dels castanyers", "Paul Cézanne", "cap a 1880", "La finca era del seu pare, un banquer que el volia advocat. Allà podia pintar sol i sense presses, lluny de París, on el Saló el rebutjava any rere any."],
+    ["c/c0/Paul_Cézanne_-_Chestnut_Trees_at_Jas_de_Bouffan_-_Google_Art_Project.jpg", 60, "Castanyers al Jas de Bouffan", "Paul Cézanne", "1880–1891", "Fa la profunditat amb el color i no amb ombres: els tons freds s’allunyen i els càlids s’acosten. Matisse i els cubistes van aprendre molt d’aquesta idea."]
   ];
-  // Curiositats de cada pintor, que es van alternant amb la de cada quadre.
+  // De cada pintor: quina pintura feia, en quin corrent i per què. Es van alternant amb el text de cada quadre.
   var FETS={
     "Vincent van Gogh":[
-      "Abans de ser pintor va fer de venedor d’art, de mestre i de predicador.",
-      "No va decidir ser artista fins als 27 anys.",
-      "Se’n conserven unes 800 cartes, la majoria escrites al seu germà Theo.",
-      "Col·leccionava estampes japoneses i en va copiar algunes a l’oli.",
-      "Firmava només «Vincent», perquè fora d’Holanda no sabien pronunciar Van Gogh.",
-      "Qui el va fer famós va ser la seva cunyada, Jo, quan ell ja era mort.",
-      "La famosa «Nit estelada» és del juny del 1889, pintada a Sant Romieg.",
-      "Com que no podia pagar models, es va pintar a ell mateix unes 35 vegades.",
-      "A Arle va llogar la Casa Groga, on va conviure un parell de mesos amb Gauguin.",
-      "Va pintar els gira-sols per decorar l’habitació de Gauguin a Arle.",
-      "Sovint pintava un quadre sencer en un sol dia.",
-      "A més del neerlandès, parlava i escrivia en francès i en anglès.",
-      "Admirava molt Millet, i en va fer una vintena de versions a la seva manera.",
-      "Theo li enviava diners cada mes, i ell li enviava quadres a canvi.",
-      "«La vinya vermella» és un dels pocs quadres que se sap que va vendre en vida.",
-      "El Museu Van Gogh d’Amsterdam va obrir el 1973, impulsat pel seu nebot, també Vincent.",
-      "En algun quadre seu de platja hi ha grans de sorra enganxats a la pintura.",
-      "Va néixer el 30 de març del 1853 a Zundert, al sud dels Països Baixos.",
-      "Alguns colors han canviat amb els anys: els vermells que usava s’esvaeixen amb la llum."],
+      "Postimpressionista: parteix de la llum dels impressionistes, però fa servir el color per dir què sent, i no només què veu.",
+      "Va començar pintant pagesos amb colors foscos, a Holanda. El gran canvi és a París, el 1886, quan veu els impressionistes i les estampes japoneses.",
+      "Posava la pintura molt gruixuda, a vegades directament del tub, perquè la pinzellada es veiés i donés moviment.",
+      "De les estampes japoneses en va agafar els colors plans, els contorns marcats i els enquadraments estranys.",
+      "Va anar al sud, a Arle, buscant més llum i més color, i hi volia fundar una casa per a artistes. Només hi va anar Gauguin, i va durar dos mesos.",
+      "Al sanatori de Sant Romieg, pintar era el que l’aguantava: hi va fer unes 150 pintures en un any.",
+      "Buscava parelles de colors complementaris, com blau i taronja o vermell i verd, perquè es fessin més forts l’un a l’altre.",
+      "Admirava Millet, el pintor dels pagesos. D’ell li ve el tema de sembradors i segadors, que va repetir tota la vida.",
+      "El seu germà Theo, marxant d’art, li pagava les teles i els colors. Sense ell no hauria pogut pintar.",
+      "Alguns vermells seus s’han esvaït amb la llum. Hi ha quadres que avui veiem més blavosos que quan els va pintar.",
+      "La força del seu color va obrir el camí als expressionistes alemanys i als fauves, com Matisse."],
     "Claude Monet":[
-      "L’impressionisme deu el nom a un quadre seu: «Impressió, sol ixent».",
-      "Tenia un taller flotant: una barca des d’on pintava el riu.",
-      "Treballava en uns quants quadres alhora i canviava de tela quan canviava la llum.",
-      "Va pintar uns 250 quadres de nenúfars.",
-      "A Giverny tenia un jardiner dedicat només a cuidar l’estany.",
-      "El van operar de cataractes el 1923, quan tenia 82 anys.",
-      "Va pintar la catedral de Rouen una trentena de vegades, amb llums diferents.",
-      "Va fer el servei militar a Algèria, i deia que aquella llum el va marcar.",
-      "Va ser Eugène Boudin qui el va animar a pintar a l’aire lliure, de jove.",
-      "Era molt amic de Georges Clemenceau, que va ser primer ministre de França.",
-      "Era molt aficionat a menjar bé, i va deixar quaderns plens de receptes.",
-      "El menjador de casa seva era tot groc i ple d’estampes japoneses.",
-      "Va regalar a França els grans «Nenúfars» que són a l’Orangerie de París.",
-      "Va néixer a París el 14 de novembre del 1840.",
-      "Quan anava curt de diners, Manet el va ajudar més d’una vegada.",
-      "De jove va cavar una rasa al jardí per poder baixar una tela massa alta.",
-      "El 1908 va anar a Venècia i en va portar prop de quaranta quadres.",
-      "Va pintar el Parlament de Londres des d’un hospital, a l’altra banda del Tàmesi."],
+      "L’impressionisme deu el nom a un quadre seu, «Impressió, sol ixent». Un crític ho va dir per burlar-se’n, i ells s’ho van quedar.",
+      "Pintava la llum, més que les coses. Per això repetia el mateix motiu a hores diferents: pallers, pollancres, la catedral de Rouen.",
+      "Treballava en unes quantes teles alhora i canviava de tela quan canviava la llum.",
+      "De jove feia caricatures. Va ser Eugène Boudin qui el va convèncer de pintar a fora, davant del mar.",
+      "Els tubs de pintura, que eren un invent recent, van fer possible treballar a l’aire lliure com ell ho feia.",
+      "Tenia una barca convertida en taller, per pintar el riu des del mig de l’aigua.",
+      "Les ombres no les feia negres, sinó blaves, liles o verdes, perquè deia que a fora tot té color.",
+      "El jardí de Giverny el va fer ell mateix per tenir què pintar. Els nenúfars li van ocupar els últims trenta anys.",
+      "Les cataractes li van canviar els colors: els quadres d’aquells anys són més vermells i borrosos.",
+      "Els seus últims nenúfars, gairebé sense forma, van interessar molt els pintors abstractes dels anys cinquanta."],
     "Camille Pissarro":[
-      "Cézanne deia que Pissarro havia estat com un pare per a ell.",
-      "Era el més gran del grup impressionista, i els altres li demanaven consell.",
-      "Cézanne i Gauguin van aprendre a pintar al seu costat.",
-      "Va tenir vuit fills, i uns quants també van ser pintors.",
-      "De jove va passar dos anys pintant a Veneçuela.",
-      "Va néixer el 10 de juliol del 1830.",
-      "De gran va pintar París des de les finestres dels hotels.",
-      "Va pintar el bulevard Montmartre catorze vegades, des de la mateixa habitació.",
-      "Va comprar la casa d’Éragny amb diners que li va deixar Monet.",
-      "També era gravador, i va fer moltes proves amb Degas.",
-      "De petit el van enviar a una escola prop de París, i allà es va aficionar a dibuixar.",
-      "La família volia que portés la botiga, i va haver de marxar per poder pintar.",
-      "El seu fill gran, Lucien, es va fer pintor i editor de llibres a Anglaterra.",
-      "Va ser ell qui va recomanar a Theo van Gogh el doctor Gachet, d’Auvers.",
-      "Émile Zola el va defensar als diaris quan gairebé ningú no el coneixia."],
+      "Va ser l’únic que va participar a les vuit exposicions impressionistes, i feia de pare del grup.",
+      "Pintava pagesos treballant, i no escenes elegants. Era d’idees anarquistes i creia en la dignitat de la feina del camp.",
+      "Va passar per tres etapes: el realisme de Corot i Courbet, l’impressionisme i, uns anys, el puntillisme.",
+      "Cézanne va aprendre al seu costat a deixar els colors foscos i a pintar davant del natural.",
+      "Aconsellava als joves treballar el cel, l’aigua i la terra alhora, i no acabar el quadre tros per tros.",
+      "Es va criar a les Antilles, i de jove va passar dos anys dibuixant a Veneçuela. La llum forta la coneixia d’abans de París.",
+      "Del puntillisme se’n va cansar perquè no li deixava seguir la sensació del moment, que per a ell era el més important.",
+      "Al final de la vida pintava París des de les finestres d’un hotel: el mateix carrer amb sol, pluja o boira.",
+      "A Londres va conèixer Durand-Ruel, el marxant que va fer possible que els impressionistes visquessin de la pintura."],
     "Alfred Sisley":[
-      "Va néixer a París el 30 d’octubre del 1839.",
-      "De tots els impressionistes, és el que més es va dedicar al paisatge.",
-      "Va demanar la nacionalitat francesa, però no la va arribar a tenir mai.",
-      "Quan va morir, Monet va ajudar a organitzar una venda de quadres per als seus fills.",
-      "Va pintar l’església de Moret més d’una dotzena de vegades, amb llums diferents.",
-      "Uns dels seus quadres més coneguts són els de les inundacions de Port-Marly.",
-      "Explicava que sempre començava els quadres pel cel.",
-      "Era molt amic de Renoir, que el va retratar de jove.",
-      "El 1897 va viatjar a Gal·les i hi va pintar el mar i els penya-segats.",
-      "A Moret-sur-Loing li van dedicar un monument el 1911.",
-      "Va participar en quatre de les vuit exposicions impressionistes."],
+      "És l’impressionista més fidel al paisatge: gairebé no va pintar res més, i gairebé sempre a fora.",
+      "Començava pel cel, que és el que decideix la llum de tot el quadre.",
+      "Va aprendre a pintar al mateix taller que Monet, Renoir i Bazille, i junts anaven a pintar al bosc de Fontainebleau.",
+      "Era fill d’anglesos i a Londres havia vist Turner i Constable. D’aquí li ve el gust pels cels grans i canviants.",
+      "Canviava la pinzellada segons la cosa: curta i seguida per a l’aigua, llarga per al cel, petits tocs per a les fulles.",
+      "Un dels seus grans temes és l’aigua: rius, canals i les inundacions de Port-Marly, que va pintar sense cap drama.",
+      "Com Monet amb la catedral, va pintar l’església de Moret moltes vegades, amb llums i hores diferents.",
+      "Va viure sempre amb pocs diners, i el reconeixement li va arribar just després de morir."],
     "Paul Cézanne":[
-      "S’explica que Picasso en deia «el pare de tots nosaltres».",
-      "Va pintar la muntanya de Santa Victòria desenes de vegades.",
-      "Va ser amic d’infància de l’escriptor Émile Zola.",
-      "Va començar Dret per complaure son pare, i ho va deixar per pintar.",
-      "Pintava tan a poc a poc que la fruita se li feia malbé abans d’acabar.",
-      "No va fer la primera exposició individual fins als 56 anys.",
-      "Deia que volia sorprendre París amb una poma.",
-      "El seu últim taller, a Ais de Provença, encara es conserva.",
-      "Va néixer el 19 de gener del 1839.",
-      "El marxant Vollard explicava que va haver de posar 115 vegades per a un sol retrat.",
-      "El Saló oficial de París el va rebutjar any rere any. Només hi va entrar el 1882.",
-      "Per als seus jugadors de cartes van posar treballadors de la finca familiar.",
-      "No va aprovar l’accés a l’Escola de Belles Arts de París.",
-      "Va participar en dues exposicions impressionistes, la del 1874 i la del 1877."]
+      "Va començar amb els impressionistes, però volia fer-ne una cosa «sòlida i duradora, com l’art dels museus».",
+      "Fa de pont entre l’impressionisme i el cubisme: Picasso i Matisse el tenien per mestre.",
+      "Mirava la natura com si fos feta de formes simples: el cilindre, l’esfera i el con.",
+      "De jove pintava escenes fosques i violentes. Amb Pissarro va aprendre a aclarir els colors i a pintar a fora.",
+      "Ajuntava punts de vista diferents en un mateix quadre. Per això a vegades una taula o un camí semblen torts.",
+      "Treballava molt a poc a poc: podia estar-se molta estona pensant una sola pinzellada.",
+      "Tornava sempre als mateixos temes, com la muntanya de Santa Victòria, per entendre’n l’estructura.",
+      "A vegades deixava trossos de tela sense pintar: preferia el buit a posar-hi un color equivocat.",
+      "Com que no depenia de vendre, va poder anar pel seu compte. No va fer cap exposició individual fins als 56 anys."]
   };
   // Les sis tintes de la pantalla
   var TINTES=[[43,44,46],[233,230,219],[158,60,48],[216,184,78],[74,104,146],[78,108,78]];
@@ -441,10 +420,10 @@ body.nit #nit{display:flex}
     var o=cua.pop();desa(nom,JSON.stringify(cua));return o;
   }
   function seguent(){return OBRES[treu('cua',OBRES.length)];}
-  // El primer cop que surt un quadre, la seva curiositat; els tres següents, del recull del pintor; i torna a començar.
+  // Un cop surt el text del quadre, i el següent, un del seu pintor.
   function curiositat(o){
     var v=recorda('vistos')||{},u=v[o[0]]||[0,-1],c=u[0],F=FETS[o[3]],k=-1;
-    if(c%4&&F){k=treu('fets '+o[3],F.length);if(k===u[1])k=treu('fets '+o[3],F.length);if(k===u[1])k=(k+1)%F.length;}
+    if(c%2&&F){k=treu('fets '+o[3],F.length);if(k===u[1])k=treu('fets '+o[3],F.length);if(k===u[1])k=(k+1)%F.length;}
     v[o[0]]=[c+1,k<0?u[1]:k];desa('vistos',JSON.stringify(v));
     return k<0?o[5]:F[k];
   }
@@ -509,7 +488,18 @@ body.nit #nit{display:flex}
     var ds=[];
     for(i=30;i>=1;i--){var x=new Date(v.getFullYear(),v.getMonth(),v.getDate()-i),mj=8+2.6*Math.sin(i/4.1)+1.3*Math.sin(i*1.9),am=3.6+1.4*Math.sin(i*2.7);
       ds.push([clau(x),Math.round(mj*10)/10,Math.round((mj-am)*10)/10,Math.round((mj+am*1.15)*10)/10,Math.round((9.6+2.2*Math.sin(i/5.3+2)+.9*Math.sin(i*2.3))*10)/10]);}
-    return {quan:Date.now(),temps:{dies:ds,rosa:[.09,0,0,0,0,0,0,0,0,0,.03,.06,.1,.17,.33,.22],hora:Date.now(),fora:4.2,sensacio:2.9,max:13,min:1,dins:20.6,humitat:71,humitatDins:46,rosada:-.6,pressio:1021.4,vent:6,rafega:14,rafegaMax:31,dir:315,pluja:0,plujaHora:0,plujaSetmana:12.6,plujaEpisodi:3.2,sensacioDins:20.1,rosadaDins:8.6,pressioAbs:1010.2,plujaMes:38.4,plujaMesAbans:52,plujaAnyAbans:687,plujaAny:612},
+    var gr={avui:[],setmana:[],pluja:[],plujaHores:[],anys:{}},mi=v.getHours()*60+v.getMinutes();
+    function tp(q){return 70+55*Math.sin((q/60-9)/24*6.283);}
+    for(i=0;i<=mi;i+=5)gr.avui.push([i,Math.round(tp(i)+4*Math.sin(i/90))]);
+    for(i=6;i>=0;i--){var hs=[];for(var h0=0;h0<24;h0++)hs.push(!i&&h0*60+60>mi?null:Math.round(tp(h0*60+30)+15*Math.sin(i*2)));gr.setmana.push([dies(-i),hs]);}
+    for(i=0;i<24;i++)gr.plujaHores.push(i*60<mi&&i>3&&i<9?[2,8,21,34,16][i-4]:0);
+    for(i=29;i>=0;i--)gr.pluja.push([dies(-i),i?(i*7%11<3?i*13%90:0):suma(gr.plujaHores)]);
+    for(var an=v.getFullYear()-2;an<=v.getFullYear();an++){
+      var o={t:[],p:[],mes:[],any:null},avd=an===v.getFullYear();if(avd){o.m=[];o.M=[];}
+      for(i=0;i<(an%4?365:366);i++){var fet=!avd||new Date(an,0,i+1)<v,z=fet?Math.round(150-85*Math.cos((i-20)/58)+18*Math.sin(i/7+an)):null;o.t.push(z);if(avd){o.m.push(fet?z-55:null);o.M.push(fet?z+60:null);}o.p.push(fet?((i*i+an)%11<2?(i*37+an)%170:0):null);}
+      for(i=0;i<12;i++)o.mes.push(null);gr.anys[an]=o;
+    }
+    return {quan:Date.now(),temps:{graf:gr,dies:ds,rosa:[.09,0,0,0,0,0,0,0,0,0,.03,.06,.1,.17,.33,.22],hora:Date.now(),fora:4.2,sensacio:2.9,max:13,min:1,dins:20.6,humitat:71,humitatDins:46,rosada:-.6,pressio:1021.4,vent:6,rafega:14,rafegaMax:31,dir:315,pluja:0,plujaHora:0,plujaSetmana:12.6,plujaEpisodi:3.2,sensacioDins:20.1,rosadaDins:8.6,pressioAbs:1010.2,plujaMes:38.4,plujaMesAbans:52,plujaAnyAbans:687,plujaAny:612},
       agenda:[{t:'Dentista',dia:clau(v),hora:'17:30'},{t:'Reunió de l’escola',dia:dm,hora:'9:00'},{t:'Dinar amb els avis',dia:dp}],
       compra:['Llet','Ous','Iogurts','Pa de motlle','Carbassó','Tomàquets','Pollastre','Oli d’oliva','Piles AA','Filtre de l’aspirador','Termòmetre'].map(function(s,i){return {id:'e'+i,text:s,b:i<8?'s1':i<10?'s2':'s3'};}),botigues:[{id:'s1',nom:'Supermercat'},{id:'s2',nom:'Amazon'},{id:'s3',nom:'Farmàcia'}],tasques:[['Treure el reciclatge',dies(0)],['Regar les plantes',dies(0)],['Canviar els llençols',dm],['Netejar la nevera',dp],['Penjar el quadre del passadís',''],['Arreglar la persiana',''],['Endreçar el garatge','']].map(function(s,i){return {id:'t'+i,text:s[0],d:s[1],b:''};}),espais:[],menu:menu};
   }
@@ -574,8 +564,19 @@ body.nit #nit{display:flex}
   function vent(v,dir,r){
     if(v==null)return '';
     if(!(v>=.5||r>=1))return 'No fa vent.';
-    return 'Vent <b>'+(v<6?'molt fluix':v<=20?'fluix':v<=40?'moderat':v<=70?'fort':'molt fort')+'</b>'+(dir==null?'':' de <b>'+VENTS[Math.round(dir/45)%8]+'</b>')+'.';
+    return 'Fa vent <b>'+(v<6?'molt fluix':v<=20?'fluix':v<=40?'moderat':v<=70?'fort':'molt fort')+'</b>'+(dir==null?'':' de <b>'+VENTS[Math.round(dir/45)%8]+'</b>')+'.';
   }
+  // Com serà el dia: si hi ha de ploure prou, el temps més dolent; si no, el cel que hi haurà més hores entre les 8 i les 20
+  function comDia(j){
+    var D=previ.daily,o=previ.hourly,c=D.weather_code[j],q={},m=null;
+    if(!(c>=51&&(D.precipitation_sum[j]>=.5||c>=95))&&o)o.time.forEach(function(x,i){
+      var h=+x.slice(11,13),k=o.weather_code[i];if(x.slice(0,10)!==D.time[j]||h<8||h>19)return;
+      k=k<=1?0:k===2?2:k===45||k===48?45:3;q[k]=(q[k]||0)+1;if(m==null||q[k]>q[m])m=k;
+    });
+    if(m!=null)c=+m;
+    return c<=1?'assolellat':c===2?'amb sol i núvols':c===3?'ennuvolat':c<=48?'amb boira':c<=57?'amb plugim':(c>=71&&c<=77)||c===85||c===86?'amb neu':c>=95?'amb tempestes':c>=80?'amb ruixats':'plujós';
+  }
+  function de(v){v=n(v,0);return (/^1?1$/.test(v)?'d’':'de ')+'<b>'+v+'°</b>';}
   function pintaFrases(t){
     var d=new Date(),D=previ&&previ.daily,j=D&&D.sunrise?D.time.indexOf(clau(d)):-1,c=(previ&&Date.now()-previ.quan<7200000&&previ.current)||{},s=[],hh=d.getHours();
     function h(x){return x.slice(11,16).replace(/^0/,'');}
@@ -584,8 +585,8 @@ body.nit #nit{display:flex}
     var ta=textTall(t),vell=!!ta&&fora!=null;
     $('fora2').textContent=n(fora,1)+(fora==null?'':'°');$('fora2').className=vell?'vell':'';
     if(ta)s.push('<b class="tall">'+ta[0]+'</b>'+ta[1]);
-    if(j>=0)s.push('El sol surt a les <b>'+h(D.sunrise[j])+'</b> i es pon a les <b>'+h(D.sunset[j])+'</b>.');
-    if(mx!=null&&mn!=null)s.push('Avui es preveu una màxima de <b>'+n(mx,0)+'°</b> i una mínima de <b>'+n(mn,0)+'°</b>.');
+    if(j>=0){var hm=dos(hh)+':'+dos(d.getMinutes());s.push('Avui el sol <b>'+(hm<D.sunrise[j].slice(11,16)?'sortirà':'ha sortit')+'</b> a les <b>'+h(D.sunrise[j])+'</b> i <b>'+(hm<D.sunset[j].slice(11,16)?'es pondrà':'s’ha post')+'</b> a les <b>'+h(D.sunset[j])+'</b>.');}
+    if(mx!=null&&mn!=null)s.push('Es preveu un dia <b>'+comDia(j)+'</b>, amb una màxima '+de(mx)+' i una mínima '+de(mn)+'.');
     var w=ta?'':t?vent(t.vent,t.dir,t.rafega):vent(c.wind_speed_10m,c.wind_direction_10m);if(w)s.push(w);
     $('frases').innerHTML=s.join(' ');pintaPiles(t);
   }
@@ -610,7 +611,7 @@ body.nit #nit{display:flex}
   // Els últims 30 dies: mitjana de cada dia, franja de la mínima a la màxima i, si n'hi ha, la mitjana de fa un any
   var MES3=['gen.','febr.','març','abr.','maig','juny','jul.','ag.','set.','oct.','nov.','des.'];
   function corba(t){
-    var L=t.dies||[],W=650,H=180,x0=36,x1=646,y0=8,y1=H-26,v=[],k,i;
+    var L=t.dies||[],W=650,H=236,x0=38,x1=646,y0=8,y1=H-26,v=[],k,i;
     if(L.filter(function(p){return p[1]!=null;}).length<2)return '';
     L.forEach(function(p){for(var a=1;a<5;a++)if(p[a]!=null)v.push(p[a]);});
     var lo=Math.min.apply(null,v),hi=Math.max.apply(null,v),pas=hi-lo>12?5:hi-lo>5?3:1;
@@ -625,11 +626,138 @@ body.nit #nit{display:flex}
     s+='<path d="'+linia(4)+'" fill="none" stroke="#7d7b70" stroke-width="1.800" stroke-dasharray="6 5" stroke-linejoin="round"/><path d="'+linia(1)+'" fill="none" stroke="#2b2c2e" stroke-width="2.250" stroke-linejoin="round" stroke-linecap="round"/>';
     return '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Temperatura dels últims 30 dies">'+s+'</svg>';
   }
+  // ---- Els altres gràfics. graf: t temperatura o p pluja, i d dia, s setmana, m mes o a any ----
+  var graf='td', cella='Màx.', GX0=38, GX1=646, GY0=12, GH=236, BLAU='#3b5f85';
+  var COLORS=['#c9801f','#2f5f95','#8c2f3f','#2b9c88','#7a5c9e','#7d6b1f','#c4556b','#4d6b3c'];   // un color fix per a cada any, des del 2026
+  function colorAny(a){return COLORS[(((a-2026)%8)+8)%8];}
+  function gText(x,y,s,a,o){return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+(a||'middle')+'"'+(o?' style="'+o+'"':'')+'>'+s+'</text>';}
+  function gEix(lo,hi,pas,u,Y,x1){for(var s='',k=lo;k<=hi+.001;k+=pas)s+='<path d="M'+GX0+' '+Y(k).toFixed(1)+'H'+(x1||GX1)+'" stroke="#a9a79d" stroke-opacity=".4"/>'+gText(GX0-8,Y(k)+5,n(k,0)+u,'end');return s;}
+  // Punts [x, y o null]: on falta una dada, la línia es talla
+  function gLinia(P,c,w,d){
+    var o='',u=false;P.forEach(function(p,i){if(p[1]==null){u=false;return;}o+=(u?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);if(!u&&(!P[i+1]||P[i+1][1]==null))o+='h.1';u=true;});
+    return o?'<path d="'+o+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"'+(d?' stroke-dasharray="6 5"':'')+'/>':'';
+  }
+  function gSvg(s,nom){return '<svg viewBox="0 0 650 '+GH+'" role="img" aria-label="'+nom+'">'+s+'</svg>';}
+  function gY(lo,hi,y1){return function(v){return y1-(y1-GY0)*(v-lo)/(hi-lo);};}
+  function gGraus(v){var lo=Math.min.apply(null,v),hi=Math.max.apply(null,v),pas=hi-lo>24?10:hi-lo>7?5:2;lo=Math.floor((lo-.6)/pas)*pas;hi=Math.ceil((hi+.6)/pas)*pas;return [lo,hi,pas];}
+  function gPluja(mx){var P=[1,2,5,10,20,25,50,100,200,250,500,1000],i=0;while(i<P.length-1&&mx/P[i]>4)i++;return [Math.max(Math.ceil(mx/P[i]),i?1:4)*P[i],P[i]];}
+  function gBarra(x,b,y,y1,o){var h=Math.min(3,y1-y);return '<path d="M'+x.toFixed(1)+' '+y1+'V'+(y+h).toFixed(1)+'q0-'+h+' 3-'+h+'H'+(x+b-3).toFixed(1)+'q3 0 3 '+h+'V'+y1+'Z" fill="'+BLAU+'"'+(o?' fill-opacity=".5"':'')+'/>';}
+  function gHores(y){for(var s='',h=0;h<24;h+=6)s+=gText(GX0+(GX1-GX0)*h/24,y,h+' h');return s+gText(GX1,y,'24 h','end');}
+  function gBarres(V,et,o){
+    var y1=GH-26,e=gPluja(Math.max.apply(null,V.concat(0))),Y=gY(0,e[0],y1),w=(GX1-GX0)/V.length,b=Math.min(w-3,46),s=gEix(0,e[0],e[1],'',Y);
+    V.forEach(function(v,k){var x=GX0+w*k+(w-b)/2;if(v>0)s+=gBarra(x,b,Y(v),y1);if(o.val&&v>0)s+=gText(x+b/2,Y(v)-6,n(v,1),0,'font-size:13px;fill:#2b2c2e');if(et&&et(k))s+=gText(x+b/2,GH-5,et(k));});
+    if(!V.some(function(v){return v>0;}))s+=gText((GX0+GX1)/2,(GY0+y1)/2+5,o.sec,0,'font-size:17px');
+    return gSvg(s+(et?'':gHores(GH-5)),o.nom);
+  }
+  function gSetm(k){var p=k.split('-');return k===clau(new Date())?'Avui':['Dg.','Dl.','Dt.','Dc.','Dj.','Dv.','Ds.'][new Date(+p[0],p[1]-1,+p[2]).getDay()];}
+  function gMesos(f){return MES3.map(function(m,k){return f(k,m);}).join('');}
+  function suma(l){return l.reduce(function(a,b){return a+(b||0);},0);}
+  // Els noms dels anys, al final de cada línia i sense que es trepitgin
+  function gNoms(E,x){
+    E.sort(function(a,b){return a[1]-b[1];});var y=-99,i;
+    E.forEach(function(e){y=e[1]=Math.max(e[1]+5,y+16);});
+    for(i=E.length-1,y=GH-26;i>=0;i--){y=E[i][1]=Math.min(E[i][1],y);y-=16;}
+    return E.map(function(e){return gText(x,e[1],e[0],'start','font-weight:600;fill:'+colorAny(e[0]));}).join('');
+  }
+  var DIBUIX={
+    td:function(g){
+      var A=g.avui||[],H=((g.setmana||[])[5]||[0,[]])[1],v=A.map(function(p){return p[1]/10;}).concat(H.filter(function(q){return q!=null;}).map(function(q){return q/10;}));
+      if(!v.length)return '';
+      var e=gGraus(v),y1=GH-26,Y=gY(e[0],e[1],y1),M=null,m=null,P=[];
+      function X(q){return GX0+(GX1-GX0)*q/1440;}
+      A.forEach(function(p,i){if(i&&p[0]-A[i-1][0]>45)P.push([0,null]);P.push([X(p[0]),Y(p[1]/10)]);if(!M||p[1]>M[1])M=p;if(!m||p[1]<m[1])m=p;});
+      var s=gEix(e[0],e[1],e[2],'°',Y)+gHores(GH-5)+gLinia(H.map(function(q,h){return [X(h*60+30),q==null?null:Y(q/10)];}),'#7d7b70',1.8,1)+gLinia(P,'#2b2c2e',2.4);
+      function punt(p,c,d){var x=X(p[0]),y=Y(p[1]/10);return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4" fill="'+c+'"/>'+gText(Math.max(GX0+20,Math.min(GX1-20,x)),y+d,n(p[1]/10,1)+'°',0,'font-weight:600;fill:'+c+';paint-order:stroke;stroke:#e9e6db;stroke-width:4px');}
+      if(M&&M[1]>m[1])s+=punt(M,'#9e3c30',-10)+punt(m,'#4a6892',20);
+      return gSvg(s,'Temperatura d’avui');
+    },
+    ts:function(g){
+      var S=g.setmana||[],v=[];S.forEach(function(d){d[1].forEach(function(q){if(q!=null)v.push(q/10);});});if(v.length<2)return '';
+      var e=gGraus(v),y1=GH-26,Y=gY(e[0],e[1],y1),P=[],w=(GX1-GX0)/7,s=gEix(e[0],e[1],e[2],'°',Y);
+      S.forEach(function(d,i){var x=GX0+w*i;if(i)s+='<path d="M'+x.toFixed(1)+' '+GY0+'V'+y1+'" stroke="#a9a79d" stroke-opacity=".4"/>';s+=gText(x+w/2,GH-5,gSetm(d[0]));d[1].forEach(function(q,h){P.push([x+w*(h+.5)/24,q==null?null:Y(q/10)]);});});
+      return gSvg(s+gLinia(P,'#2b2c2e',2.2),'Temperatura dels últims 7 dies');
+    },
+    tm:function(g,t){return corba(t);},
+    ta:function(g){
+      var K=Object.keys(g.anys||{}).sort(),ara=new Date().getFullYear(),v=[],x1=590,y1=GH-26,s='',E=[],L={};
+      K.forEach(function(a){
+        var T=g.anys[a].t;L[a]=T.map(function(q,i){if(q==null)return null;for(var k=-4,z=0,c=0;k<=4;k++)if(T[i+k]!=null){z+=T[i+k];c++;}return z/c/10;}); // mitjana de nou dies, perquè s'entengui
+        L[a].forEach(function(q){if(q!=null)v.push(q);});(g.anys[a].m||[]).concat(g.anys[a].M||[]).forEach(function(q){if(q!=null)v.push(q/10);});
+      });
+      if(!v.length)return '';
+      var e=gGraus(v),Y=gY(e[0],e[1],y1),A=g.anys[ara];
+      function X(i){return GX0+(x1-GX0)*(i+.5)/366;}
+      if(A&&A.M){var tr=[];A.M.concat(null).forEach(function(q,i){
+        if(q!=null){tr.push(i);return;}
+        if(tr.length)s+='<path d="M'+tr.map(function(i){return X(i).toFixed(1)+' '+Y(A.M[i]/10).toFixed(1);}).join('L')+'L'+tr.slice().reverse().map(function(i){return X(i).toFixed(1)+' '+Y(A.m[i]/10).toFixed(1);}).join('L')+'Z" fill="#d3d0c4" stroke="#d3d0c4"/>';
+        tr=[];
+      });}
+      s+=gEix(e[0],e[1],e[2],'°',Y,x1)+gMesos(function(k,m){return gText(GX0+(x1-GX0)*(k+.5)/12,GH-5,m);});
+      K.forEach(function(a){
+        var P=L[a].map(function(q,i){return [X(i),q==null?null:Y(q)];}),u=P.filter(function(p){return p[1]!=null;}).pop();if(!u)return;
+        s+=gLinia(P,colorAny(a),+a===ara?3.4:1.9);
+        if(+a!==ara){E.push([a,u[1]]);return;}
+        for(var i=A.M.length-1;i>=0&&A.M[i]==null;i--);
+        s+='<circle cx="'+u[0].toFixed(1)+'" cy="'+u[1].toFixed(1)+'" r="5" fill="'+colorAny(a)+'"/>'+gText(u[0]+8,Math.max(GY0+10,Y(A.M[i]/10)-6),a,'start','font-weight:600;fill:'+colorAny(a));
+      });
+      return gSvg(s+gNoms(E,x1+7),'Temperatura de cada any');
+    },
+    pd:function(g){return gBarres((g.plujaHores||[]).map(function(q){return q/10;}),null,{sec:'Avui no ha plogut',nom:'Pluja d’avui per hores'});},
+    ps:function(g){var L=(g.pluja||[]).slice(-7);return gBarres(L.map(function(d){return (d[1]||0)/10;}),function(k){return gSetm(L[k][0]);},{val:1,sec:'No ha plogut en 7 dies',nom:'Pluja dels últims 7 dies'});},
+    pm:function(g){var L=g.pluja||[],N=L.length-1;return gBarres(L.map(function(d){return (d[1]||0)/10;}),function(k){var q=L[k][0].split('-');return k===N?'Avui':(N-k)%5?'':+q[2]+' '+MES3[q[1]-1];},{sec:'No ha plogut en 30 dies',nom:'Pluja dels últims 30 dies'});},
+    pa:function(g,t){
+      var K=Object.keys(g.anys||{}).sort(),ara=new Date().getFullYear(),x1=590,y1=GH-43,C={},mx=0,s,E=[],avui=Math.round((new Date(ara,new Date().getMonth(),new Date().getDate(),12)-new Date(ara,0,1,12))/864e5);
+      if(!K.length)return '';
+      // El total del mes que dona l'estació mana: si falten dies, el que no quadra es posa el primer dia que se'n sap alguna cosa
+      K.forEach(function(a){
+        var o=g.anys[a],P=o.p.slice(),i=0,m,q,S=[],pr=-1,l=[],ac;
+        for(m=0;m<12;m++){
+          var d=new Date(+a,m+1,0).getDate(),T=P.slice(i,i+d),z=suma(T),te=-1;
+          for(q=0;q<d&&te<0;q++)if(T[q]!=null)te=q;
+          if(o.mes[m]>z&&te>=0){P[i+te]+=o.mes[m]-z;z=o.mes[m];}else if(te<0&&o.mes[m]>z)z=o.mes[m];
+          S.push(z);if(te>=0&&pr<0)pr=i+te;i+=d;
+        }
+        if(pr<0)return;
+        var fi=+a===ara?avui:P.length-1,tot=suma(P.slice(pr));ac=o.any>tot?o.any-tot:0;
+        for(q=pr;q<=fi;q++){if(q===pr)l.push([GX0+(x1-GX0)*q/P.length,ac/10]);ac+=P[q]||0;l.push([GX0+(x1-GX0)*(q+1)/P.length,ac/10]);}
+        C[a]={l:l,mes:S};mx=Math.max(mx,ac/10);
+      });
+      var e=gPluja(mx),Y=gY(0,e[0],y1),w=(x1-GX0)/12,A=C[ara];
+      s=gEix(0,e[0],e[1],'',Y,x1)+gMesos(function(k,m){
+        var v=A?A.mes[k]/10:0,c=GX0+w*(k+.5);
+        return (v>0?gBarra(c-15,30,Y(v),y1,1):'')+gText(c,GH-21,m)+(A&&k<=new Date().getMonth()?gText(c,GH-4,n(v,0),0,'fill:#2b2c2e;font-weight:600'):'');
+      });
+      K.forEach(function(a){if(!C[a])return;var P=C[a].l.map(function(p){return [p[0],Y(p[1])];}),u=P[P.length-1],c=colorAny(a),z=C[a].l[P.length-1][1];
+        s+=gLinia(P,c,+a===ara?3.4:1.9);
+        if(+a!==ara)E.push([a,u[1]]);
+        else s+='<circle cx="'+u[0].toFixed(1)+'" cy="'+u[1].toFixed(1)+'" r="5" fill="'+c+'"/>'+gText(u[0]+9,u[1]+(y1-u[1]<50?-10:21),a+': '+n(z,0)+' mm','start','font-weight:600;paint-order:stroke;stroke:#e9e6db;stroke-width:4px;fill:'+c);});
+      return gSvg(s+gNoms(E,x1+7),'Pluja de cada any');
+    }
+  };
+  function pintaGrafic(t){
+    var g=t.graf||{},q=graf.charAt(1),svg=graf==='tm'||t.graf?DIBUIX[graf](g,t):'',nota='';
+    if(graf==='td'&&((g.setmana||[])[5]||[0,[]])[1].some(function(v){return v!=null;}))nota='<i></i>Ahir';
+    if(graf==='tm'&&(t.dies||[]).some(function(p){return p[4]!=null;}))nota='<i></i>Fa un any';
+    if(graf==='ta')nota='Mitjana';if(graf==='pa')nota='mm acumulats';
+    if(g.pluja&&g.pluja.length){
+      if(graf==='pd')nota='Avui: '+n((g.pluja[g.pluja.length-1][1]||0)/10,1)+' mm';
+      if(graf==='ps')nota=n(suma(g.pluja.slice(-7).map(function(d){return d[1];}))/10,1)+' mm en 7 dies';
+      if(graf==='pm')nota=n(suma(g.pluja.map(function(d){return d[1];}))/10,1)+' mm en 30 dies';
+    }
+    return '<div class="gcap"><h2><b>'+(graf.charAt(0)==='p'?'Pluja':'Temperatura')+'</b>'+(nota?'<span>'+nota+'</span>':'')+'</h2><div class="tries">'+
+      [['d','Dia'],['s','Setmana'],['m','Mes'],['a','Any']].map(function(x){return '<button type="button" data-g="'+graf.charAt(0)+x[0]+'"'+(x[0]===q?' class="on" aria-pressed="true"':'')+'>'+x[1]+'</button>';}).join('')+'</div></div>'+
+      (svg||'<p class="res">'+(t.graf?'El gràfic s’anirà omplint a mesura que arribin dades.':'Per veure aquest gràfic cal posar el Codi.gs nou.')+'</p>');
+  }
+  $('est').addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-g]');if(!b||arrossega)return;
+    graf=b.getAttribute('data-g');if(b.hasAttribute('data-c'))cella=b.getAttribute('data-c');
+    pintaEstacio();
+  });
   function pintaEstacio(){
     var t=dades&&dades.temps,q=$('est');q.innerHTML='';pintaFrases(t);
     if(!t){var b=el('div',null,'buit');b.appendChild(el('p',dades?'Encara no arriben dades de l’estació.':'Carregant…'));q.appendChild(b);return;}
-    var g=el('div'),hi=(t.dies||[]).some(function(p){return p[4]!=null;}),co=corba(t);g.id='grafics';
-    g.innerHTML='<div id="bru"><h2>Vent</h2>'+bruixola(t)+'</div><div id="cor"><h2>Últims 30 dies'+(hi?'<span><i></i>Fa un any</span>':'')+'</h2>'+(co||'<p class="res">El gràfic s’anirà omplint a mesura que passin els dies.</p>')+'</div>';
+    var g=el('div');g.id='grafics';
+    g.innerHTML='<div id="bru"><h2>Vent</h2>'+bruixola(t)+'</div><div id="cor">'+pintaGrafic(t)+'</div>';
     q.appendChild(g);
     var nv=t.dir==null||!fluix(t)?'':VENTS[Math.round(t.dir/45)%8];
     var x=el('div'),q0=senseSenyal(t),fh=new Date(t.foraHora||t.hora||Date.now()),ah=new Date();ah.setDate(ah.getDate()-1);x.id='dades';
@@ -643,7 +771,10 @@ body.nit #nit{display:flex}
      ['Pluja '+avui,n(t.pluja,1),'mm',t.plujaHora==null||q0?'':'Ara '+n(t.plujaHora,1)+' mm/h'],
      ['Pluja setmana',n(t.plujaSetmana,1),'mm',t.plujaEpisodi==null?'':'Episodi '+n(t.plujaEpisodi,1)],
      ['Pluja mes',n(t.plujaMes,1),'mm',t.plujaMesAbans==null?'':'Any passat: '+n(t.plujaMesAbans,0)],['Pluja any',n(t.plujaAny,0),'mm',t.plujaAnyAbans==null?'':'Any passat: '+n(t.plujaAnyAbans,0)]
-    ].forEach(function(r){var d=el('div');if(q0==='tot'||(q0&&!/interior|Pressió/i.test(r[0])))d.className='vell';d.appendChild(el('h2',r[0]));var b=el('b',r[1]);if(r[2])b.appendChild(el('small',r[2]));d.appendChild(b);if(r[3])d.appendChild(el('p',r[3]));x.appendChild(d);});
+    ].forEach(function(r){var d=el('div');if(q0==='tot'||(q0&&!/interior|Pressió/i.test(r[0])))d.className='vell';
+      var gr=/^(Màx|Mín|Sens)/.test(r[0])?'td':/^Pluja/.test(r[0])?'p'+(/setmana/.test(r[0])?'s':/mes/.test(r[0])?'m':/any/.test(r[0])?'a':'d'):'',cl=r[0].split(' ')[0];
+      if(gr){d.setAttribute('data-g',gr);d.setAttribute('role','button');if(gr==='td')d.setAttribute('data-c',cl);if(gr==='td'?graf.charAt(0)==='t'&&cella===cl:gr===graf)d.classList.add('tria');}
+      d.appendChild(el('h2',r[0]));var b=el('b',r[1]);if(r[2])b.appendChild(el('small',r[2]));d.appendChild(b);if(r[3])d.appendChild(el('p',r[3]));x.appendChild(d);});
     q.appendChild(x);
   }
 
@@ -1081,6 +1212,7 @@ body.nit #nit{display:flex}
       a.style.transform='translateX('+-cap*100+'%)';b.style.transform='none';
       neteja=setTimeout(function(){PAGS.forEach(function(x){if(x!==PAGS[pag])x.style.visibility='hidden';});},500);
     }else b.style.visibility='visible';
+    if(nova!==1){graf='td';cella='Màx.';}   // en tornar-hi, sempre la temperatura del dia
     pag=nova;
     [].forEach.call($('punts').children,function(b,i){b.className=i===pag?'ara':'';});
     surt();if(pag===2){previsio();mapes();}
