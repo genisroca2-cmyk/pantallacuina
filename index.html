@@ -578,16 +578,23 @@ body.nit #nit{display:flex}
     return c<=1?'assolellat':c===2?'amb sol i núvols':c===3?'ennuvolat':c<=48?'amb boira':c<=57?'amb plugim':(c>=71&&c<=77)||c===85||c===86?'amb neu':c>=95?'amb tempestes':c>=80?'amb ruixats':'plujós';
   }
   function de(v){v=n(v,0);return (/^1?1$/.test(v)?'d’':'de ')+'<b>'+v+'°</b>';}
+  // La mínima de la nit que ve: de les 18 h d'avui (o d'ara, si ja és més tard) fins a les 9 h de demà.
+  // Entre mitjanit i les 7 h, la nit que encara dura
+  function minimaNit(j){
+    var o=previ.hourly,d=new Date(),q=d.getHours(),T=previ.daily.time,des=T[j]+'T'+dos(q<7?q:Math.max(18,q))+':00',fins=(q<7?T[j]:T[j+1])+'T09:00',m=null;
+    if(o&&T[j+1])o.time.forEach(function(x,i){var v=o.temperature_2m[i];if(x>=des&&x<=fins&&v!=null&&(m==null||v<m))m=v;});
+    return m;
+  }
   function pintaFrases(t){
     var d=new Date(),D=previ&&previ.daily,j=D&&D.sunrise?D.time.indexOf(clau(d)):-1,c=(previ&&Date.now()-previ.quan<7200000&&previ.current)||{},s=[],hh=d.getHours();
     function h(x){return x.slice(11,16).replace(/^0/,'');}
-    $('hola').textContent=hh<5||hh>=22?'Bona nit':hh<14?'Bon dia':hh<20?'Bona tarda':'Bon vespre';
+    $('hola').textContent=hh<5||hh>=22?'Bona nit':hh<14?'Bon dia':hh<19?'Bona tarda':'Bon vespre';
     var fora=t?t.fora:c.temperature_2m,mx=j>=0?D.temperature_2m_max[j]:null,mn=j>=0?D.temperature_2m_min[j]:null; // la prevista; la mesurada és a les dades de sota
     var ta=textTall(t),vell=!!ta&&fora!=null;
     $('fora2').textContent=n(fora,1)+(fora==null?'':'°');$('fora2').className=vell?'vell':'';
     if(ta)s.push('<b class="tall">'+ta[0]+'</b>'+ta[1]);
     if(j>=0){var hm=dos(hh)+':'+dos(d.getMinutes());s.push('Avui el sol <b>'+(hm<D.sunrise[j].slice(11,16)?'sortirà':'ha sortit')+'</b> a les <b>'+h(D.sunrise[j])+'</b> i <b>'+(hm<D.sunset[j].slice(11,16)?'es pondrà':'s’ha post')+'</b> a les <b>'+h(D.sunset[j])+'</b>.');}
-    if(mx!=null&&mn!=null)s.push('Es preveu un dia <b>'+comDia(j)+'</b>, amb una màxima '+de(mx)+' i una mínima '+de(mn)+'.');
+    var nit=j>=0?minimaNit(j):null;if(mx!=null&&mn!=null)s.push('Es preveu un dia <b>'+comDia(j)+'</b>, amb una màxima '+de(mx)+(nit!=null?' i, aquesta nit, una mínima '+de(nit):' i una mínima '+de(mn))+'.');
     var w=ta?'':t?vent(t.vent,t.dir,t.rafega):vent(c.wind_speed_10m,c.wind_direction_10m);if(w)s.push(w);
     $('frases').innerHTML=s.join(' ');pintaPiles(t);
   }
